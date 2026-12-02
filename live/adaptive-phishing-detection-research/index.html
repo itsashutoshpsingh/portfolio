@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="author" content="Ashutosh Pal Singh">
+<meta name="description" content="Adaptive Phishing Detection: Research Proposal: a research proposal for a continual and adversarially robust learning framework for phishing detection. No experiments have been run.">
+<title>Adaptive Phishing Detection: Research Proposal</title>
+<style>
+@font-face{font-family:"Carlito";src:url("fonts/carlito-regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Carlito";src:url("fonts/carlito-bold.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{
+  --bg:#EEF2FB;--surface:#FFFFFF;
+  --ink:#0F1B4D;--ink-2:#2E3D70;--ink-3:#4E5B86;
+  --line:#C3CDE6;--accent:#1E56D6;--green:#0B7A4B;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 "Carlito",Calibri,"Segoe UI",Arial,sans-serif}
+a{color:var(--accent);text-underline-offset:2px}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header{padding:56px 0 24px}
+.eyebrow{display:inline-block;margin:0 0 12px;font-weight:700;font-size:.875rem;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
+h1{margin:0;font-size:clamp(2rem,5vw,3.25rem);line-height:1.08;letter-spacing:-.01em}
+.sub{margin:10px 0 0;font-size:clamp(1.125rem,2.4vw,1.375rem);color:var(--ink-2)}
+.notice{margin:24px 0 0;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:8px;color:var(--ink-2);max-width:760px}
+main section{margin:0 0 20px;padding:28px 24px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+h2{margin:0 0 14px;font-size:1.5rem;line-height:1.2}
+h3{margin:22px 0 8px;font-size:1.125rem;color:var(--ink)}
+p,li{color:var(--ink-2)}
+p{margin:0 0 12px;max-width:72ch}
+ul,ol{margin:0 0 12px;padding-left:1.25rem}
+li{margin:0 0 6px}
+.rq{margin:0 0 18px;padding:16px 18px;border-left:4px solid var(--accent);background:var(--bg);border-radius:0 8px 8px 0;color:var(--ink);font-size:1.125rem;max-width:none}
+.split{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:32px;align-items:start}
+.split svg{display:block;width:100%;height:auto}
+.muted{color:var(--ink-3);font-size:.9375rem}
+dl.ro{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px}
+dl.ro dt{font-weight:700;color:var(--accent)}
+dl.ro dd{margin:0;color:var(--ink-2)}
+.hyp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 8px}
+.hyp div{padding:12px 14px;border:1px solid var(--line);border-radius:8px}
+.hyp b{color:var(--ink)}
+/* Framework diagram: the one interaction is a highlight on hover or keyboard focus */
+.stage rect{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.stage circle{fill:var(--ink-2)}
+.stage .t{fill:var(--ink);font-weight:700;font-size:16px}
+.stage .d{fill:var(--ink-2);font-size:13.5px}
+.stage:hover rect,.stage:focus rect{fill:var(--bg);stroke:var(--accent);stroke-width:3}
+.stage:hover circle,.stage:focus circle{fill:var(--accent)}
+.stage:hover .t,.stage:focus .t{fill:var(--accent)}
+.stage{cursor:default}
+.stage:focus{outline:none}
+@media (prefers-reduced-motion:no-preference){.stage rect,.stage circle{transition:fill .15s,stroke .15s}}
+table{width:100%;border-collapse:collapse;font-size:1rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{color:var(--ink);background:var(--bg)}
+td{color:var(--ink-2)}
+td:first-child{font-weight:700;color:var(--ink);white-space:nowrap}
+.updates{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.updates li{margin:0;padding:14px 16px;border:1px solid var(--line);border-radius:8px}
+.updates h3{margin:0 0 6px}
+.updates p{margin:0 0 6px}
+.src{font-size:.9375rem;color:var(--ink-3);margin:0}
+footer{padding:12px 0 40px;color:var(--ink-3);font-size:.9375rem}
+@media (max-width:820px){
+  .split{grid-template-columns:minmax(0,1fr);gap:20px}
+  .split svg{max-width:440px;margin:0 auto}
+  .hyp{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  header{padding-top:36px}
+  main section{padding:22px 16px}
+  table,thead,tbody,tr,td{display:block}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  tr{padding:10px 0;border-bottom:1px solid var(--line)}
+  td{border:0;padding:2px 0}
+  td:first-child{white-space:normal}
+  td::before{content:attr(data-label) ": ";font-weight:700;color:var(--ink)}
+  td:first-child::before{content:none}
+}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <p class="eyebrow">Research proposal &middot; no experiments run</p>
+  <h1>Future-proofing AI-driven phishing detection</h1>
+  <p class="sub">A continual and adversarially robust learning framework</p>
+  <p class="notice"><strong>This is a research proposal.</strong> No experiments have been run, so there are no results on this page. Everything below describes planned work. It was framed for the DSIT future-mapping consultation on AI in cyber defence.</p>
+</header>
+
+<main class="wrap">
+<section aria-labelledby="q">
+  <h2 id="q">The question and why it matters</h2>
+  <p class="rq"><strong>RQ.</strong> To what extent can the integration of continual learning and adversarial robustness training sustain the detection performance of machine-learning-based phishing classifiers against both natural concept drift and attacker-driven evasion, when evaluated on chronologically separated real-world phishing corpora?</p>
+  <p>Phishing is the most common initial-access vector the NCSC sees across state, criminal and hacktivist activity (NCSC, 2024). APWG has counted over a million unique phishing campaigns a quarter for many quarters running. Attackers can change lures, infrastructure and obfuscation faster than defenders can retrain models.</p>
+  <p>Machine-learning classifiers report over 95% accuracy on benchmark datasets, but that does not last. Models trained on one year of PhishTank URLs lose significant accuracy on URLs from 12 to 24 months later (Ejaz et al., 2023). Naive retraining causes catastrophic forgetting. Continual learning (EWC, LwF) recovers the loss, but those evaluations stop at natural drift. Adversarial machine learning studies evasion but not long-term adaptation. Random train and test splits also leak the future into the past (Pendlebury et al., 2019).</p>
+  <p>The proposal found no published study that tests a phishing detector which is both continually adaptive and resistant to active manipulation, on real data collected over time. Any UK organisation using ML to block phishing is guessing how long its model will keep working. Public results on which defences last longest would help email-filter, threat-intelligence and monitoring vendors.</p>
+</section>
+
+<section aria-labelledby="fw">
+  <h2 id="fw">Proposed framework</h2>
+  <div class="split">
+    <svg viewBox="0 0 380 600" role="group" aria-labelledby="fw-title fw-desc">
+      <title id="fw-title">Proposed framework: five stages with a loop over time periods</title>
+      <desc id="fw-desc">A chronological corpus is split by time. Classifiers learn under three regimes, including continual learning, then gain adversarial robustness. Each time period is evaluated, and training moves on to the next period. The output is a deployment template.</desc>
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4E5B86"/></marker>
+      </defs>
+      <g stroke="#4E5B86" stroke-width="1.75" fill="none" marker-end="url(#ar)">
+        <path d="M155 96V114"/><path d="M155 202V220"/><path d="M155 308V326"/><path d="M155 414V432"/><path d="M155 520V540"/>
+        <path d="M300 477H344V265H303"/>
+      </g>
+      <text x="362" y="371" transform="rotate(90 362 371)" text-anchor="middle" fill="#2E3D70" font-size="13.5" font-weight="700">Next time period</text>
+
+      <g class="stage" tabindex="0" role="img" aria-label="Stage 1, chronological corpus: phishing URLs from PhishTank, UCI and Mendeley covering 2014 to 2024, with benign URLs from Tranco and Common Crawl.">
+        <rect x="10" y="10" width="290" height="86" rx="10"/>
+        <circle cx="34" cy="34" r="13"/><text x="34" y="39" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">1</text>
+        <text class="t" x="56" y="40">Chronological corpus</text>
+        <text class="d" x="24" y="64">PhishTank, UCI, Mendeley (2014–2024)</text>
+        <text class="d" x="24" y="84">Benign: Tranco ranks, Common Crawl</text>
+      </g>
+      <g class="stage" tabindex="0" role="img" aria-label="Stage 2, time-based split: one training segment, several validation intervals and a final held-out test period, with no shuffling, to avoid temporal leakage.">
+        <rect x="10" y="116" width="290" height="86" rx="10"/>
+        <circle cx="34" cy="140" r="13"/><text x="34" y="145" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">2</text>
+        <text class="t" x="56" y="146">Time-based split</text>
+        <text class="d" x="24" y="170">Train → validation intervals → test</text>
+        <text class="d" x="24" y="190">No shuffling: avoids temporal leakage</text>
+      </g>
+      <g class="stage" tabindex="0" role="img" aria-label="Stage 3, continual learning: EWC, LwF and replay compared with joint training and transfer learning, on Random Forest, Logistic Regression and Multilayer Perceptron baselines.">
+        <rect x="10" y="222" width="290" height="86" rx="10"/>
+        <circle cx="34" cy="246" r="13"/><text x="34" y="251" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">3</text>
+        <text class="t" x="56" y="252">Continual learning</text>
+        <text class="d" x="24" y="276">EWC, LwF, replay vs joint, transfer</text>
+        <text class="d" x="24" y="296">Baselines: RF, LR and MLP</text>
+      </g>
+      <g class="stage" tabindex="0" role="img" aria-label="Stage 4, adversarial robustness: adversarially trained variants, tested against problem-space perturbations after Pierazzi et al. 2020.">
+        <rect x="10" y="328" width="290" height="86" rx="10"/>
+        <circle cx="34" cy="352" r="13"/><text x="34" y="357" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">4</text>
+        <text class="t" x="56" y="358">Adversarial robustness</text>
+        <text class="d" x="24" y="382">Adversarially trained variants</text>
+        <text class="d" x="24" y="402">vs problem-space perturbations</text>
+      </g>
+      <g class="stage" tabindex="0" role="img" aria-label="Stage 5, evaluate each period and perturbation level: confusion matrix, precision, recall, F1 and forgetting, compared with paired t-tests, Holm correction and effect sizes. Training then moves on to the next time period.">
+        <rect x="10" y="434" width="290" height="86" rx="10"/>
+        <circle cx="34" cy="458" r="13"/><text x="34" y="463" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">5</text>
+        <text class="t" x="56" y="464">Evaluate each period</text>
+        <text class="d" x="24" y="488">Precision, recall, F1, forgetting</text>
+        <text class="d" x="24" y="508">Paired t-tests, Holm, effect sizes</text>
+      </g>
+      <rect x="10" y="542" width="290" height="48" rx="10" fill="#EEF2FB" stroke="#0B7A4B" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <text x="155" y="571" text-anchor="middle" fill="#0B7A4B" font-size="15" font-weight="700">Output: deployment template (RO5)</text>
+    </svg>
+    <div>
+      <p>The framework treats natural drift and attacker-driven evasion as one problem. The proposal argues that studying them apart leaves a gap where attackers aim hardest.</p>
+      <ul>
+        <li><strong>Data (1, 2).</strong> Secondary, open data only. The corpus is split strictly by time, never shuffled, so no later sample leaks into an earlier phase (TESSERACT; Pendlebury et al., 2019).</li>
+        <li><strong>Continual learning (3).</strong> Each classifier is trained under joint training, transfer learning and continual learning, so drift and forgetting can be compared.</li>
+        <li><strong>Adversarial robustness (4).</strong> Continual-learning variants are also trained against an adversary, then tested with bounded, problem-space perturbations.</li>
+        <li><strong>Evaluation loop (5).</strong> Every time period and perturbation level gets a full confusion matrix. Forgetting measures how performance on earlier periods falls as training moves forward. Accuracy does not lead, because phishing data is imbalanced.</li>
+      </ul>
+      <p class="muted">Hover over or tab to a stage to highlight it.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="om">
+  <h2 id="om">Objectives and methods</h2>
+  <dl class="ro">
+    <dt>RO1</dt><dd>Synthesise the literature on concept drift, continual learning and adversarial ML in phishing detection through a systematic literature review, and confirm the gap.</dd>
+    <dt>RO2</dt><dd>Construct a chronologically partitioned phishing corpus from at least three publicly licensed sources spanning at least four years.</dd>
+    <dt>RO3</dt><dd>Implement and benchmark Random Forest, Logistic Regression and Multilayer Perceptron baselines under joint training, transfer learning and continual learning (EWC, LwF, replay).</dd>
+    <dt>RO4</dt><dd>Evaluate each regime against problem-space adversarial perturbations generated following Pierazzi et al. (2020).</dd>
+    <dt>RO5</dt><dd>Reflect critically on findings and limits, and recommend a deployment template for organisations facing the drift–evasion dilemma.</dd>
+  </dl>
+
+  <h3>Two testable predictions</h3>
+  <div class="hyp">
+    <div><b>H1.</b> On time-separated batches, EWC, LwF and replay keep F1 no more than five points below joint training. Transfer learning does not.</div>
+    <div><b>H2.</b> Adversarially trained continual-learning variants keep at least four-fifths of their original performance under bounded perturbations. Standard variants do not.</div>
+  </div>
+  <p class="muted">The null, that the strategies do not differ, is what the analysis aims to reject. A false positive is treated as the costlier error, hence Holm correction.</p>
+
+  <h3>Design</h3>
+  <p>Post-positivist with a pragmatist approach. The experiments are deductive, with hypotheses set in advance. The literature review is inductive, using thematic synthesis.</p>
+  <h3>Data</h3>
+  <p>Phishing: PhishTank, the UCI Phishing Websites dataset (Mohammad, Thabtah and McCluskey, 2014) and Tan's (2018) Mendeley dataset, together covering 2014 to 2024. Benign: Tranco ranks and Common Crawl snapshots. No participants, so no recruitment. URLs are hashed after normalisation and only classification features are kept.</p>
+  <h3>Analysis</h3>
+  <p>Confusion matrix, precision, recall, F1 and forgetting for every period and perturbation level. Paired t-tests with Holm correction, each p-value reported with its effect size. The review follows PRISMA across Scopus, IEEE Xplore, ACM Digital Library and Web of Science (peer-reviewed, English, 2018 to 2025), screens with the CRAAP test, and uses five-stage framework analysis (Goldsmith, 2021).</p>
+</section>
+
+<section aria-labelledby="pl">
+  <h2 id="pl">Project plan</h2>
+  <div class="split">
+    <svg viewBox="0 0 380 330" role="img" aria-labelledby="pl-title pl-desc">
+      <title id="pl-title">22-week plan: five phases and five milestones</title>
+      <desc id="pl-desc">Foundation weeks 1 to 4, Data weeks 4 to 8, Modelling weeks 8 to 14, Evaluation weeks 14 to 18, Write-up weeks 15 to 21. Milestones at weeks 5, 9, 14, 18 and 22.</desc>
+      <g stroke="#C3CDE6" stroke-width="1">
+        <path d="M14.0 12V258"/><path d="M81.05 12V258"/><path d="M148.1 12V258"/><path d="M215.14 12V258"/><path d="M282.19 12V258"/><path d="M366.0 12V258"/>
+      </g>
+      <g font-size="14">
+        <text x="14" y="26" fill="#0F1B4D"><tspan font-weight="700">1 Foundation</tspan> · W1–W4</text>
+        <rect x="14" y="32" width="67.05" height="16" rx="4" fill="#0F1B4D"/>
+        <text x="14" y="70" fill="#0F1B4D"><tspan font-weight="700">2 Data</tspan> · W4–W8</text>
+        <rect x="64.29" y="76" width="83.81" height="16" rx="4" fill="#2E3D70"/>
+        <text x="14" y="114" fill="#0F1B4D"><tspan font-weight="700">3 Modelling</tspan> · W8–W14</text>
+        <rect x="131.33" y="120" width="117.33" height="16" rx="4" fill="#1E56D6"/>
+        <text x="14" y="158" fill="#0F1B4D"><tspan font-weight="700">4 Evaluation</tspan> · W14–W18</text>
+        <rect x="231.9" y="164" width="83.81" height="16" rx="4" fill="#0B7A4B"/>
+        <text x="14" y="202" fill="#0F1B4D"><tspan font-weight="700">5 Write-up</tspan> · W15–W21</text>
+        <rect x="248.67" y="208" width="117.33" height="16" rx="4" fill="#4E5B86"/>
+      </g>
+      <g fill="#0F1B4D" font-size="13" font-weight="700" text-anchor="middle">
+        <path d="M81.05 236l7 7-7 7-7-7z"/><text x="81.05" y="270">M1</text>
+        <path d="M148.1 236l7 7-7 7-7-7z"/><text x="148.1" y="270">M2</text>
+        <path d="M231.9 236l7 7-7 7-7-7z"/><text x="231.9" y="270">M3</text>
+        <path d="M298.95 236l7 7-7 7-7-7z"/><text x="298.95" y="270">M4</text>
+        <path d="M366 236l7 7-7 7-7-7z"/><text x="366" y="270">M5</text>
+      </g>
+      <path d="M14 284H366" stroke="#4E5B86" stroke-width="1"/>
+      <g fill="#4E5B86" font-size="12" text-anchor="middle">
+        <text x="14.0" y="300">1</text><text x="81.05" y="300">5</text><text x="148.1" y="300">9</text><text x="215.14" y="300">13</text><text x="282.19" y="300">17</text><text x="366.0" y="300">22</text>
+      </g>
+      <text x="190" y="322" text-anchor="middle" fill="#2E3D70" font-size="13">Project week</text>
+    </svg>
+    <div>
+      <h3 style="margin-top:0">Milestones</h3>
+      <ol class="muted" style="list-style:none;padding:0">
+        <li><strong>M1</strong> &middot; Week 5: ethics approved</li>
+        <li><strong>M2</strong> &middot; Week 9: baselines locked</li>
+        <li><strong>M3</strong> &middot; Week 14: continual-learning and adversarial pipeline ready</li>
+        <li><strong>M4</strong> &middot; Week 18: results frozen</li>
+        <li><strong>M5</strong> &middot; Week 22: submission</li>
+      </ol>
+      <h3>Phases</h3>
+      <ul>
+        <li><strong>Foundation:</strong> literature search and review protocol; refine the question, objectives and CyBOK mapping; ethics self-assessment.</li>
+        <li><strong>Data:</strong> acquisition; cleaning and feature engineering; chronological train, validation and test split.</li>
+        <li><strong>Modelling:</strong> baseline classifiers; continual learning; adversarial perturbation pipeline.</li>
+        <li><strong>Evaluation:</strong> stratified k-fold and drift evaluation; statistical analysis; discussion and limitations.</li>
+        <li><strong>Write-up:</strong> drafting, review and revisions, final proofreading.</li>
+      </ul>
+      <p class="muted">Tracked on a weekly Kanban board, with code and pre-registered analysis scripts in Git and experiments in Weights &amp; Biases. One workstation with a consumer GPU is enough; an HPC cluster is the contingency. The plan includes a four-week buffer.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="rk">
+  <h2 id="rk">Risks and mitigations</h2>
+  <table>
+    <thead><tr><th scope="col">Category</th><th scope="col">Risk</th><th scope="col">Mitigation</th></tr></thead>
+    <tbody>
+      <tr><td>Data governance</td><td data-label="Risk">Phishing URLs may resolve to live malicious infrastructure during feature extraction.</td><td data-label="Mitigation">Disable network calls during processing; sandbox feature extraction; hash and store URLs only after normalisation; keep only the features needed for classification.</td></tr>
+      <tr><td>Technical</td><td data-label="Risk">Continual-learning instability or compute over-run.</td><td data-label="Mitigation">Pre-register hyper-parameter ranges; cap each experiment at 24 GPU-hours; fall back to feature-only classifiers if deep-model training is unstable.</td></tr>
+      <tr><td>Ethical / dual-use</td><td data-label="Risk">Published adversarial-evasion code could be misused by attackers (Menlo Report beneficence concern).</td><td data-label="Mitigation">Apply Menlo Report principles; release perturbation budgets and aggregate metrics, not turn-key evasion scripts; report any vulnerability findings through NCSC's responsible-disclosure channel.</td></tr>
+      <tr><td>Managerial</td><td data-label="Risk">Scope creep beyond a feasible 22-week project.</td><td data-label="Mitigation">Lock the scope at the end of week 4; freeze the dataset at the end of week 7; time-box sprints on the Kanban board.</td></tr>
+      <tr><td>Sustainability</td><td data-label="Risk">GPU compute has a measurable carbon cost; over-claiming generalisability damages trust.</td><td data-label="Mitigation">Run large jobs in low grid-intensity windows; report kWh and CO2e next to accuracy; prefer parameter-efficient fine-tuning; state generalisation limits plainly.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section aria-labelledby="up">
+  <h2 id="up">2026 update</h2>
+  <p>What has changed since the proposal was written. Sources accessed on 2 December 2026.</p>
+  <ul class="updates">
+    <li>
+      <h3>Vendor data: most phishing now uses AI</h3>
+      <p>KnowBe4's Phishing Threat Trends Report Volume Seven (30 April 2026) reports that 86% of the phishing attacks it saw over the previous six months were AI-driven. This is a vendor figure on its own definition, but it points to lures changing faster than before: the drift this framework is meant to absorb.</p>
+      <p class="src"><a href="https://www.knowbe4.com/press/knowbe4-research-finds-86-of-phishing-attacks-are-ai-driven">KnowBe4 press release</a></p>
+    </li>
+    <li>
+      <h3>NCSC Annual Review 2026: a force multiplier</h3>
+      <p>The NCSC judges it almost certain that AI acts as a force multiplier across the threat landscape, including social engineering. Its greatest impact is speeding up and scaling existing techniques rather than creating new attack vectors, and adoption among threat actors remains uneven (published 3 November 2026).</p>
+      <p class="src"><a href="https://www.ncsc.gov.uk/collection/annual-review-2026/understanding-threat/ai-impact-cyber-threat">NCSC: The impact of AI on cyber threat</a></p>
+    </li>
+    <li>
+      <h3>NCSC to 2027: automation to aid evasion</h3>
+      <p>The NCSC assessment of AI's impact to 2027 (7 May 2025) judges that skilled actors will highly likely use AI-enabled automation to aid evasion and scale, including rapid changes to malware and supporting infrastructure to evade detection. That is the attacker-driven half of the research question.</p>
+      <p class="src"><a href="https://www.ncsc.gov.uk/report/impact-ai-cyber-threat-now-2027">NCSC: Impact of AI on cyber threat from now to 2027</a></p>
+    </li>
+    <li>
+      <h3>New dataset: E-PhishLLM</h3>
+      <p>Pajola et al. (ACM AISec 2025) release E-PhishLLM, 16,616 emails in three languages made with an LLM-based generation framework. Detectors that score near-perfectly on older, mostly English benchmarks do much worse on it. It is email text, not URLs, but it supports the proposal's point that benchmark scores overstate real performance.</p>
+      <p class="src"><a href="https://arxiv.org/abs/2509.01791">arXiv:2509.01791</a></p>
+    </li>
+    <li>
+      <h3>Adversarial evasion of webpage detectors</h3>
+      <p>Kulkarni et al. (arXiv preprint, revised May 2025) build adversarial phishing webpages with PhishOracle. Three existing detectors show a significant drop in detection; a multimodal LLM-based detector is more robust but can still be evaded. This is the problem-space evasion RO4 would test.</p>
+      <p class="src"><a href="https://arxiv.org/abs/2407.20361">arXiv:2407.20361</a></p>
+    </li>
+  </ul>
+</section>
+</main>
+
+<footer class="wrap">
+  <p>&copy; 2026 Ashutosh Pal Singh. Written content all rights reserved; code under the MIT licence. Carlito font under the SIL Open Font License.</p>
+</footer>
+</body>
+</html>

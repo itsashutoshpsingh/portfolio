@@ -32,6 +32,24 @@ jobs:
         with: { repository: itsashutoshpsingh/fixproof, path: projects/fixproof }
       - uses: actions/checkout@v4
         with: { repository: itsashutoshpsingh/logcanary, path: projects/logcanary }
+      - uses: actions/checkout@v4
+        with: { repository: itsashutoshpsingh/cisco-zone-firewall-segmentation, path: projects/cisco-zone-firewall-segmentation }
+      - uses: actions/checkout@v4
+        with: { repository: itsashutoshpsingh/windows-disk-forensics-autopsy, path: projects/windows-disk-forensics-autopsy }
+      - uses: actions/checkout@v4
+        with: { repository: itsashutoshpsingh/splunk-ransomware-incident-response, path: projects/splunk-ransomware-incident-response }
+      - uses: actions/checkout@v4
+        with: { repository: itsashutoshpsingh/automotive-ot-risk-iec62443-cvss, path: projects/automotive-ot-risk-iec62443-cvss }
+      - uses: actions/checkout@v4
+        with: { repository: itsashutoshpsingh/secure-clinical-data-crypto-python, path: projects/secure-clinical-data-crypto-python }
+      - uses: actions/checkout@v4
+        with: { repository: itsashutoshpsingh/ml-intrusion-detection-cicids2017, path: projects/ml-intrusion-detection-cicids2017 }
+      - uses: actions/checkout@v4
+        with: { repository: itsashutoshpsingh/defi-fraud-detection-differential-privacy, path: projects/defi-fraud-detection-differential-privacy }
+      - uses: actions/checkout@v4
+        with: { repository: itsashutoshpsingh/adaptive-phishing-detection-research, path: projects/adaptive-phishing-detection-research }
+      - uses: actions/checkout@v4
+        with: { repository: itsashutoshpsingh/active-directory-network-pentest, path: projects/active-directory-network-pentest }
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -39,12 +57,14 @@ jobs:
         run: pip install pillow==12.3.0
       - name: Sync research data from the project repositories
         run: python scripts/sync_research.py projects
+      - name: Copy the project pages into live/
+        run: sh scripts/sync_projects.sh projects
       - name: Render cards
         run: python scripts/render_cards.py
       - name: Commit if changed
         run: |
           git config user.name "Ashutosh Pal Singh"
           git config user.email "283610179+itsashutoshpsingh@users.noreply.github.com"
-          git add -A research github/cards
+          git add -A research github/cards live
           git diff --cached --quiet || git commit -m "Sync research results and cards"
           git push

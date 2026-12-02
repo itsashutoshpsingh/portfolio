@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows Disk Forensics with Autopsy: Rex vs Djanko</title>
+<meta name="description" content="An interactive case file built from a digital forensics report on a fictional training case: chronology, evidence board, method, opinion, glossary and a 2026 update.">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='3' width='24' height='26' rx='2' fill='%231E56D6'/%3E%3Crect x='9' y='9' width='14' height='2' fill='%23fff'/%3E%3Crect x='9' y='14' width='14' height='2' fill='%23fff'/%3E%3Crect x='9' y='19' width='9' height='2' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the case file</a>
+
+<header class="masthead">
+  <div class="wrap masthead-row">
+    <p class="crest">In the West Midshires Crown Court <span aria-hidden="true">·</span> <span class="mono">WM-2023-0322-CW</span></p>
+    <h1>Rex <span class="v">v</span> Djanko</h1>
+    <p class="sub">Digital forensics report for the Prosecution, rebuilt as an interactive court bundle.</p>
+  </div>
+  <div class="notice" role="note">
+    <div class="wrap"><strong>Fictional training case.</strong> The people, the offence and the “Misuse of Jelly Beans Act 2007” are invented for a training exercise. No real person is accused of anything. Real place names appear only because the scenario scenario used them.</div>
+  </div>
+  <nav class="tabs" aria-label="Bundle sections">
+    <ul class="wrap">
+      <li><a href="#overview"><span class="tab">A</span>Overview</a></li>
+      <li><a href="#chronology"><span class="tab">B</span>Chronology</a></li>
+      <li><a href="#evidence"><span class="tab">C</span>Evidence</a></li>
+      <li><a href="#method"><span class="tab">D</span>Method</a></li>
+      <li><a href="#opinion"><span class="tab">E</span>Opinion</a></li>
+      <li><a href="#glossary"><span class="tab">F</span>Glossary</a></li>
+      <li><a href="#update"><span class="tab">G</span>2026 update</a></li>
+      <li><a href="#open"><span class="tab">H</span>Open points</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+  <noscript><p class="sheet">The interactive parts need JavaScript. The full case data is in <a href="data/case.json">data/case.json</a>.</p></noscript>
+
+  <section id="overview" class="sheet" aria-labelledby="h-overview">
+    <header class="sheet-head"><span class="tab">A</span><h2 id="h-overview">Case overview</h2><span class="page">Bundle page A1</span></header>
+    <div class="cols">
+      <dl class="caption" id="caption"></dl>
+      <div>
+        <h3>Questions put to the expert</h3>
+        <ol class="questions" id="questions"></ol>
+        <h3>Exhibit</h3>
+        <div class="exhibit-label" id="exhibit-label"></div>
+      </div>
+    </div>
+    <h3>Methods and tools, as stated</h3>
+    <ul class="facts" id="tools"></ul>
+    <h3>Relevant installed software <small>Table 3, with Figure 2 times</small></h3>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Installed software table">
+<table id="software"><thead><tr><th scope="col">Application</th><th scope="col">Installed</th><th scope="col">Figure 2 time</th><th scope="col">Significance</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section id="chronology" class="sheet" aria-labelledby="h-chron">
+    <header class="sheet-head"><span class="tab">B</span><h2 id="h-chron" tabindex="-1">Chronology</h2><span class="page">Bundle page B1</span></header>
+    <p class="lede">Built from Appendix A2 and the dated findings (Tables 5 and 6, Appendix A4.7). All times GMT. Select an event to open its evidence.</p>
+    <div class="controls">
+      <fieldset class="chips" id="line-filters"><legend>Line of enquiry</legend></fieldset>
+      <fieldset class="chips" id="zoom"><legend>Zoom</legend></fieldset>
+    </div>
+    <div class="artefact-filter" id="artefact-filter" hidden></div>
+    <div class="strip" id="strip"></div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <ol class="events" id="events"></ol>
+  </section>
+
+  <section id="evidence" class="sheet" aria-labelledby="h-ev">
+    <header class="sheet-head"><span class="tab">C</span><h2 id="h-ev">Evidence board</h2><span class="page">Bundle page C1</span></header>
+    <p class="lede">Each card is one artefact group from Appendix A1, keyed by the report’s own reference. All come from the single exhibit, <span class="mono">MMX-Djanko-PC.E01</span>.</p>
+    <div class="board" id="board"></div>
+    <h3 id="h-rel">People, devices and accounts named in the report</h3>
+    <p class="hint">Select a person or account to see its links. Every link cites the report.</p>
+    <div class="rel">
+      <div class="graph-wrap" tabindex="0" role="region" aria-labelledby="h-rel"><svg id="graph" viewBox="0 0 900 570" role="group" aria-label="Relationship view"></svg></div>
+      <div class="links" id="links" aria-live="polite"></div>
+    </div>
+    <h3>Key email evidence <small>Table 4</small></h3>
+    <dl class="pairs" id="email-summary"></dl>
+    <h3>“BM” file-sharing group <small>Table 7</small></h3>
+    <dl class="pairs" id="bm"></dl>
+  </section>
+
+  <section id="method" class="sheet" aria-labelledby="h-method">
+    <header class="sheet-head"><span class="tab">D</span><h2 id="h-method">Methodology and chain of custody</h2><span class="page">Bundle page D1</span></header>
+    <p class="lede">The steps in order, from Appendix A1 and Table 2. Steps the report does not record are marked, not filled in.</p>
+    <ol class="flow" id="flow"></ol>
+    <h3>ACPO principles cited</h3>
+    <ol class="acpo" id="acpo"></ol>
+    <h3>Where each artefact was read <small>A1.2 statement of methodology</small></h3>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Artefact access paths table">
+<table id="paths"><thead><tr><th scope="col">Ref</th><th scope="col">Artefact</th><th scope="col">Access in Autopsy</th><th scope="col">Location</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section id="opinion" class="sheet" aria-labelledby="h-op">
+    <header class="sheet-head"><span class="tab">E</span><h2 id="h-op">My opinion</h2><span class="page">Bundle page E1</span></header>
+    <p class="stamp">Expert’s opinion as written <span>Reproduced from section 3 of the report. Not re-examined.</span></p>
+    <div id="opinions"></div>
+  </section>
+
+  <section id="glossary" class="sheet" aria-labelledby="h-gl">
+    <header class="sheet-head"><span class="tab">F</span><h2 id="h-gl">Glossary</h2><span class="page">Bundle page F1</span></header>
+    <label class="search" for="gl-q">Search the glossary <input id="gl-q" type="search" autocomplete="off" placeholder="e.g. hash, registry"></label>
+    <p class="count" id="gl-count" aria-live="polite"></p>
+    <dl class="glossary" id="gl"></dl>
+  </section>
+
+  <section id="update" class="sheet" aria-labelledby="h-up">
+    <header class="sheet-head"><span class="tab">G</span><h2 id="h-up">2026 update</h2><span class="page">Bundle page G1</span></header>
+    <p class="lede" id="up-note"></p>
+    <div id="up"></div>
+    <h3>Checked but not included</h3>
+    <ul class="facts" id="up-not"></ul>
+  </section>
+
+  <section id="open" class="sheet" aria-labelledby="h-open">
+    <header class="sheet-head"><span class="tab">H</span><h2 id="h-open">Open points</h2><span class="page">Bundle page H1</span></header>
+    <p class="lede">What the report left uncertain or inconsistent. This explorer is built from the written report, not the disk image, so none of these has been re-examined.</p>
+    <ul class="open" id="open-list"></ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Built from the written report only. No re-analysis of the image. Code under the MIT licence; fonts under the SIL Open Font Licence.</p>
+    <p><a href="data/case.json">Download the case data (JSON)</a></p>
+  </div>
+</footer>
+
+<dialog id="detail" aria-labelledby="d-title">
+  <form method="dialog" class="d-close"><button aria-label="Close">Close</button></form>
+  <div id="d-body"></div>
+</dialog>
+
+<script src="app.js" defer></script>
+</body>
+</html>

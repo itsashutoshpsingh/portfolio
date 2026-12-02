@@ -1,0 +1,1428 @@
+{
+ "fictional": true,
+ "case": {
+  "title": "Rex vs Djanko",
+  "court": "West Midshires Crown Court",
+  "reference": "WM-2023-0322-CW",
+  "dated": "15 December 2025",
+  "field": "Digital Forensics",
+  "on_behalf_of": "The Prosecution",
+  "instructed_by": "West Midshires Police",
+  "subject": "Possession and distribution of controlled substances (“Jelly Beans”) contrary to the Misuse of Jelly Beans Act 2007. Warrant executed at the residential address of Paul Djanko on 22nd March 2023 at 06:10 hours following intelligence suggesting involvement in drug distribution at university campuses.",
+  "interview": "During a subsequent interview, The Suspect denied any involvement in the possession or supply of controlled substances.",
+  "timezone": "All timestamps referenced throughout this report are in Greenwich Mean Time (GMT) unless stated otherwise.",
+  "word_count": "2276"
+ },
+ "questions": [
+  "Is there evidence connecting The Suspect to possession and/or distribution of the controlled substances (jelly beans)?",
+  "Is there evidence of any other illegal activity?",
+  "Are there any other suspects?",
+  "Are there any other relevant issues?"
+ ],
+ "lines": [
+  {
+   "id": "drug",
+   "label": "Drug distribution",
+   "report_section": "2.1.2 Evidence Relating to Drug Distribution"
+  },
+  {
+   "id": "other",
+   "label": "Other potentially illegal activity",
+   "report_section": "2.1.3 Evidence of Other Potentially Illegal Activity"
+  },
+  {
+   "id": "suspects",
+   "label": "Additional suspects",
+   "report_section": "2.1.4 Identification of Additional Suspects"
+  },
+  {
+   "id": "issues",
+   "label": "Other relevant issues",
+   "report_section": "2.1.5 Other Relevant Issues"
+  },
+  {
+   "id": "case",
+   "label": "Case handling",
+   "report_section": "1 Introduction; A1 Methodology"
+  }
+ ],
+ "exhibit": {
+  "reference": "MMX-Djanko-PC.E01",
+  "format": "EnCase E01 forensic image",
+  "md5": "608ec9b3ccb38f87aaee4770b1483c53",
+  "sha1": "c5d50594bc4bdeaa77cf49d0c741e67a04ec2a59",
+  "sha256": "Not recorded (the SHA256 field is empty in Figure 1)",
+  "verification": "VERIFIED - Hashes match acquisition records",
+  "os": "Microsoft Windows 8.1 Pro",
+  "timezone": "Europe/London (GMT/BST)",
+  "size": "12.88 GB (12,884,901,888 bytes)",
+  "size_bytes": "12884901888",
+  "user_account": "PaulD (Administrator privileges)",
+  "acquired": "11th March 2023, 10:52:30 GMT",
+  "acquired_by": "PC Blogg",
+  "case_number": "MMX-2",
+  "evidence_number": "02",
+  "acquiry_software": "ADI3.1.2.0",
+  "sector_size": "512 bytes",
+  "unallocated": "421.56 MB (421563015 bytes)",
+  "files": "172044",
+  "artifacts": "12094",
+  "tags": "453",
+  "tool": "Autopsy 4.21.0 (Basis Technology)"
+ },
+ "software": [
+  {
+   "application": "Mozilla Thunderbird v.102.7.2",
+   "installed": "14/02/2023",
+   "significance": "Email client - drug correspondence",
+   "figure_time": "2023-02-14 16:08:50 GMT",
+   "location": "Table 3; Figure 2"
+  },
+  {
+   "application": "Google Chrome v.109",
+   "installed": "16/02/2023",
+   "significance": "Web browser - supplier searches",
+   "figure_time": "2023-02-16 11:44:11 GMT",
+   "location": "Table 3; Figure 2"
+  },
+  {
+   "application": "Dropbox v.167.4",
+   "installed": "16/02/2023",
+   "significance": "Cloud storage - BM group files",
+   "figure_time": "2023-02-16 13:03:40 GMT",
+   "location": "Table 3; Figure 2"
+  },
+  {
+   "application": "Foxit PDF Reader",
+   "installed": "17/02/2023",
+   "significance": "PDF reader - encryption tutorials",
+   "figure_time": "2023-02-17 15:02:20 GMT",
+   "location": "Table 3; Figure 2"
+  }
+ ],
+ "artefacts": [
+  {
+   "id": "A1.1",
+   "title": "Hash verification",
+   "tool": "Autopsy 4.21.0",
+   "access": "Data Sources → Right-click on image → View Summary",
+   "source": "MMX-Djanko-PC.E01 (Figure 1 file path D:\\_MyCases\\MMX-Djanko\\_DFI\\MMX-Djanko-PC.E01)",
+   "shows": "MD5 608ec9b3ccb38f87aaee4770b1483c53 and SHA1 c5d50594bc4bdeaa77cf49d0c741e67a04ec2a59, matching the values recorded at acquisition.",
+   "interpretation": "The verification has confirmed that the evidence had not been modified since seizure.",
+   "lines": [
+    "case"
+   ],
+   "people": [
+    "P-blogg"
+   ],
+   "location": "2.1.1; Table 1; A1.1; Figure 1"
+  },
+  {
+   "id": "A1.2",
+   "title": "System information",
+   "tool": "Autopsy 4.21.0",
+   "access": "Data Artifacts → Operating System Information",
+   "source": "MMX-Djanko-PC.E01",
+   "shows": "Microsoft Windows 8.1 Pro; time zone Europe/London (GMT/BST); user account PaulD with Administrator privileges.",
+   "interpretation": "Establishes the system configuration and the time zone used to read timestamps.",
+   "lines": [
+    "case"
+   ],
+   "people": [
+    "P-paul"
+   ],
+   "location": "2.1.1; Table 2; A1.2"
+  },
+  {
+   "id": "A1.3",
+   "title": "Installed programs",
+   "tool": "Autopsy 4.21.0",
+   "access": "Data Artifacts → Installed Programs",
+   "source": "Windows SOFTWARE registry hive (Source Name column in Figure 2)",
+   "shows": "Mozilla Thunderbird installed 14/02/2023; Google Chrome and Dropbox installed 16/02/2023; Foxit PDF Reader installed 17/02/2023.",
+   "interpretation": "The temporal proximity of software installations to the key events here is significant: Mozilla Thunderbird was installed on 14th February 2023, which is the same date as the initial contact with Stuart Tchaikomsiva regarding drug distribution.",
+   "lines": [
+    "drug",
+    "other"
+   ],
+   "people": [
+    "P-paul"
+   ],
+   "location": "2.1.1; Table 3; A1.3; Figure 2"
+  },
+  {
+   "id": "A4.2.1",
+   "title": "Dropbox.exe flagged as cloud storage",
+   "tool": "Autopsy 4.21.0 (Interesting Items)",
+   "access": "Interesting Items → Cloud Storage",
+   "source": "/img_MMX-Djanko-PC.E01/vol_vol3/Program Files/Dropbox/Client/Dropbox.exe",
+   "shows": "Dropbox.exe, 11304672 bytes, created 2023-02-16 13:03:11 GMT, MD5 7cac4ac28c6ed48175c5b34b916fb919, SHA-256 4ae7e7f1b76357d38874974f355aff71d9c285644544e76eda26e5cdbde80a13.",
+   "interpretation": "Dropbox.exe flagged as Cloud Storage, installed 16th February 2023. Table 3 links Dropbox to the BM group files.",
+   "lines": [
+    "other"
+   ],
+   "people": [
+    "P-brahm"
+   ],
+   "location": "Figure 3; Table 3"
+  },
+  {
+   "id": "A1.4",
+   "title": "Email messages (Mozilla Thunderbird)",
+   "tool": "Autopsy 4.21.0",
+   "access": "Data Artifacts → E-Mail Messages",
+   "source": "Mozilla Thunderbird profile (mail store under /vol_vol3/Users/PaulD/AppData/Roaming/Thunderbird/Profiles/3bvv6gm3.default-release/Mail/pop.gmail.com/, per Figure 9)",
+   "shows": "Correspondence between the Suspect (pauldjanko@gmail.com) and Stuart Tchaikomsiva between 14th and 16th February 2023: pricing, bank details, drop times and locations, code phrases.",
+   "interpretation": "The communications established a comprehensive drug distribution arrangement.",
+   "lines": [
+    "drug",
+    "suspects"
+   ],
+   "people": [
+    "P-paul",
+    "P-stuart",
+    "P-kevin"
+   ],
+   "location": "2.1.2; Table 4; Table 5; A1.4; A4.7"
+  },
+  {
+   "id": "A1.5",
+   "title": "Web browser history (Google Chrome)",
+   "tool": "Autopsy 4.21.0",
+   "access": "Data Artifacts → Web History",
+   "source": "/img_MMX-Djanko-PC.E01/vol_vol3/Users/PaulD/AppData/Local/Google/Chrome/User Data/Default/History (Figure 4)",
+   "shows": "Searches and visits on 17th February 2023 between 14:00 and 14:02: dark web guides, “Supplier red jelly beans Birmingham”, jelly bean retailers and wholesalers.",
+   "interpretation": "Given that “jelly beans” is an established terminology for the controlled substances in this case, these searches hold extreme significance towards the case investigation and evidence.",
+   "lines": [
+    "drug",
+    "other",
+    "issues"
+   ],
+   "people": [
+    "P-paul"
+   ],
+   "location": "2.1.2; Table 6; A1.5; Figures 4 to 6"
+  },
+  {
+   "id": "A1.6",
+   "title": "Strava activity screenshot",
+   "tool": "Autopsy 4.21.0",
+   "access": "Image file within user folders",
+   "source": "Image file within user folders (path not stated)",
+   "shows": "3.75mi Road Cycling, Friday, Feb 10 at 08:30, duration 59:35, around the University of Warwick campus.",
+   "interpretation": "Strongly suggesting a pre-planned reconnaissance of the delivery locations, four days before the initial email contact with Stuart Tchaikomsiva.",
+   "lines": [
+    "drug",
+    "issues"
+   ],
+   "people": [
+    "P-paul"
+   ],
+   "location": "2.1.2; A1.6; Figure 12"
+  },
+  {
+   "id": "A1.7",
+   "title": "Email attachments (campus maps)",
+   "tool": "Autopsy 4.21.0",
+   "access": "Data Artifacts → E-Mail Messages → Attachments tab",
+   "source": "Thunderbird mail store, e.g. /img_MMX-Djanko-PC.E01/vol_vol3/Users/PaulD/AppData/Roaming/Thunderbird/Profiles/3bvv6gm3.default-release/Mail/pop.gmail.com/Inbox/dropoffbham.PNG (Figure 9)",
+   "shows": "Satellite image of the University of Warwick with drop locations circled (Lynchgate, Whitefields, Heronbank); map of Squires Way, Coventry with the collection point circled; “dropoffbham.PNG” showing the University of Birmingham campus with locations circled.",
+   "interpretation": "Visual evidence of the planned distribution locations, and of planned expansion to an additional university.",
+   "lines": [
+    "drug",
+    "issues"
+   ],
+   "people": [
+    "P-paul",
+    "P-stuart"
+   ],
+   "location": "2.1.2; 2.1.5; A1.7; Figures 9 to 11"
+  },
+  {
+   "id": "A1.8",
+   "title": "JumpLists",
+   "tool": "Autopsy 4.21.0",
+   "access": "Data Artifacts → Recent Documents",
+   "source": "Windows JumpList files (path not stated)",
+   "shows": "Recently and frequently accessed files for every application.",
+   "interpretation": "Corroborated by the ShellBag findings. The report does not list individual JumpList entries.",
+   "lines": [
+    "drug"
+   ],
+   "people": [
+    "P-paul"
+   ],
+   "location": "2.1.2; A1.8"
+  },
+  {
+   "id": "A1.9",
+   "title": "Prefetch",
+   "tool": "Autopsy 4.21.0",
+   "access": "File system browse",
+   "source": "/vol_vol3/Windows/Prefetch/",
+   "shows": "Execution of Microsoft Excel, Mozilla Thunderbird and Google Chrome during the relevant time period.",
+   "interpretation": "Excel is consistent with maintaining distribution records; Thunderbird with email correspondence records; Chrome with the web searches documented.",
+   "lines": [
+    "drug"
+   ],
+   "people": [
+    "P-paul"
+   ],
+   "location": "2.1.2; A1.9"
+  },
+  {
+   "id": "A1.10",
+   "title": "ShellBags",
+   "tool": "Autopsy 4.21.0",
+   "access": "Registry hive analysis",
+   "source": "UsrClass.dat registry hive at /vol_vol3/Users/PaulD/AppData/L… (the path is cut off in the report). Figure 7 also shows NTUSER.DAT entries under Software\\Microsoft\\Windows\\Shell\\Bags\\1\\Desktop",
+   "shows": "Folder navigation history. Figure 7 lists Desktop items 3Drops16-2-23.PNG, blue.png, colletionBirminghamVincentDrive.PNG, dropoffbham.PNG, SW.PNG, warwick campus.PNG and bhamdrop 170223.pdf.",
+   "interpretation": "Corroborates the JumpList findings and establishes that The Suspect actively navigated organised folder structures consistent with distribution record-keeping.",
+   "lines": [
+    "drug"
+   ],
+   "people": [
+    "P-paul"
+   ],
+   "location": "2.1.2; A1.10; Figures 7 and 8"
+  },
+  {
+   "id": "A1.11",
+   "title": "BM group communications",
+   "tool": "Autopsy 4.21.0",
+   "access": "Keyword search within email dataset",
+   "source": "Email dataset (Thunderbird)",
+   "shows": "Emails from Denise Djanko (dinnydjanko@gmail.com) about the “BM” file-sharing collective: meetings, WeTransfer and Dropbox transfers, swapping hard disks, secrecy concerns.",
+   "interpretation": "The nature of these shared files could not be determined from the available evidence; the secrecy and physical media exchange suggest further investigation.",
+   "lines": [
+    "other",
+    "suspects"
+   ],
+   "people": [
+    "P-denise",
+    "P-reuben",
+    "P-brahm"
+   ],
+   "location": "2.1.3; Table 7; A1.11"
+  },
+  {
+   "id": "A1.12",
+   "title": "Anti-forensic materials (Downloads)",
+   "tool": "Autopsy 4.21.0",
+   "access": "File system browse",
+   "source": "/vol_vol3/Users/PaulD/Downloads/",
+   "shows": "“How-to-Hide-Anything-in-Windows.pdf” and “Truecrypt_installation_and_deployment.pdf”.",
+   "interpretation": "Significant awareness of techniques to evade forensic examination and deliberate efforts to conceal potentially incriminating material.",
+   "lines": [
+    "other",
+    "issues"
+   ],
+   "people": [
+    "P-paul",
+    "P-denise"
+   ],
+   "location": "2.1.3; 2.1.5; A1.12"
+  },
+  {
+   "id": "A1.13",
+   "title": "USB device history",
+   "tool": "Autopsy 4.21.0",
+   "access": "Data Artifacts → USB Device Attached",
+   "source": "USB device attachment records",
+   "shows": "Only virtualised devices (VirtualBox ROOT HUB entries that were used in case creation); no physical USB storage devices logged.",
+   "interpretation": "No removable storage device evidence.",
+   "lines": [
+    "issues"
+   ],
+   "people": [],
+   "location": "2.1.5; A1.13"
+  }
+ ],
+ "people": [
+  {
+   "id": "P-paul",
+   "name": "Paul Djanko",
+   "identifier": "pauldjanko@gmail.com",
+   "role": "The Suspect. Denied any involvement at interview.",
+   "kind": "suspect",
+   "location": "1; 2.1.2"
+  },
+  {
+   "id": "P-stuart",
+   "name": "Stuart Tchaikomsiva",
+   "identifier": "Bank: 10-00-00 / 31510604",
+   "role": "Drug courier; “I cover the campus, I do all the drops”. Highest priority.",
+   "kind": "additional",
+   "location": "Table 8"
+  },
+  {
+   "id": "P-kevin",
+   "name": "Kevin",
+   "identifier": "Surname unknown",
+   "role": "Network referrer; “given your number by Kevin”",
+   "kind": "additional",
+   "location": "Table 8"
+  },
+  {
+   "id": "P-reuben",
+   "name": "Reuben Beethomahler",
+   "identifier": "reubenbeethomahler@gmail.com",
+   "role": "BM group member; received file hiding queries",
+   "kind": "additional",
+   "location": "Table 8"
+  },
+  {
+   "id": "P-brahm",
+   "name": "Brahm Ludwig",
+   "identifier": "brahmludwig@gmail.com",
+   "role": "BM group member; Dropbox file sharing",
+   "kind": "additional",
+   "location": "Table 8"
+  },
+  {
+   "id": "P-denise",
+   "name": "Denise Djanko",
+   "identifier": "dinnydjanko@gmail.com",
+   "role": "Spouse; BM group organiser; encryption research",
+   "kind": "additional",
+   "location": "Table 8"
+  },
+  {
+   "id": "P-blogg",
+   "name": "PC Blogg",
+   "identifier": "West Midshires Police",
+   "role": "Examiner (acquisition)",
+   "kind": "officer",
+   "location": "Table 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "D-image",
+   "label": "MMX-Djanko-PC.E01",
+   "kind": "device",
+   "note": "EnCase E01 image of the seized computer, Windows 8.1 Pro, 12.88 GB",
+   "location": "A1.1; Table 2"
+  },
+  {
+   "id": "D-paulD",
+   "label": "PaulD",
+   "kind": "account",
+   "note": "Windows user account with Administrator privileges",
+   "location": "Table 2"
+  },
+  {
+   "id": "D-gmail-paul",
+   "label": "pauldjanko@gmail.com",
+   "kind": "account",
+   "note": "The Suspect’s email address",
+   "location": "2.1.2"
+  },
+  {
+   "id": "D-gmail-denise",
+   "label": "dinnydjanko@gmail.com",
+   "kind": "account",
+   "note": "Denise Djanko’s email address",
+   "location": "2.1.3; Table 8"
+  },
+  {
+   "id": "D-gmail-reuben",
+   "label": "reubenbeethomahler@gmail.com",
+   "kind": "account",
+   "note": "Reuben Beethomahler’s email address",
+   "location": "Table 8"
+  },
+  {
+   "id": "D-gmail-brahm",
+   "label": "brahmludwig@gmail.com",
+   "kind": "account",
+   "note": "Brahm Ludwig’s email address",
+   "location": "Table 8"
+  },
+  {
+   "id": "D-drops",
+   "label": "dropsbirmingham@gmail.com",
+   "kind": "account",
+   "note": "Bounced email address",
+   "location": "2.1.5"
+  },
+  {
+   "id": "D-bank",
+   "label": "10-00-00 / 31510604",
+   "kind": "account",
+   "note": "Sort code and account number given by Stuart Tchaikomsiva",
+   "location": "Table 4; A4.7"
+  },
+  {
+   "id": "D-dropbox",
+   "label": "Dropbox",
+   "kind": "service",
+   "note": "Cloud storage, installed 16/02/2023",
+   "location": "Table 3; Table 7"
+  },
+  {
+   "id": "D-wetransfer",
+   "label": "WeTransfer",
+   "kind": "service",
+   "note": "Large file transfer service named in the BM correspondence",
+   "location": "Table 7"
+  }
+ ],
+ "edges": [
+  {
+   "from": "P-paul",
+   "to": "D-image",
+   "label": "Computer seized at his residential address",
+   "location": "1"
+  },
+  {
+   "from": "D-image",
+   "to": "D-paulD",
+   "label": "User account on the system",
+   "location": "Table 2"
+  },
+  {
+   "from": "P-paul",
+   "to": "D-gmail-paul",
+   "label": "His email address",
+   "location": "2.1.2"
+  },
+  {
+   "from": "P-stuart",
+   "to": "P-paul",
+   "label": "Email correspondence, 14 to 16 February 2023",
+   "location": "2.1.2"
+  },
+  {
+   "from": "P-kevin",
+   "to": "P-stuart",
+   "label": "Referred Stuart to the Suspect (“given your number by Kevin”)",
+   "location": "Table 4; A4.7"
+  },
+  {
+   "from": "P-stuart",
+   "to": "D-bank",
+   "label": "Gave bank details, 15/02/2023 20:19",
+   "location": "A2; A4.7"
+  },
+  {
+   "from": "P-paul",
+   "to": "P-denise",
+   "label": "Spouse",
+   "location": "2.1.3"
+  },
+  {
+   "from": "P-denise",
+   "to": "D-gmail-denise",
+   "label": "Her email address",
+   "location": "2.1.3"
+  },
+  {
+   "from": "P-denise",
+   "to": "P-reuben",
+   "label": "Emails on 14/02/2023 and 17/02/2023 (BM meeting; hiding files)",
+   "location": "A2"
+  },
+  {
+   "from": "P-reuben",
+   "to": "D-gmail-reuben",
+   "label": "His email address",
+   "location": "Table 8"
+  },
+  {
+   "from": "P-brahm",
+   "to": "D-gmail-brahm",
+   "label": "His email address",
+   "location": "Table 8"
+  },
+  {
+   "from": "P-brahm",
+   "to": "D-dropbox",
+   "label": "BM group Dropbox file sharing",
+   "location": "Table 8"
+  },
+  {
+   "from": "P-denise",
+   "to": "D-dropbox",
+   "label": "Dropbox named for BM sharing in her correspondence",
+   "location": "Table 7"
+  },
+  {
+   "from": "P-denise",
+   "to": "D-wetransfer",
+   "label": "WeTransfer named for BM sharing in her correspondence",
+   "location": "Table 7"
+  },
+  {
+   "from": "D-image",
+   "to": "D-drops",
+   "label": "Bounced email found on the system",
+   "location": "2.1.5"
+  },
+  {
+   "from": "P-blogg",
+   "to": "D-image",
+   "label": "Acquired the image (recorded 11/03/2023 10:52:30 GMT)",
+   "location": "Table 2"
+  }
+ ],
+ "events": [
+  {
+   "id": "E-strava",
+   "start": "2023-02-10T08:30:00+00:00",
+   "end": null,
+   "title": "Strava cycling - campus reconnaissance (59 mins, 3.75 mi)",
+   "lines": [
+    "drug",
+    "issues"
+   ],
+   "artefacts": [
+    "A1.6"
+   ],
+   "people": [
+    "P-paul"
+   ],
+   "source": "A2; 2.1.2; Figure 12",
+   "note": "Figure 12 shows a duration of 59:35."
+  },
+  {
+   "id": "E-bm-meet",
+   "start": "2023-02-14T12:30:00+00:00",
+   "end": null,
+   "title": "Denise emails Reuben following BM group meeting",
+   "lines": [
+    "other",
+    "suspects"
+   ],
+   "artefacts": [
+    "A1.11",
+    "A1.4"
+   ],
+   "people": [
+    "P-denise",
+    "P-reuben"
+   ],
+   "source": "A2; 2.1.3",
+   "note": "Table 7 quotes “lovely meeting you at the BM meet”."
+  },
+  {
+   "id": "E-tb-install",
+   "start": "2023-02-14T16:09:00+00:00",
+   "end": null,
+   "title": "Mozilla Thunderbird installed",
+   "lines": [
+    "drug"
+   ],
+   "artefacts": [
+    "A1.3"
+   ],
+   "people": [],
+   "source": "A2; Table 3; Figure 2",
+   "note": "Figure 2 lists Mozilla Thunderbird (x86 en-US) v.102.7.2 at 16:08:50 GMT and Mozilla Maintenance Service v.102.7.2 at 16:09:06 GMT."
+  },
+  {
+   "id": "E-contact",
+   "start": "2023-02-14T19:43:00+00:00",
+   "end": null,
+   "title": "Stuart Tchaikomsiva initiates contact regarding university drops",
+   "lines": [
+    "drug",
+    "suspects"
+   ],
+   "artefacts": [
+    "A1.4"
+   ],
+   "people": [
+    "P-stuart",
+    "P-paul",
+    "P-kevin"
+   ],
+   "source": "A2; A4.7",
+   "note": null,
+   "quote": {
+    "from": "P-stuart",
+    "to": "P-paul",
+    "text": "I’ve been given your details because you want a drop at the University. I’ve been given your number by Kevin. I cover the campus, I do all the drops..."
+   }
+  },
+  {
+   "id": "E-instructions",
+   "start": "2023-02-15T06:46:00+00:00",
+   "end": null,
+   "title": "Paul sends drop instructions (times, locations, code phrases)",
+   "lines": [
+    "drug"
+   ],
+   "artefacts": [
+    "A1.4",
+    "A1.7"
+   ],
+   "people": [
+    "P-paul",
+    "P-stuart"
+   ],
+   "source": "A2; A4.7",
+   "note": null,
+   "quote": {
+    "from": "P-paul",
+    "to": "P-stuart",
+    "text": "three bags, each bag is £75 cash, don’t take any nonsense, no cash no bag... The customer phrase is ‘where is the Ramphael Building’, your answer is ‘yes follow me’..."
+   }
+  },
+  {
+   "id": "E-bank",
+   "start": "2023-02-15T20:19:00+00:00",
+   "end": null,
+   "title": "Stuart provides bank details (10-00-00 / 31510604)",
+   "lines": [
+    "drug",
+    "suspects"
+   ],
+   "artefacts": [
+    "A1.4"
+   ],
+   "people": [
+    "P-stuart",
+    "P-paul"
+   ],
+   "source": "A2; A4.7",
+   "note": null,
+   "quote": {
+    "from": "P-stuart",
+    "to": "P-paul",
+    "text": "Sort code 10-00-00 account number 31510604"
+   }
+  },
+  {
+   "id": "E-sentence",
+   "start": "2023-02-15T20:29:00+00:00",
+   "end": null,
+   "title": "“Blue bean drops are £40. Too risky it’s a two year sentence”",
+   "lines": [
+    "drug"
+   ],
+   "artefacts": [
+    "A1.4"
+   ],
+   "people": [
+    "P-stuart",
+    "P-paul"
+   ],
+   "source": "A2; A4.7",
+   "note": null,
+   "quote": {
+    "from": "P-stuart",
+    "to": "P-paul",
+    "text": "Blue bean drops are £40. Too risky it’s a two year sentence. Stay out of CCTV gaze."
+   }
+  },
+  {
+   "id": "E-drops",
+   "start": "2023-02-16T10:30:00+00:00",
+   "end": "2023-02-16T11:00:00+00:00",
+   "title": "Scheduled drug drops at University of Warwick",
+   "lines": [
+    "drug"
+   ],
+   "artefacts": [
+    "A1.4",
+    "A1.7"
+   ],
+   "people": [
+    "P-paul",
+    "P-stuart"
+   ],
+   "source": "A2",
+   "note": "The three drops are listed separately in Table 5."
+  },
+  {
+   "id": "E-drop-1",
+   "start": "2023-02-16T10:30:00+00:00",
+   "end": null,
+   "title": "Scheduled drop: Lynchgate car park (bike shed area)",
+   "lines": [
+    "drug"
+   ],
+   "artefacts": [
+    "A1.4",
+    "A1.7"
+   ],
+   "people": [
+    "P-stuart"
+   ],
+   "source": "Table 5",
+   "note": null
+  },
+  {
+   "id": "E-drop-2",
+   "start": "2023-02-16T10:45:00+00:00",
+   "end": null,
+   "title": "Scheduled drop: Whitefields halls of residence (student accommodation)",
+   "lines": [
+    "drug"
+   ],
+   "artefacts": [
+    "A1.4",
+    "A1.7"
+   ],
+   "people": [
+    "P-stuart"
+   ],
+   "source": "Table 5",
+   "note": null
+  },
+  {
+   "id": "E-drop-3",
+   "start": "2023-02-16T11:00:00+00:00",
+   "end": null,
+   "title": "Scheduled drop: third campus location (marked on campus map attachment)",
+   "lines": [
+    "drug"
+   ],
+   "artefacts": [
+    "A1.4",
+    "A1.7"
+   ],
+   "people": [
+    "P-stuart"
+   ],
+   "source": "Table 5",
+   "note": "Section 2.1.2 names the circled Warwick locations as Lynchgate, Whitefields and Heronbank. Table 5 does not name the third location."
+  },
+  {
+   "id": "E-chrome-dropbox",
+   "start": "2023-02-16T11:44:00+00:00",
+   "end": null,
+   "title": "Google Chrome and Dropbox installed",
+   "lines": [
+    "drug",
+    "other"
+   ],
+   "artefacts": [
+    "A1.3",
+    "A4.2.1"
+   ],
+   "people": [],
+   "source": "A2; Table 3; Figures 2 and 3",
+   "note": "Figure 2 lists Google Chrome v.109.0.5414.120 at 11:44:11 GMT but Dropbox v.167.4.4719 at 13:03:40 GMT. Figure 3 shows Dropbox.exe created at 13:03:11 GMT. The chronology groups both at 11:44."
+  },
+  {
+   "id": "E-searches",
+   "start": "2023-02-17T14:00:00+00:00",
+   "end": "2023-02-17T14:50:00+00:00",
+   "title": "Web searches: jelly beans suppliers Birmingham, dark web access",
+   "lines": [
+    "drug",
+    "other",
+    "issues"
+   ],
+   "artefacts": [
+    "A1.5"
+   ],
+   "people": [
+    "P-paul"
+   ],
+   "source": "A2",
+   "note": "Table 6 lists individual entries from 14:00 to 14:02."
+  },
+  {
+   "id": "E-web-1",
+   "start": "2023-02-17T14:00:00+00:00",
+   "end": null,
+   "title": "kaspersky.com - “Is the Dark Web Dangerous?”",
+   "lines": [
+    "other",
+    "issues"
+   ],
+   "artefacts": [
+    "A1.5"
+   ],
+   "people": [],
+   "source": "Table 6",
+   "note": "Forensic significance in Table 6: Dark web research."
+  },
+  {
+   "id": "E-web-2",
+   "start": "2023-02-17T14:01:00+00:00",
+   "end": null,
+   "title": "“How to access the dark web” - Google search",
+   "lines": [
+    "other",
+    "issues"
+   ],
+   "artefacts": [
+    "A1.5"
+   ],
+   "people": [],
+   "source": "Table 6",
+   "note": "Forensic significance in Table 6: Criminal network interest."
+  },
+  {
+   "id": "E-web-3",
+   "start": "2023-02-17T14:01:00+00:00",
+   "end": null,
+   "title": "expressvpn.com - Dark web access guide",
+   "lines": [
+    "other",
+    "issues"
+   ],
+   "artefacts": [
+    "A1.5"
+   ],
+   "people": [],
+   "source": "Table 6",
+   "note": "Forensic significance in Table 6: Anonymous browsing."
+  },
+  {
+   "id": "E-web-4",
+   "start": "2023-02-17T14:01:00+00:00",
+   "end": null,
+   "title": "“Supplier red jelly beans Birmingham”",
+   "lines": [
+    "drug",
+    "issues"
+   ],
+   "artefacts": [
+    "A1.5"
+   ],
+   "people": [],
+   "source": "Table 6; Figure 4",
+   "note": "Forensic significance in Table 6: Drug supplier search. Figure 4 shows the search term at 2023-02-17 14:01:43 GMT."
+  },
+  {
+   "id": "E-web-5",
+   "start": "2023-02-17T14:02:00+00:00",
+   "end": null,
+   "title": "apps.apple.com - “Private Browser: The Dark Web”",
+   "lines": [
+    "other",
+    "issues"
+   ],
+   "artefacts": [
+    "A1.5"
+   ],
+   "people": [],
+   "source": "Table 6",
+   "note": "Forensic significance in Table 6: Anonymity tools."
+  },
+  {
+   "id": "E-web-6",
+   "start": "2023-02-17T14:02:00+00:00",
+   "end": null,
+   "title": "candyroom.co.uk/jelly-beans-cherry",
+   "lines": [
+    "drug"
+   ],
+   "artefacts": [
+    "A1.5"
+   ],
+   "people": [],
+   "source": "Table 6; Figure 6",
+   "note": "Forensic significance in Table 6: Supplier research. Figure 6 caption gives 2023-02-17 at 14:02:57 GMT."
+  },
+  {
+   "id": "E-web-7",
+   "start": "2023-02-17T14:02:00+00:00",
+   "end": null,
+   "title": "bulkwholesalesweets.co.uk/wholesale-jelly-beans",
+   "lines": [
+    "drug"
+   ],
+   "artefacts": [
+    "A1.5"
+   ],
+   "people": [],
+   "source": "Table 6",
+   "note": "Forensic significance in Table 6: Bulk supplier research."
+  },
+  {
+   "id": "E-hiding",
+   "start": "2023-02-17T14:25:00+00:00",
+   "end": null,
+   "title": "Denise asks Reuben about “best method of hiding files”",
+   "lines": [
+    "other",
+    "suspects",
+    "issues"
+   ],
+   "artefacts": [
+    "A1.11",
+    "A1.4"
+   ],
+   "people": [
+    "P-denise",
+    "P-reuben"
+   ],
+   "source": "A2; 2.1.3; A4.7",
+   "note": null,
+   "quote": {
+    "from": "P-denise",
+    "to": "P-reuben",
+    "text": "I wanted to ask what the best method of hiding files is? A bit worried that these files will be seen by someone."
+   }
+  },
+  {
+   "id": "E-foxit",
+   "start": "2023-02-17T15:02:00+00:00",
+   "end": null,
+   "title": "Foxit PDF Reader installed (for encryption tutorials)",
+   "lines": [
+    "other",
+    "issues"
+   ],
+   "artefacts": [
+    "A1.3",
+    "A1.12"
+   ],
+   "people": [],
+   "source": "A2; Table 3; Figure 2",
+   "note": "Figure 2 lists Foxit PDF Reader v.12.1.0.15250 at 15:02:20 GMT."
+  },
+  {
+   "id": "E-acquired",
+   "start": "2023-03-11T10:52:30+00:00",
+   "end": null,
+   "title": "Forensic image acquired by PC Blogg",
+   "lines": [
+    "case"
+   ],
+   "artefacts": [
+    "A1.1"
+   ],
+   "people": [
+    "P-blogg"
+   ],
+   "source": "Table 2; A1.1; Figure 1",
+   "note": "As recorded. This date is earlier than the warrant date, and the report does not explain the difference."
+  },
+  {
+   "id": "E-warrant",
+   "start": "2023-03-22T06:10:00+00:00",
+   "end": null,
+   "title": "WARRANT EXECUTED - Computer seized",
+   "lines": [
+    "case"
+   ],
+   "artefacts": [],
+   "people": [
+    "P-paul"
+   ],
+   "source": "A2; 1",
+   "note": null
+  }
+ ],
+ "emailSummary": [
+  {
+   "category": "Drug Terminology",
+   "details": "“Blue beans” - established as referring to Class B controlled substances"
+  },
+  {
+   "category": "Pricing Structure",
+   "details": "£75 per unit (customer price); £40 per delivery (courier payment to Stuart)"
+  },
+  {
+   "category": "Banking Details",
+   "details": "Sort Code: 10-00-00 / Account Number: 31510604 (Stuart Tchaikomsiva)"
+  },
+  {
+   "category": "Criminal Awareness",
+   "details": "“Too risky it’s a two year sentence” - demonstrates knowledge of illegality"
+  },
+  {
+   "category": "Operational Security",
+   "details": "Code phrase: “Where is the Ramphael Building” / “Yes follow me”"
+  },
+  {
+   "category": "Counter-Surveillance",
+   "details": "“Stay out of CCTV gaze” - awareness of surveillance avoidance"
+  },
+  {
+   "category": "Network Referral",
+   "details": "“I’ve been given your number by Kevin” - indicates wider criminal network"
+  }
+ ],
+ "bm": [
+  {
+   "indicator": "Regular meetings",
+   "evidence": "“lovely meeting you at the BM meet”"
+  },
+  {
+   "indicator": "Large file transfers",
+   "evidence": "Use of WeTransfer and Dropbox for sharing"
+  },
+  {
+   "indicator": "Physical media exchange",
+   "evidence": "“easier to swap” hard disks at meetings"
+  },
+  {
+   "indicator": "Secrecy concerns",
+   "evidence": "“can’t possibly risk it getting somewhere else right??”"
+  }
+ ],
+ "acpo": [
+  "No action taken should change data on digital evidence.",
+  "Competent persons should access original data only when necessary.",
+  "An audit trail of all processes applied should be created and preserved.",
+  "The person in charge of the investigation has overall responsibility for ensuring these principles are followed."
+ ],
+ "method": [
+  {
+   "step": "1",
+   "title": "Warrant executed",
+   "detail": "Officers from West Midshires Police executed a warrant at The Suspect’s address on 22nd March 2023 at 06:10 hours. The computer was seized.",
+   "stated": "yes",
+   "location": "1; A2"
+  },
+  {
+   "step": "2",
+   "title": "Forensic image acquired",
+   "detail": "EnCase E01 image MMX-Djanko-PC.E01 acquired by PC Blogg, recorded as 11 March 2023, 10:52:30 GMT. Figure 1 records case number MMX-2, evidence number 02 and acquiry software ADI3.1.2.0.",
+   "stated": "yes",
+   "location": "Table 2; A1.1; Figure 1"
+  },
+  {
+   "step": "3",
+   "title": "Write blocking",
+   "detail": "The report does not say whether a write blocker was used, or which one.",
+   "stated": "no",
+   "location": ""
+  },
+  {
+   "step": "4",
+   "title": "Hashes recorded at acquisition",
+   "detail": "MD5 608ec9b3ccb38f87aaee4770b1483c53 and SHA1 c5d50594bc4bdeaa77cf49d0c741e67a04ec2a59. No SHA-256 value is recorded.",
+   "stated": "yes",
+   "location": "A1.1; Figure 1"
+  },
+  {
+   "step": "5",
+   "title": "Integrity verified before examination",
+   "detail": "Hash values calculated with Autopsy’s built-in verification (Data Sources → Right-click on image → View Summary) and compared against those recorded at acquisition: VERIFIED - Hashes match acquisition records.",
+   "stated": "yes",
+   "location": "2.1.1; Table 1; A1.1"
+  },
+  {
+   "step": "6",
+   "title": "Artefact examination in Autopsy 4.21.0",
+   "detail": "Operating system information, installed programs, e-mail messages and attachments, web history, recent documents (JumpLists), Prefetch, ShellBags, keyword search, Downloads and USB device records [A1.2 to A1.13].",
+   "stated": "yes",
+   "location": "A1.2 to A1.13"
+  },
+  {
+   "step": "7",
+   "title": "Chain of custody record",
+   "detail": "The report gives no continuity record (exhibit labels, bag seals, handovers or storage) beyond the acquisition details above.",
+   "stated": "no",
+   "location": ""
+  },
+  {
+   "step": "8",
+   "title": "Principles followed",
+   "detail": "ACPO Good Practice Guide for Digital Evidence (2012); the four ACPO principles were adhered to throughout.",
+   "stated": "yes",
+   "location": "A1.1"
+  },
+  {
+   "step": "9",
+   "title": "Report",
+   "detail": "Written for West Midshires Crown Court on behalf of the Prosecution, dated 15 December 2025, with times in GMT and a glossary for non-technical readers.",
+   "stated": "yes",
+   "location": "Cover page; 1"
+  }
+ ],
+ "glossary": [
+  {
+   "term": "ACPO",
+   "definition": "Association of Chief Police Officers. A body that published guidelines for handling digital evidence in criminal investigations."
+  },
+  {
+   "term": "Autopsy",
+   "definition": "An open-source digital forensics platform used to analyse hard drives and digital media."
+  },
+  {
+   "term": "Dark Web",
+   "definition": "A part of the internet not indexed by standard search engines, requiring special software to access. Often associated with illegal activities."
+  },
+  {
+   "term": "Dropbox",
+   "definition": "A cloud-based file storage and sharing service."
+  },
+  {
+   "term": "E01",
+   "definition": "EnCase Evidence File format. A forensic disk image format with built-in integrity verification."
+  },
+  {
+   "term": "Forensic Image",
+   "definition": "An exact, bit-for-bit copy of a digital storage device preserving all data for analysis."
+  },
+  {
+   "term": "GMT",
+   "definition": "Greenwich Mean Time. Standard time zone reference used in forensic investigations."
+  },
+  {
+   "term": "Hash Value",
+   "definition": "A unique digital fingerprint calculated from data. If data changes, the hash changes."
+  },
+  {
+   "term": "JumpList",
+   "definition": "A Windows feature recording recently accessed files for each application."
+  },
+  {
+   "term": "MD5",
+   "definition": "Message Digest 5. A cryptographic hash function producing a 128-bit fingerprint."
+  },
+  {
+   "term": "Mozilla Thunderbird",
+   "definition": "A free email client application that stores emails locally."
+  },
+  {
+   "term": "NTFS",
+   "definition": "New Technology File System. Standard Windows file system."
+  },
+  {
+   "term": "Prefetch",
+   "definition": "A Windows feature recording when programs are executed."
+  },
+  {
+   "term": "Registry",
+   "definition": "A Windows database storing configuration settings containing forensic artefacts."
+  },
+  {
+   "term": "SHA1",
+   "definition": "Secure Hash Algorithm 1. A cryptographic hash function producing a 160-bit fingerprint."
+  },
+  {
+   "term": "ShellBag",
+   "definition": "Windows registry entries recording folder navigation history, including on removed devices."
+  },
+  {
+   "term": "Strava",
+   "definition": "A mobile application for tracking physical exercise activities with GPS."
+  },
+  {
+   "term": "TrueCrypt",
+   "definition": "Discontinued encryption software for creating encrypted volumes."
+  },
+  {
+   "term": "USB",
+   "definition": "Universal Serial Bus. Standard for connecting portable storage devices."
+  },
+  {
+   "term": "VPN",
+   "definition": "Virtual Private Network. Technology providing encrypted, anonymous internet connections."
+  },
+  {
+   "term": "WeTransfer",
+   "definition": "A cloud-based file transfer service for sending large files."
+  }
+ ],
+ "opinion": [
+  {
+   "q": "1",
+   "question": "Is there evidence connecting The Suspect to drug distribution?",
+   "answer": "In my professional opinion, there IS enough substantial evidence connecting the suspect to the distribution of controlled substances. The email correspondence with Stuart Tchaikomsiva established a detailed set of arrangements for controlled substance deliveries including:",
+   "points": [
+    "Specific pricing structure (£75 per unit to customers, £40 per delivery to courier)",
+    "Banking details for payment (Sort Code 10-00-00, Account Number 31510604)",
+    "Precise delivery locations and times at the University of Warwick",
+    "Operational security measures including code phrases and CCTV avoidance",
+    "Awareness of criminal penalties (“two year sentence”)"
+   ],
+   "closing": "The Web browser history has revealed a list of active searches for the drug suppliers in Birmingham the day after arranging Warwick deliveries. During investigation, Campus maps with annotated delivery locations and Strava reconnaissance activity four days prior to initial contact further corroborate planned distribution operations."
+  },
+  {
+   "q": "2",
+   "question": "Is there evidence of other illegal activity?",
+   "answer": "In my professional opinion, there IS sufficient evidence that is warranting further investigation into further additional illegal activity.",
+   "points": [],
+   "closing": "The “BM” file-sharing group demonstrated a concerning behaviour including organised meetings, large file transfers, physical media exchange to avoid the digital trails, and then explicit secrecy concerns. The nature of the shared files could not be determined from the available evidence but also then warrants specialist investigation for potential distribution of illegal content. Additionally, here the extensive research into dark web access queries and research, anonymous browsing tools (VPN, private browsers), and then the encryption software suggests the potential involvement in certain criminal networks beyond the drug distributions already identified."
+  },
+  {
+   "q": "3",
+   "question": "Are there other suspects?",
+   "answer": "In my opinion, YES, the following the individuals warrant investigation:",
+   "points": [
+    "Stuart Tchaikomsiva (HIGHEST PRIORITY) - The Drug courier with banking details available enabling a financial investigation",
+    "Kevin (surname unknown) - The Network referrer who facilitated the initial contact",
+    "Reuben Beethomahler - BM group member who had received encryption queries",
+    "Brahm Ludwig - BM group members involved in the Dropbox file sharing",
+    "Denise Djanko - Spouse, BM group organiser, conducting an encryption research"
+   ],
+   "closing": ""
+  },
+  {
+   "q": "4",
+   "question": "Are there any other relevant issues?",
+   "answer": "I would like to draw attention to the following matters of significance:",
+   "points": [
+    "Anti-Forensic Awareness: The downloaded encryption tutorials, dark web research, VPN interest, and also the file hiding queries indicate a very sophisticated awareness of evidence concealment techniques from the user. There may be additional encrypted or hidden data may exist.",
+    "Campus Reconnaissance: The Strava data (screenshot) confirms a pre-planned surveillance of delivery locations four days before initiating a contact with the courier, furthermore demonstrating premeditation.",
+    "Birmingham Expansion: The evidence here suggests a properly planned expansion to the University of Birmingham, which indicates an operational distribution network potentially larger than the one currently understood.",
+    "Financial Investigation Opportunity: The banking details provided by Stuart Tchaikomsiva (Sort Code 10-00-00, Account 31510604) enable an immediate financial investigation and potential asset recovery as well."
+   ],
+   "closing": ""
+  }
+ ],
+ "uncertain": [
+  {
+   "point": "The nature of the files shared by the “BM” group could not be determined from the available evidence.",
+   "location": "2.1.3"
+  },
+  {
+   "point": "Kevin’s surname is unknown.",
+   "location": "Table 8"
+  },
+  {
+   "point": "The recorded acquisition date (11 March 2023) is earlier than the warrant (22 March 2023). The report does not explain this.",
+   "location": "Table 2; A1.1"
+  },
+  {
+   "point": "The chronology puts the Chrome and Dropbox installs at 11:44 on 16/02/2023, but Figure 2 lists Dropbox at 13:03:40 GMT.",
+   "location": "A2; Figure 2"
+  },
+  {
+   "point": "Table 5 does not name the third drop location. Section 2.1.2 names Heronbank among the circled Warwick locations.",
+   "location": "Table 5; 2.1.2"
+  },
+  {
+   "point": "The chronology gives a 14:00 to 14:50 search window on 17/02/2023, but Table 6 lists entries only from 14:00 to 14:02.",
+   "location": "A2; Table 6"
+  },
+  {
+   "point": "No SHA-256 value was recorded for the image; integrity rests on MD5 and SHA1.",
+   "location": "Figure 1"
+  },
+  {
+   "point": "The ShellBag source path is cut off in the report (“/vol_vol3/Users/PaulD/AppData/L”).",
+   "location": "A1.10"
+  },
+  {
+   "point": "The JumpList section describes the artefact but lists no individual entries.",
+   "location": "2.1.2; A1.8"
+  },
+  {
+   "point": "The sender of the bounced email to dropsbirmingham@gmail.com is not stated.",
+   "location": "2.1.5"
+  },
+  {
+   "point": "Only virtual USB devices were found; possible encrypted or hidden data was not accessed.",
+   "location": "2.1.5; 3"
+  }
+ ],
+ "update2026": {
+  "checked": "2026-12-01",
+  "note": "Not part of the original report. Each item was checked against the cited page on the date shown. Items I could not verify are left out.",
+  "items": [
+   {
+    "id": "fsr-code",
+    "title": "The Forensic Science Regulator's Code is now statutory",
+    "changed": [
+     "The Forensic Science Regulator Act 2021 was commenced in full on 2 October 2023. Version 1 of the statutory Code of Practice came into force that day.",
+     "Version 2 of the Code came into force at 00:01 on 2 October 2025 and replaced version 1.",
+     "Work of the kind in this report falls under FSA DIG 100, \"Data capture, processing and analysis from digital storage devices\" (section 70). The Code requires accreditation to ISO/IEC 17025:2017 for it (section 70.2).",
+     "A practitioner who has not complied must say so in the report, in set wording, with an annex covering competence, method validity, method documentation, equipment and environment (section 31.3)."
+    ],
+    "differently": [
+     "Add a statement of compliance with the Code, or a declaration of non-compliance with the annex the Code asks for. The report cites only the ACPO guide (2012).",
+     "State the accreditation status of the unit for DIG 100, and how Autopsy 4.21.0 was validated for each artefact type relied on."
+    ],
+    "sources": [
+     {
+      "label": "Forensic Science Regulator, Forensic science activities: statutory code of practice, version 2 (GOV.UK)",
+      "url": "https://www.gov.uk/government/publications/forensic-science-activities-statutory-code-of-practice-version-2/forensic-science-activities-statutory-code-of-practice-version-2-accessible",
+      "accessed": "2026-12-01"
+     }
+    ]
+   },
+   {
+    "id": "standards",
+    "title": "The standards to cite",
+    "changed": [
+     "ISO/IEC 27037:2012 (identification, collection, acquisition and preservation of digital evidence) is current. It was last reviewed and confirmed in 2018.",
+     "ISO/IEC 27041:2015 (assuring suitability and adequacy of investigative methods) and ISO/IEC 27042:2015 (analysis and interpretation of digital evidence) were confirmed in 2021. Both went through a further systematic review in 2026, which closed on 3 September 2026.",
+     "ISO 21043 Forensic sciences now has published parts: Part 1 Vocabulary (2025), Part 3 Analysis (2025), Part 4 Interpretation (2025) and Part 5 Reporting (2025). Part 2 is the 2018 edition, with a revised draft (ISO/DIS 21043-2) under development."
+    ],
+    "differently": [
+     "Map the acquisition and preservation steps to ISO/IEC 27037, and say which steps were done by the police and which by the examiner.",
+     "Keep analysis, interpretation and reporting apart, as ISO 21043 Parts 3, 4 and 5 do. The opinion section mixes findings and conclusions in one place."
+    ],
+    "sources": [
+     {
+      "label": "ISO/IEC 27037:2012 (iso.org)",
+      "url": "https://www.iso.org/standard/44381.html",
+      "accessed": "2026-12-01"
+     },
+     {
+      "label": "ISO/IEC 27041:2015 (iso.org)",
+      "url": "https://www.iso.org/standard/44405.html",
+      "accessed": "2026-12-01"
+     },
+     {
+      "label": "ISO/IEC 27042:2015 (iso.org)",
+      "url": "https://www.iso.org/standard/44406.html",
+      "accessed": "2026-12-01"
+     },
+     {
+      "label": "ISO ICS 07.140 Forensic science, list of ISO 21043 parts (iso.org)",
+      "url": "https://www.iso.org/ics/07.140.html",
+      "accessed": "2026-12-01"
+     }
+    ]
+   },
+   {
+    "id": "presumption",
+    "title": "The presumption that computers work is under review",
+    "changed": [
+     "On 21 January 2025 the Ministry of Justice opened a call for evidence on the common law presumption that a computer was operating correctly unless there is evidence to the contrary. It cites the Post Office Horizon convictions. It closed on 15 April 2025.",
+     "The proposed scope covers evidence generated by software, \"including Artificial Intelligence and algorithms\", as distinct from wider digital evidence such as messages recorded by a device.",
+     "On 1 December 2026 the GOV.UK page still showed a closed call for evidence with no outcome published.",
+     "A JUSTICE briefing dated 4 February 2026 backed Amendment 61 to the Victims and Courts Bill at House of Lords Committee Stage, to remove the presumption. It said the Ministry of Justice had not yet released a response. I did not verify what happened to the amendment."
+    ],
+    "differently": [
+     "Do not rest on \"VERIFIED\" tool output alone. Say how each parser result was checked, for example by reading the raw record or using a second tool.",
+     "Address the report's own inconsistencies before trial: the acquisition date that precedes the warrant, and the Dropbox install time that differs between the chronology and Figure 2.",
+     "Treat screenshots, such as the Strava image and the annotated maps, as images whose origin needs showing, not as proof of the activity they depict."
+    ],
+    "sources": [
+     {
+      "label": "Ministry of Justice, Use of evidence generated by software in criminal proceedings: call for evidence (GOV.UK)",
+      "url": "https://www.gov.uk/government/calls-for-evidence/use-of-evidence-generated-by-software-in-criminal-proceedings/use-of-evidence-generated-by-software-in-criminal-proceedings-call-for-evidence",
+      "accessed": "2026-12-01"
+     },
+     {
+      "label": "Call for evidence landing page and status (GOV.UK)",
+      "url": "https://www.gov.uk/government/calls-for-evidence/use-of-evidence-generated-by-software-in-criminal-proceedings",
+      "accessed": "2026-12-01"
+     },
+     {
+      "label": "JUSTICE, Victims and Courts Bill: Amendment 61 (computer generated evidence) briefing, 4 February 2026",
+      "url": "https://cdn.prod.website-files.com/67becde70dae19a9e5ea2bc3/6996beb24447ff214b4e2439_Amendment%2061%20(Computer%20generated%20evidence)%20-%20Victims%20and%20Courts%20Bill%20-%20Briefing%20(2026).pdf",
+      "accessed": "2026-12-01"
+     }
+    ]
+   },
+   {
+    "id": "horizon",
+    "title": "The Post Office Horizon IT Inquiry",
+    "changed": [
+     "Volume 1 of the Inquiry's final report was published on 8 July 2025.",
+     "The Inquiry's reports page lists a further progress update from the Chair dated 8 July 2026. I did not find later volumes listed there on 1 December 2026."
+    ],
+    "differently": [
+     "Expect the reliability of software-derived evidence to be challenged, and disclose the tool versions, settings and known limits up front."
+    ],
+    "sources": [
+     {
+      "label": "Post Office Horizon IT Inquiry, Reports and statements",
+      "url": "https://www.postofficehorizoninquiry.org.uk/reports-and-statements",
+      "accessed": "2026-12-01"
+     }
+    ]
+   }
+  ],
+  "not_verified": [
+   "Changes in practice for encrypted messaging and ephemeral apps, cloud and remote acquisition, and mobile full file system extraction.",
+   "Specific guidance on authenticating AI-generated or deepfake media, beyond the scope wording of the Ministry of Justice call for evidence."
+  ]
+ }
+}
