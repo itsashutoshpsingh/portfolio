@@ -1,14 +1,14 @@
 {
  "fictional": true,
  "case": {
-  "title": "Rex vs Djanko",
+  "title": "R v D",
   "court": "West Midshires Crown Court",
   "reference": "WM-2023-0322-CW",
   "dated": "15 December 2025",
   "field": "Digital Forensics",
   "on_behalf_of": "The Prosecution",
   "instructed_by": "West Midshires Police",
-  "subject": "Possession and distribution of controlled substances (“Jelly Beans”) contrary to the Misuse of Jelly Beans Act 2007. Warrant executed at the residential address of Paul Djanko on 22nd March 2023 at 06:10 hours following intelligence suggesting involvement in drug distribution at university campuses.",
+  "subject": "Possession and distribution of controlled substances (“Jelly Beans”) contrary to the Misuse of Jelly Beans Act 2007. Warrant executed at the residential address of PD on 22nd March 2023 at 06:10 hours following intelligence suggesting involvement in drug distribution at university campuses.",
   "interview": "During a subsequent interview, The Suspect denied any involvement in the possession or supply of controlled substances.",
   "timezone": "All timestamps referenced throughout this report are in Greenwich Mean Time (GMT) unless stated otherwise.",
   "word_count": "2276"
@@ -47,7 +47,7 @@
   }
  ],
  "exhibit": {
-  "reference": "MMX-Djanko-PC.E01",
+  "reference": "MMX-PC.E01",
   "format": "EnCase E01 forensic image",
   "md5": "608ec9b3ccb38f87aaee4770b1483c53",
   "sha1": "c5d50594bc4bdeaa77cf49d0c741e67a04ec2a59",
@@ -57,9 +57,9 @@
   "timezone": "Europe/London (GMT/BST)",
   "size": "12.88 GB (12,884,901,888 bytes)",
   "size_bytes": "12884901888",
-  "user_account": "PaulD (Administrator privileges)",
+  "user_account": "PD (Administrator privileges)",
   "acquired": "11th March 2023, 10:52:30 GMT",
-  "acquired_by": "PC Blogg",
+  "acquired_by": "PC B",
   "case_number": "MMX-2",
   "evidence_number": "02",
   "acquiry_software": "ADI3.1.2.0",
@@ -106,14 +106,14 @@
    "title": "Hash verification",
    "tool": "Autopsy 4.21.0",
    "access": "Data Sources → Right-click on image → View Summary",
-   "source": "MMX-Djanko-PC.E01 (Figure 1 file path D:\\_MyCases\\MMX-Djanko\\_DFI\\MMX-Djanko-PC.E01)",
+   "source": "MMX-PC.E01 (Figure 1 file path D:\\_MyCases\\MMX-D\\_DFI\\MMX-PC.E01)",
    "shows": "MD5 608ec9b3ccb38f87aaee4770b1483c53 and SHA1 c5d50594bc4bdeaa77cf49d0c741e67a04ec2a59, matching the values recorded at acquisition.",
    "interpretation": "The verification has confirmed that the evidence had not been modified since seizure.",
    "lines": [
     "case"
    ],
    "people": [
-    "P-blogg"
+    "P-b"
    ],
    "location": "2.1.1; Table 1; A1.1; Figure 1"
   },
@@ -122,14 +122,14 @@
    "title": "System information",
    "tool": "Autopsy 4.21.0",
    "access": "Data Artifacts → Operating System Information",
-   "source": "MMX-Djanko-PC.E01",
-   "shows": "Microsoft Windows 8.1 Pro; time zone Europe/London (GMT/BST); user account PaulD with Administrator privileges.",
+   "source": "MMX-PC.E01",
+   "shows": "Microsoft Windows 8.1 Pro; time zone Europe/London (GMT/BST); user account PD with Administrator privileges.",
    "interpretation": "Establishes the system configuration and the time zone used to read timestamps.",
    "lines": [
     "case"
    ],
    "people": [
-    "P-paul"
+    "P-pd"
    ],
    "location": "2.1.1; Table 2; A1.2"
   },
@@ -140,13 +140,13 @@
    "access": "Data Artifacts → Installed Programs",
    "source": "Windows SOFTWARE registry hive (Source Name column in Figure 2)",
    "shows": "Mozilla Thunderbird installed 14/02/2023; Google Chrome and Dropbox installed 16/02/2023; Foxit PDF Reader installed 17/02/2023.",
-   "interpretation": "The temporal proximity of software installations to the key events here is significant: Mozilla Thunderbird was installed on 14th February 2023, which is the same date as the initial contact with Stuart Tchaikomsiva regarding drug distribution.",
+   "interpretation": "The temporal proximity of software installations to the key events here is significant: Mozilla Thunderbird was installed on 14th February 2023, which is the same date as the initial contact with ST regarding drug distribution.",
    "lines": [
     "drug",
     "other"
    ],
    "people": [
-    "P-paul"
+    "P-pd"
    ],
    "location": "2.1.1; Table 3; A1.3; Figure 2"
   },
@@ -155,14 +155,14 @@
    "title": "Dropbox.exe flagged as cloud storage",
    "tool": "Autopsy 4.21.0 (Interesting Items)",
    "access": "Interesting Items → Cloud Storage",
-   "source": "/img_MMX-Djanko-PC.E01/vol_vol3/Program Files/Dropbox/Client/Dropbox.exe",
+   "source": "/img_MMX-PC.E01/vol_vol3/Program Files/Dropbox/Client/Dropbox.exe",
    "shows": "Dropbox.exe, 11304672 bytes, created 2023-02-16 13:03:11 GMT, MD5 7cac4ac28c6ed48175c5b34b916fb919, SHA-256 4ae7e7f1b76357d38874974f355aff71d9c285644544e76eda26e5cdbde80a13.",
    "interpretation": "Dropbox.exe flagged as Cloud Storage, installed 16th February 2023. Table 3 links Dropbox to the BM group files.",
    "lines": [
     "other"
    ],
    "people": [
-    "P-brahm"
+    "P-bl"
    ],
    "location": "Figure 3; Table 3"
   },
@@ -171,17 +171,17 @@
    "title": "Email messages (Mozilla Thunderbird)",
    "tool": "Autopsy 4.21.0",
    "access": "Data Artifacts → E-Mail Messages",
-   "source": "Mozilla Thunderbird profile (mail store under /vol_vol3/Users/PaulD/AppData/Roaming/Thunderbird/Profiles/3bvv6gm3.default-release/Mail/pop.gmail.com/, per Figure 9)",
-   "shows": "Correspondence between the Suspect (pauldjanko@gmail.com) and Stuart Tchaikomsiva between 14th and 16th February 2023: pricing, bank details, drop times and locations, code phrases.",
+   "source": "Mozilla Thunderbird profile (mail store under /vol_vol3/Users/PD/AppData/Roaming/Thunderbird/Profiles/3bvv6gm3.default-release/Mail/pop.gmail.com/, per Figure 9)",
+   "shows": "Correspondence between the Suspect (PD's Gmail account) and ST between 14th and 16th February 2023: pricing, bank details, drop times and locations, code phrases.",
    "interpretation": "The communications established a comprehensive drug distribution arrangement.",
    "lines": [
     "drug",
     "suspects"
    ],
    "people": [
-    "P-paul",
-    "P-stuart",
-    "P-kevin"
+    "P-pd",
+    "P-st",
+    "P-k"
    ],
    "location": "2.1.2; Table 4; Table 5; A1.4; A4.7"
   },
@@ -190,8 +190,8 @@
    "title": "Web browser history (Google Chrome)",
    "tool": "Autopsy 4.21.0",
    "access": "Data Artifacts → Web History",
-   "source": "/img_MMX-Djanko-PC.E01/vol_vol3/Users/PaulD/AppData/Local/Google/Chrome/User Data/Default/History (Figure 4)",
-   "shows": "Searches and visits on 17th February 2023 between 14:00 and 14:02: dark web guides, “Supplier red jelly beans Birmingham”, jelly bean retailers and wholesalers.",
+   "source": "/img_MMX-PC.E01/vol_vol3/Users/PD/AppData/Local/Google/Chrome/User Data/Default/History (Figure 4)",
+   "shows": "Searches and visits on 17th February 2023 between 14:00 and 14:02: dark web guides, “Supplier red jelly beans City B”, jelly bean retailers and wholesalers.",
    "interpretation": "Given that “jelly beans” is an established terminology for the controlled substances in this case, these searches hold extreme significance towards the case investigation and evidence.",
    "lines": [
     "drug",
@@ -199,7 +199,7 @@
     "issues"
    ],
    "people": [
-    "P-paul"
+    "P-pd"
    ],
    "location": "2.1.2; Table 6; A1.5; Figures 4 to 6"
   },
@@ -209,14 +209,14 @@
    "tool": "Autopsy 4.21.0",
    "access": "Image file within user folders",
    "source": "Image file within user folders (path not stated)",
-   "shows": "3.75mi Road Cycling, Friday, Feb 10 at 08:30, duration 59:35, around the University of Warwick campus.",
-   "interpretation": "Strongly suggesting a pre-planned reconnaissance of the delivery locations, four days before the initial email contact with Stuart Tchaikomsiva.",
+   "shows": "3.75mi Road Cycling, Friday, Feb 10 at 08:30, duration 59:35, around the University A campus.",
+   "interpretation": "Strongly suggesting a pre-planned reconnaissance of the delivery locations, four days before the initial email contact with ST.",
    "lines": [
     "drug",
     "issues"
    ],
    "people": [
-    "P-paul"
+    "P-pd"
    ],
    "location": "2.1.2; A1.6; Figure 12"
   },
@@ -225,16 +225,16 @@
    "title": "Email attachments (campus maps)",
    "tool": "Autopsy 4.21.0",
    "access": "Data Artifacts → E-Mail Messages → Attachments tab",
-   "source": "Thunderbird mail store, e.g. /img_MMX-Djanko-PC.E01/vol_vol3/Users/PaulD/AppData/Roaming/Thunderbird/Profiles/3bvv6gm3.default-release/Mail/pop.gmail.com/Inbox/dropoffbham.PNG (Figure 9)",
-   "shows": "Satellite image of the University of Warwick with drop locations circled (Lynchgate, Whitefields, Heronbank); map of Squires Way, Coventry with the collection point circled; “dropoffbham.PNG” showing the University of Birmingham campus with locations circled.",
+   "source": "Thunderbird mail store, e.g. /img_MMX-PC.E01/vol_vol3/Users/PD/AppData/Roaming/Thunderbird/Profiles/3bvv6gm3.default-release/Mail/pop.gmail.com/Inbox/[drop-off map].PNG (Figure 9)",
+   "shows": "Satellite image of the University A with drop locations circled (drop site 1, drop site 2, drop site 3); map of a residential street, City A with the collection point circled; “[drop-off map].PNG” showing the University B campus with locations circled.",
    "interpretation": "Visual evidence of the planned distribution locations, and of planned expansion to an additional university.",
    "lines": [
     "drug",
     "issues"
    ],
    "people": [
-    "P-paul",
-    "P-stuart"
+    "P-pd",
+    "P-st"
    ],
    "location": "2.1.2; 2.1.5; A1.7; Figures 9 to 11"
   },
@@ -250,7 +250,7 @@
     "drug"
    ],
    "people": [
-    "P-paul"
+    "P-pd"
    ],
    "location": "2.1.2; A1.8"
   },
@@ -266,7 +266,7 @@
     "drug"
    ],
    "people": [
-    "P-paul"
+    "P-pd"
    ],
    "location": "2.1.2; A1.9"
   },
@@ -275,14 +275,14 @@
    "title": "ShellBags",
    "tool": "Autopsy 4.21.0",
    "access": "Registry hive analysis",
-   "source": "UsrClass.dat registry hive at /vol_vol3/Users/PaulD/AppData/L… (the path is cut off in the report). Figure 7 also shows NTUSER.DAT entries under Software\\Microsoft\\Windows\\Shell\\Bags\\1\\Desktop",
-   "shows": "Folder navigation history. Figure 7 lists Desktop items 3Drops16-2-23.PNG, blue.png, colletionBirminghamVincentDrive.PNG, dropoffbham.PNG, SW.PNG, warwick campus.PNG and bhamdrop 170223.pdf.",
+   "source": "UsrClass.dat registry hive at /vol_vol3/Users/PD/AppData/L… (the path is cut off in the report). Figure 7 also shows NTUSER.DAT entries under Software\\Microsoft\\Windows\\Shell\\Bags\\1\\Desktop",
+   "shows": "Folder navigation history. Figure 7 lists Desktop items 3Drops16-2-23.PNG, blue.png, [collection-location image].PNG, [drop-off map].PNG, SW.PNG, university A campus.PNG and [drop plan].pdf.",
    "interpretation": "Corroborates the JumpList findings and establishes that The Suspect actively navigated organised folder structures consistent with distribution record-keeping.",
    "lines": [
     "drug"
    ],
    "people": [
-    "P-paul"
+    "P-pd"
    ],
    "location": "2.1.2; A1.10; Figures 7 and 8"
   },
@@ -292,16 +292,16 @@
    "tool": "Autopsy 4.21.0",
    "access": "Keyword search within email dataset",
    "source": "Email dataset (Thunderbird)",
-   "shows": "Emails from Denise Djanko (dinnydjanko@gmail.com) about the “BM” file-sharing collective: meetings, WeTransfer and Dropbox transfers, swapping hard disks, secrecy concerns.",
+   "shows": "Emails from DD (DD's Gmail account) about the “BM” file-sharing collective: meetings, WeTransfer and Dropbox transfers, swapping hard disks, secrecy concerns.",
    "interpretation": "The nature of these shared files could not be determined from the available evidence; the secrecy and physical media exchange suggest further investigation.",
    "lines": [
     "other",
     "suspects"
    ],
    "people": [
-    "P-denise",
-    "P-reuben",
-    "P-brahm"
+    "P-dd",
+    "P-rb",
+    "P-bl"
    ],
    "location": "2.1.3; Table 7; A1.11"
   },
@@ -310,7 +310,7 @@
    "title": "Anti-forensic materials (Downloads)",
    "tool": "Autopsy 4.21.0",
    "access": "File system browse",
-   "source": "/vol_vol3/Users/PaulD/Downloads/",
+   "source": "/vol_vol3/Users/PD/Downloads/",
    "shows": "“How-to-Hide-Anything-in-Windows.pdf” and “Truecrypt_installation_and_deployment.pdf”.",
    "interpretation": "Significant awareness of techniques to evade forensic examination and deliberate efforts to conceal potentially incriminating material.",
    "lines": [
@@ -318,8 +318,8 @@
     "issues"
    ],
    "people": [
-    "P-paul",
-    "P-denise"
+    "P-pd",
+    "P-dd"
    ],
    "location": "2.1.3; 2.1.5; A1.12"
   },
@@ -340,56 +340,56 @@
  ],
  "people": [
   {
-   "id": "P-paul",
-   "name": "Paul Djanko",
-   "identifier": "pauldjanko@gmail.com",
+   "id": "P-pd",
+   "name": "PD",
+   "identifier": "PD's Gmail account",
    "role": "The Suspect. Denied any involvement at interview.",
    "kind": "suspect",
    "location": "1; 2.1.2"
   },
   {
-   "id": "P-stuart",
-   "name": "Stuart Tchaikomsiva",
-   "identifier": "Bank: 10-00-00 / 31510604",
+   "id": "P-st",
+   "name": "ST",
+   "identifier": "Bank: bank details (redacted)",
    "role": "Drug courier; “I cover the campus, I do all the drops”. Highest priority.",
    "kind": "additional",
    "location": "Table 8"
   },
   {
-   "id": "P-kevin",
-   "name": "Kevin",
+   "id": "P-k",
+   "name": "K",
    "identifier": "Surname unknown",
-   "role": "Network referrer; “given your number by Kevin”",
+   "role": "Network referrer; “given your number by K”",
    "kind": "additional",
    "location": "Table 8"
   },
   {
-   "id": "P-reuben",
-   "name": "Reuben Beethomahler",
-   "identifier": "reubenbeethomahler@gmail.com",
+   "id": "P-rb",
+   "name": "RB",
+   "identifier": "RB's Gmail account",
    "role": "BM group member; received file hiding queries",
    "kind": "additional",
    "location": "Table 8"
   },
   {
-   "id": "P-brahm",
-   "name": "Brahm Ludwig",
-   "identifier": "brahmludwig@gmail.com",
+   "id": "P-bl",
+   "name": "BL",
+   "identifier": "BL's Gmail account",
    "role": "BM group member; Dropbox file sharing",
    "kind": "additional",
    "location": "Table 8"
   },
   {
-   "id": "P-denise",
-   "name": "Denise Djanko",
-   "identifier": "dinnydjanko@gmail.com",
+   "id": "P-dd",
+   "name": "DD",
+   "identifier": "DD's Gmail account",
    "role": "Spouse; BM group organiser; encryption research",
    "kind": "additional",
    "location": "Table 8"
   },
   {
-   "id": "P-blogg",
-   "name": "PC Blogg",
+   "id": "P-b",
+   "name": "PC B",
    "identifier": "West Midshires Police",
    "role": "Examiner (acquisition)",
    "kind": "officer",
@@ -399,58 +399,58 @@
  "nodes": [
   {
    "id": "D-image",
-   "label": "MMX-Djanko-PC.E01",
+   "label": "MMX-PC.E01",
    "kind": "device",
    "note": "EnCase E01 image of the seized computer, Windows 8.1 Pro, 12.88 GB",
    "location": "A1.1; Table 2"
   },
   {
-   "id": "D-paulD",
-   "label": "PaulD",
+   "id": "D-pd",
+   "label": "PD",
    "kind": "account",
    "note": "Windows user account with Administrator privileges",
    "location": "Table 2"
   },
   {
-   "id": "D-gmail-paul",
-   "label": "pauldjanko@gmail.com",
+   "id": "D-gmail-pd",
+   "label": "PD's Gmail account",
    "kind": "account",
    "note": "The Suspect’s email address",
    "location": "2.1.2"
   },
   {
-   "id": "D-gmail-denise",
-   "label": "dinnydjanko@gmail.com",
+   "id": "D-gmail-dd",
+   "label": "DD's Gmail account",
    "kind": "account",
-   "note": "Denise Djanko’s email address",
+   "note": "DD’s email address",
    "location": "2.1.3; Table 8"
   },
   {
-   "id": "D-gmail-reuben",
-   "label": "reubenbeethomahler@gmail.com",
+   "id": "D-gmail-rb",
+   "label": "RB's Gmail account",
    "kind": "account",
-   "note": "Reuben Beethomahler’s email address",
+   "note": "RB’s email address",
    "location": "Table 8"
   },
   {
-   "id": "D-gmail-brahm",
-   "label": "brahmludwig@gmail.com",
+   "id": "D-gmail-bl",
+   "label": "BL's Gmail account",
    "kind": "account",
-   "note": "Brahm Ludwig’s email address",
+   "note": "BL’s email address",
    "location": "Table 8"
   },
   {
    "id": "D-drops",
-   "label": "dropsbirmingham@gmail.com",
+   "label": "the drops Gmail account",
    "kind": "account",
    "note": "Bounced email address",
    "location": "2.1.5"
   },
   {
    "id": "D-bank",
-   "label": "10-00-00 / 31510604",
+   "label": "bank details (redacted)",
    "kind": "account",
-   "note": "Sort code and account number given by Stuart Tchaikomsiva",
+   "note": "Sort code and account number given by ST",
    "location": "Table 4; A4.7"
   },
   {
@@ -470,85 +470,85 @@
  ],
  "edges": [
   {
-   "from": "P-paul",
+   "from": "P-pd",
    "to": "D-image",
    "label": "Computer seized at his residential address",
    "location": "1"
   },
   {
    "from": "D-image",
-   "to": "D-paulD",
+   "to": "D-pd",
    "label": "User account on the system",
    "location": "Table 2"
   },
   {
-   "from": "P-paul",
-   "to": "D-gmail-paul",
+   "from": "P-pd",
+   "to": "D-gmail-pd",
    "label": "His email address",
    "location": "2.1.2"
   },
   {
-   "from": "P-stuart",
-   "to": "P-paul",
+   "from": "P-st",
+   "to": "P-pd",
    "label": "Email correspondence, 14 to 16 February 2023",
    "location": "2.1.2"
   },
   {
-   "from": "P-kevin",
-   "to": "P-stuart",
-   "label": "Referred Stuart to the Suspect (“given your number by Kevin”)",
+   "from": "P-k",
+   "to": "P-st",
+   "label": "Referred ST to the Suspect (“given your number by K”)",
    "location": "Table 4; A4.7"
   },
   {
-   "from": "P-stuart",
+   "from": "P-st",
    "to": "D-bank",
    "label": "Gave bank details, 15/02/2023 20:19",
    "location": "A2; A4.7"
   },
   {
-   "from": "P-paul",
-   "to": "P-denise",
+   "from": "P-pd",
+   "to": "P-dd",
    "label": "Spouse",
    "location": "2.1.3"
   },
   {
-   "from": "P-denise",
-   "to": "D-gmail-denise",
+   "from": "P-dd",
+   "to": "D-gmail-dd",
    "label": "Her email address",
    "location": "2.1.3"
   },
   {
-   "from": "P-denise",
-   "to": "P-reuben",
+   "from": "P-dd",
+   "to": "P-rb",
    "label": "Emails on 14/02/2023 and 17/02/2023 (BM meeting; hiding files)",
    "location": "A2"
   },
   {
-   "from": "P-reuben",
-   "to": "D-gmail-reuben",
+   "from": "P-rb",
+   "to": "D-gmail-rb",
    "label": "His email address",
    "location": "Table 8"
   },
   {
-   "from": "P-brahm",
-   "to": "D-gmail-brahm",
+   "from": "P-bl",
+   "to": "D-gmail-bl",
    "label": "His email address",
    "location": "Table 8"
   },
   {
-   "from": "P-brahm",
+   "from": "P-bl",
    "to": "D-dropbox",
    "label": "BM group Dropbox file sharing",
    "location": "Table 8"
   },
   {
-   "from": "P-denise",
+   "from": "P-dd",
    "to": "D-dropbox",
    "label": "Dropbox named for BM sharing in her correspondence",
    "location": "Table 7"
   },
   {
-   "from": "P-denise",
+   "from": "P-dd",
    "to": "D-wetransfer",
    "label": "WeTransfer named for BM sharing in her correspondence",
    "location": "Table 7"
@@ -560,7 +560,7 @@
    "location": "2.1.5"
   },
   {
-   "from": "P-blogg",
+   "from": "P-b",
    "to": "D-image",
    "label": "Acquired the image (recorded 11/03/2023 10:52:30 GMT)",
    "location": "Table 2"
@@ -580,7 +580,7 @@
     "A1.6"
    ],
    "people": [
-    "P-paul"
+    "P-pd"
    ],
    "source": "A2; 2.1.2; Figure 12",
    "note": "Figure 12 shows a duration of 59:35."
@@ -589,7 +589,7 @@
    "id": "E-bm-meet",
    "start": "2023-02-14T12:30:00+00:00",
    "end": null,
-   "title": "Denise emails Reuben following BM group meeting",
+   "title": "DD emails RB following BM group meeting",
    "lines": [
     "other",
     "suspects"
@@ -599,8 +599,8 @@
     "A1.4"
    ],
    "people": [
-    "P-denise",
-    "P-reuben"
+    "P-dd",
+    "P-rb"
    ],
    "source": "A2; 2.1.3",
    "note": "Table 7 quotes “lovely meeting you at the BM meet”."
@@ -624,7 +624,7 @@
    "id": "E-contact",
    "start": "2023-02-14T19:43:00+00:00",
    "end": null,
-   "title": "Stuart Tchaikomsiva initiates contact regarding university drops",
+   "title": "ST initiates contact regarding university drops",
    "lines": [
     "drug",
     "suspects"
@@ -633,23 +633,23 @@
     "A1.4"
    ],
    "people": [
-    "P-stuart",
-    "P-paul",
-    "P-kevin"
+    "P-st",
+    "P-pd",
+    "P-k"
    ],
    "source": "A2; A4.7",
    "note": null,
    "quote": {
-    "from": "P-stuart",
-    "to": "P-paul",
-    "text": "I’ve been given your details because you want a drop at the University. I’ve been given your number by Kevin. I cover the campus, I do all the drops..."
+    "from": "P-st",
+    "to": "P-pd",
+    "text": "I’ve been given your details because you want a drop at the University. I’ve been given your number by K. I cover the campus, I do all the drops..."
    }
   },
   {
    "id": "E-instructions",
    "start": "2023-02-15T06:46:00+00:00",
    "end": null,
-   "title": "Paul sends drop instructions (times, locations, code phrases)",
+   "title": "PD sends drop instructions (times, locations, code phrases)",
    "lines": [
     "drug"
    ],
@@ -658,14 +658,14 @@
     "A1.7"
    ],
    "people": [
-    "P-paul",
-    "P-stuart"
+    "P-pd",
+    "P-st"
    ],
    "source": "A2; A4.7",
    "note": null,
    "quote": {
-    "from": "P-paul",
-    "to": "P-stuart",
+    "from": "P-pd",
+    "to": "P-st",
     "text": "three bags, each bag is £75 cash, don’t take any nonsense, no cash no bag... The customer phrase is ‘where is the Ramphael Building’, your answer is ‘yes follow me’..."
    }
   },
@@ -673,7 +673,7 @@
    "id": "E-bank",
    "start": "2023-02-15T20:19:00+00:00",
    "end": null,
-   "title": "Stuart provides bank details (10-00-00 / 31510604)",
+   "title": "ST provides bank details (bank details (redacted))",
    "lines": [
     "drug",
     "suspects"
@@ -682,14 +682,14 @@
     "A1.4"
    ],
    "people": [
-    "P-stuart",
-    "P-paul"
+    "P-st",
+    "P-pd"
    ],
    "source": "A2; A4.7",
    "note": null,
    "quote": {
-    "from": "P-stuart",
-    "to": "P-paul",
+    "from": "P-st",
+    "to": "P-pd",
     "text": "Sort code 10-00-00 account number 31510604"
    }
   },
@@ -705,14 +705,14 @@
     "A1.4"
    ],
    "people": [
-    "P-stuart",
-    "P-paul"
+    "P-st",
+    "P-pd"
    ],
    "source": "A2; A4.7",
    "note": null,
    "quote": {
-    "from": "P-stuart",
-    "to": "P-paul",
+    "from": "P-st",
+    "to": "P-pd",
     "text": "Blue bean drops are £40. Too risky it’s a two year sentence. Stay out of CCTV gaze."
    }
   },
@@ -720,7 +720,7 @@
    "id": "E-drops",
    "start": "2023-02-16T10:30:00+00:00",
    "end": "2023-02-16T11:00:00+00:00",
-   "title": "Scheduled drug drops at University of Warwick",
+   "title": "Scheduled drug drops at University A",
    "lines": [
     "drug"
    ],
@@ -729,8 +729,8 @@
     "A1.7"
    ],
    "people": [
-    "P-paul",
-    "P-stuart"
+    "P-pd",
+    "P-st"
    ],
    "source": "A2",
    "note": "The three drops are listed separately in Table 5."
@@ -739,7 +739,7 @@
    "id": "E-drop-1",
    "start": "2023-02-16T10:30:00+00:00",
    "end": null,
-   "title": "Scheduled drop: Lynchgate car park (bike shed area)",
+   "title": "Scheduled drop: drop site 1 car park (bike shed area)",
    "lines": [
     "drug"
    ],
@@ -748,7 +748,7 @@
     "A1.7"
    ],
    "people": [
-    "P-stuart"
+    "P-st"
    ],
    "source": "Table 5",
    "note": null
@@ -757,7 +757,7 @@
    "id": "E-drop-2",
    "start": "2023-02-16T10:45:00+00:00",
    "end": null,
-   "title": "Scheduled drop: Whitefields halls of residence (student accommodation)",
+   "title": "Scheduled drop: drop site 2 halls of residence (student accommodation)",
    "lines": [
     "drug"
    ],
@@ -766,7 +766,7 @@
     "A1.7"
    ],
    "people": [
-    "P-stuart"
+    "P-st"
    ],
    "source": "Table 5",
    "note": null
@@ -784,10 +784,10 @@
     "A1.7"
    ],
    "people": [
-    "P-stuart"
+    "P-st"
    ],
    "source": "Table 5",
-   "note": "Section 2.1.2 names the circled Warwick locations as Lynchgate, Whitefields and Heronbank. Table 5 does not name the third location."
+   "note": "Section 2.1.2 names the circled University A locations as drop site 1, drop site 2 and drop site 3. Table 5 does not name the third location."
   },
   {
    "id": "E-chrome-dropbox",
@@ -810,7 +810,7 @@
    "id": "E-searches",
    "start": "2023-02-17T14:00:00+00:00",
    "end": "2023-02-17T14:50:00+00:00",
-   "title": "Web searches: jelly beans suppliers Birmingham, dark web access",
+   "title": "Web searches: jelly beans suppliers City B, dark web access",
    "lines": [
     "drug",
     "other",
@@ -820,7 +820,7 @@
     "A1.5"
    ],
    "people": [
-    "P-paul"
+    "P-pd"
    ],
    "source": "A2",
    "note": "Table 6 lists individual entries from 14:00 to 14:02."
@@ -877,7 +877,7 @@
    "id": "E-web-4",
    "start": "2023-02-17T14:01:00+00:00",
    "end": null,
-   "title": "“Supplier red jelly beans Birmingham”",
+   "title": "“Supplier red jelly beans City B”",
    "lines": [
     "drug",
     "issues"
@@ -939,7 +939,7 @@
    "id": "E-hiding",
    "start": "2023-02-17T14:25:00+00:00",
    "end": null,
-   "title": "Denise asks Reuben about “best method of hiding files”",
+   "title": "DD asks RB about “best method of hiding files”",
    "lines": [
     "other",
     "suspects",
@@ -950,14 +950,14 @@
     "A1.4"
    ],
    "people": [
-    "P-denise",
-    "P-reuben"
+    "P-dd",
+    "P-rb"
    ],
    "source": "A2; 2.1.3; A4.7",
    "note": null,
    "quote": {
-    "from": "P-denise",
-    "to": "P-reuben",
+    "from": "P-dd",
+    "to": "P-rb",
     "text": "I wanted to ask what the best method of hiding files is? A bit worried that these files will be seen by someone."
    }
   },
@@ -982,7 +982,7 @@
    "id": "E-acquired",
    "start": "2023-03-11T10:52:30+00:00",
    "end": null,
-   "title": "Forensic image acquired by PC Blogg",
+   "title": "Forensic image acquired by PC B",
    "lines": [
     "case"
    ],
@@ -990,7 +990,7 @@
     "A1.1"
    ],
    "people": [
-    "P-blogg"
+    "P-b"
    ],
    "source": "Table 2; A1.1; Figure 1",
    "note": "As recorded. This date is earlier than the warrant date, and the report does not explain the difference."
@@ -1005,7 +1005,7 @@
    ],
    "artefacts": [],
    "people": [
-    "P-paul"
+    "P-pd"
    ],
    "source": "A2; 1",
    "note": null
@@ -1018,11 +1018,11 @@
   },
   {
    "category": "Pricing Structure",
-   "details": "£75 per unit (customer price); £40 per delivery (courier payment to Stuart)"
+   "details": "£75 per unit (customer price); £40 per delivery (courier payment to ST)"
   },
   {
    "category": "Banking Details",
-   "details": "Sort Code: 10-00-00 / Account Number: 31510604 (Stuart Tchaikomsiva)"
+   "details": "Sort Code: 10-00-00 / Account Number: 31510604 (ST)"
   },
   {
    "category": "Criminal Awareness",
@@ -1038,7 +1038,7 @@
   },
   {
    "category": "Network Referral",
-   "details": "“I’ve been given your number by Kevin” - indicates wider criminal network"
+   "details": "“I’ve been given your number by K” - indicates wider criminal network"
   }
  ],
  "bm": [
@@ -1076,7 +1076,7 @@
   {
    "step": "2",
    "title": "Forensic image acquired",
-   "detail": "EnCase E01 image MMX-Djanko-PC.E01 acquired by PC Blogg, recorded as 11 March 2023, 10:52:30 GMT. Figure 1 records case number MMX-2, evidence number 02 and acquiry software ADI3.1.2.0.",
+   "detail": "EnCase E01 image MMX-PC.E01 acquired by PC B, recorded as 11 March 2023, 10:52:30 GMT. Figure 1 records case number MMX-2, evidence number 02 and acquiry software ADI3.1.2.0.",
    "stated": "yes",
    "location": "Table 2; A1.1; Figure 1"
   },
@@ -1220,15 +1220,15 @@
   {
    "q": "1",
    "question": "Is there evidence connecting The Suspect to drug distribution?",
-   "answer": "In my professional opinion, there IS enough substantial evidence connecting the suspect to the distribution of controlled substances. The email correspondence with Stuart Tchaikomsiva established a detailed set of arrangements for controlled substance deliveries including:",
+   "answer": "In my professional opinion, there IS enough substantial evidence connecting the suspect to the distribution of controlled substances. The email correspondence with ST established a detailed set of arrangements for controlled substance deliveries including:",
    "points": [
     "Specific pricing structure (£75 per unit to customers, £40 per delivery to courier)",
     "Banking details for payment (Sort Code 10-00-00, Account Number 31510604)",
-    "Precise delivery locations and times at the University of Warwick",
+    "Precise delivery locations and times at the University A",
     "Operational security measures including code phrases and CCTV avoidance",
     "Awareness of criminal penalties (“two year sentence”)"
    ],
-   "closing": "The Web browser history has revealed a list of active searches for the drug suppliers in Birmingham the day after arranging Warwick deliveries. During investigation, Campus maps with annotated delivery locations and Strava reconnaissance activity four days prior to initial contact further corroborate planned distribution operations."
+   "closing": "The Web browser history has revealed a list of active searches for the drug suppliers in City B the day after arranging University A deliveries. During investigation, Campus maps with annotated delivery locations and Strava reconnaissance activity four days prior to initial contact further corroborate planned distribution operations."
   },
   {
    "q": "2",
@@ -1242,11 +1242,11 @@
    "question": "Are there other suspects?",
    "answer": "In my opinion, YES, the following the individuals warrant investigation:",
    "points": [
-    "Stuart Tchaikomsiva (HIGHEST PRIORITY) - The Drug courier with banking details available enabling a financial investigation",
-    "Kevin (surname unknown) - The Network referrer who facilitated the initial contact",
-    "Reuben Beethomahler - BM group member who had received encryption queries",
-    "Brahm Ludwig - BM group members involved in the Dropbox file sharing",
-    "Denise Djanko - Spouse, BM group organiser, conducting an encryption research"
+    "ST (HIGHEST PRIORITY) - The Drug courier with banking details available enabling a financial investigation",
+    "K (surname unknown) - The Network referrer who facilitated the initial contact",
+    "RB - BM group member who had received encryption queries",
+    "BL - BM group members involved in the Dropbox file sharing",
+    "DD - Spouse, BM group organiser, conducting an encryption research"
    ],
    "closing": ""
   },
@@ -1257,8 +1257,8 @@
    "points": [
     "Anti-Forensic Awareness: The downloaded encryption tutorials, dark web research, VPN interest, and also the file hiding queries indicate a very sophisticated awareness of evidence concealment techniques from the user. There may be additional encrypted or hidden data may exist.",
     "Campus Reconnaissance: The Strava data (screenshot) confirms a pre-planned surveillance of delivery locations four days before initiating a contact with the courier, furthermore demonstrating premeditation.",
-    "Birmingham Expansion: The evidence here suggests a properly planned expansion to the University of Birmingham, which indicates an operational distribution network potentially larger than the one currently understood.",
-    "Financial Investigation Opportunity: The banking details provided by Stuart Tchaikomsiva (Sort Code 10-00-00, Account 31510604) enable an immediate financial investigation and potential asset recovery as well."
+    "City B Expansion: The evidence here suggests a properly planned expansion to the University B, which indicates an operational distribution network potentially larger than the one currently understood.",
+    "Financial Investigation Opportunity: The banking details provided by ST (Sort Code 10-00-00, Account 31510604) enable an immediate financial investigation and potential asset recovery as well."
    ],
    "closing": ""
   }
@@ -1269,7 +1269,7 @@
    "location": "2.1.3"
   },
   {
-   "point": "Kevin’s surname is unknown.",
+   "point": "K’s surname is unknown.",
    "location": "Table 8"
   },
   {
@@ -1281,7 +1281,7 @@
    "location": "A2; Figure 2"
   },
   {
-   "point": "Table 5 does not name the third drop location. Section 2.1.2 names Heronbank among the circled Warwick locations.",
+   "point": "Table 5 does not name the third drop location. Section 2.1.2 names drop site 3 among the circled University A locations.",
    "location": "Table 5; 2.1.2"
   },
   {
@@ -1293,7 +1293,7 @@
    "location": "Figure 1"
   },
   {
-   "point": "The ShellBag source path is cut off in the report (“/vol_vol3/Users/PaulD/AppData/L”).",
+   "point": "The ShellBag source path is cut off in the report (“/vol_vol3/Users/PD/AppData/L”).",
    "location": "A1.10"
   },
   {
@@ -1301,7 +1301,7 @@
    "location": "2.1.2; A1.8"
   },
   {
-   "point": "The sender of the bounced email to dropsbirmingham@gmail.com is not stated.",
+   "point": "The sender of the bounced email to the drops Gmail account is not stated.",
    "location": "2.1.5"
   },
   {

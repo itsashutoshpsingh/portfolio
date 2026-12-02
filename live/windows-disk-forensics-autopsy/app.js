@@ -209,10 +209,10 @@ function board() {
 }
 
 const POS = {
-  "P-blogg": [250, 60], "D-image": [470, 60], "D-paulD": [700, 60],
-  "D-drops": [770, 150], "D-gmail-paul": [90, 190], "P-paul": [280, 190], "P-stuart": [560, 190], "D-bank": [790, 270],
-  "P-kevin": [670, 340], "D-gmail-denise": [90, 340], "P-denise": [280, 350], "P-reuben": [520, 410], "D-gmail-reuben": [770, 440],
-  "D-wetransfer": [90, 480], "D-dropbox": [300, 490], "P-brahm": [520, 530], "D-gmail-brahm": [770, 530],
+  "P-b": [250, 60], "D-image": [470, 60], "D-pd": [700, 60],
+  "D-drops": [770, 150], "D-gmail-pd": [90, 190], "P-pd": [280, 190], "P-st": [560, 190], "D-bank": [790, 270],
+  "P-k": [670, 340], "D-gmail-dd": [90, 340], "P-dd": [280, 350], "P-rb": [520, 410], "D-gmail-rb": [770, 440],
+  "D-wetransfer": [90, 480], "D-dropbox": [300, 490], "P-bl": [520, 530], "D-gmail-bl": [770, 530],
 };
 let selected = null;
 
@@ -241,7 +241,7 @@ function graph() {
     ["#0F1B4D", "Exhibit", "3px"], ["#1E56D6", "Account", "3px"], ["#2E3D70", "Service", "3px"]];
   const leg = h("div", { class: "legend" }, key.map(([c, t, r]) => h("span", { class: "lg" }, h("span", { class: "lgs", "aria-hidden": "true", style: `background:${c};border-radius:${r}` }), t)));
   g.after(leg);
-  selectNode("P-paul");
+  selectNode("P-pd");
 }
 
 function selectNode(id, scroll) {
