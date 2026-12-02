@@ -11,9 +11,9 @@
 @font-face{font-family:"Carlito";src:url("fonts/carlito-regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Carlito";src:url("fonts/carlito-bold.woff2") format("woff2");font-weight:700;font-display:swap}
 :root{
-  --bg:#EEF2FB;--surface:#FFFFFF;
-  --ink:#0F1B4D;--ink-2:#2E3D70;--ink-3:#4E5B86;
-  --line:#C3CDE6;--accent:#1E56D6;--green:#0B7A4B;
+  --bg:#FAF6EC;--surface:#FFFFFF;
+  --ink:#10241F;--ink-2:#2D4842;--ink-3:#4C6660;
+  --line:#D9CFB8;--accent:#1A6B43;--green:#1A6B43;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -81,6 +81,7 @@ footer{padding:12px 0 40px;color:var(--ink-3);font-size:.9375rem}
   td::before{content:attr(data-label) ": ";font-weight:700;color:var(--ink)}
   td:first-child::before{content:none}
 }
+/* g-page: a soft vertical gradient behind everything */ html { background: linear-gradient(180deg, #FAF6EC 0%, #EFE8D6 100%) fixed; } body { background: transparent; }
 </style>
 </head>
 <body>
@@ -107,13 +108,13 @@ footer{padding:12px 0 40px;color:var(--ink-3);font-size:.9375rem}
       <title id="fw-title">Proposed framework: five stages with a loop over time periods</title>
       <desc id="fw-desc">A chronological corpus is split by time. Classifiers learn under three regimes, including continual learning, then gain adversarial robustness. Each time period is evaluated, and training moves on to the next period. The output is a deployment template.</desc>
       <defs>
-        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4E5B86"/></marker>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4C6660"/></marker>
       </defs>
-      <g stroke="#4E5B86" stroke-width="1.75" fill="none" marker-end="url(#ar)">
+      <g stroke="#4C6660" stroke-width="1.75" fill="none" marker-end="url(#ar)">
         <path d="M155 96V114"/><path d="M155 202V220"/><path d="M155 308V326"/><path d="M155 414V432"/><path d="M155 520V540"/>
         <path d="M300 477H344V265H303"/>
       </g>
-      <text x="362" y="371" transform="rotate(90 362 371)" text-anchor="middle" fill="#2E3D70" font-size="13.5" font-weight="700">Next time period</text>
+      <text x="362" y="371" transform="rotate(90 362 371)" text-anchor="middle" fill="#2D4842" font-size="13.5" font-weight="700">Next time period</text>
 
       <g class="stage" tabindex="0" role="img" aria-label="Stage 1, chronological corpus: phishing URLs from PhishTank, UCI and Mendeley covering 2014 to 2024, with benign URLs from Tranco and Common Crawl.">
         <rect x="10" y="10" width="290" height="86" rx="10"/>
@@ -150,8 +151,8 @@ footer{padding:12px 0 40px;color:var(--ink-3);font-size:.9375rem}
         <text class="d" x="24" y="488">Precision, recall, F1, forgetting</text>
         <text class="d" x="24" y="508">Paired t-tests, Holm, effect sizes</text>
       </g>
-      <rect x="10" y="542" width="290" height="48" rx="10" fill="#EEF2FB" stroke="#0B7A4B" stroke-width="1.5" stroke-dasharray="5 4"/>
-      <text x="155" y="571" text-anchor="middle" fill="#0B7A4B" font-size="15" font-weight="700">Output: deployment template (RO5)</text>
+      <rect x="10" y="542" width="290" height="48" rx="10" fill="#FAF6EC" stroke="#1A6B43" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <text x="155" y="571" text-anchor="middle" fill="#1A6B43" font-size="15" font-weight="700">Output: deployment template (RO5)</text>
     </svg>
     <div>
       <p>The framework treats natural drift and attacker-driven evasion as one problem. The proposal argues that studying them apart leaves a gap where attackers aim hardest.</p>
@@ -197,33 +198,33 @@ footer{padding:12px 0 40px;color:var(--ink-3);font-size:.9375rem}
     <svg viewBox="0 0 380 330" role="img" aria-labelledby="pl-title pl-desc">
       <title id="pl-title">22-week plan: five phases and five milestones</title>
       <desc id="pl-desc">Foundation weeks 1 to 4, Data weeks 4 to 8, Modelling weeks 8 to 14, Evaluation weeks 14 to 18, Write-up weeks 15 to 21. Milestones at weeks 5, 9, 14, 18 and 22.</desc>
-      <g stroke="#C3CDE6" stroke-width="1">
+      <g stroke="#D9CFB8" stroke-width="1">
         <path d="M14.0 12V258"/><path d="M81.05 12V258"/><path d="M148.1 12V258"/><path d="M215.14 12V258"/><path d="M282.19 12V258"/><path d="M366.0 12V258"/>
       </g>
       <g font-size="14">
-        <text x="14" y="26" fill="#0F1B4D"><tspan font-weight="700">1 Foundation</tspan> · W1–W4</text>
-        <rect x="14" y="32" width="67.05" height="16" rx="4" fill="#0F1B4D"/>
-        <text x="14" y="70" fill="#0F1B4D"><tspan font-weight="700">2 Data</tspan> · W4–W8</text>
-        <rect x="64.29" y="76" width="83.81" height="16" rx="4" fill="#2E3D70"/>
-        <text x="14" y="114" fill="#0F1B4D"><tspan font-weight="700">3 Modelling</tspan> · W8–W14</text>
-        <rect x="131.33" y="120" width="117.33" height="16" rx="4" fill="#1E56D6"/>
-        <text x="14" y="158" fill="#0F1B4D"><tspan font-weight="700">4 Evaluation</tspan> · W14–W18</text>
-        <rect x="231.9" y="164" width="83.81" height="16" rx="4" fill="#0B7A4B"/>
-        <text x="14" y="202" fill="#0F1B4D"><tspan font-weight="700">5 Write-up</tspan> · W15–W21</text>
-        <rect x="248.67" y="208" width="117.33" height="16" rx="4" fill="#4E5B86"/>
+        <text x="14" y="26" fill="#10241F"><tspan font-weight="700">1 Foundation</tspan> · W1–W4</text>
+        <rect x="14" y="32" width="67.05" height="16" rx="4" fill="#10241F"/>
+        <text x="14" y="70" fill="#10241F"><tspan font-weight="700">2 Data</tspan> · W4–W8</text>
+        <rect x="64.29" y="76" width="83.81" height="16" rx="4" fill="#2D4842"/>
+        <text x="14" y="114" fill="#10241F"><tspan font-weight="700">3 Modelling</tspan> · W8–W14</text>
+        <rect x="131.33" y="120" width="117.33" height="16" rx="4" fill="#1A6B43"/>
+        <text x="14" y="158" fill="#10241F"><tspan font-weight="700">4 Evaluation</tspan> · W14–W18</text>
+        <rect x="231.9" y="164" width="83.81" height="16" rx="4" fill="#1A6B43"/>
+        <text x="14" y="202" fill="#10241F"><tspan font-weight="700">5 Write-up</tspan> · W15–W21</text>
+        <rect x="248.67" y="208" width="117.33" height="16" rx="4" fill="#4C6660"/>
       </g>
-      <g fill="#0F1B4D" font-size="13" font-weight="700" text-anchor="middle">
+      <g fill="#10241F" font-size="13" font-weight="700" text-anchor="middle">
         <path d="M81.05 236l7 7-7 7-7-7z"/><text x="81.05" y="270">M1</text>
         <path d="M148.1 236l7 7-7 7-7-7z"/><text x="148.1" y="270">M2</text>
         <path d="M231.9 236l7 7-7 7-7-7z"/><text x="231.9" y="270">M3</text>
         <path d="M298.95 236l7 7-7 7-7-7z"/><text x="298.95" y="270">M4</text>
         <path d="M366 236l7 7-7 7-7-7z"/><text x="366" y="270">M5</text>
       </g>
-      <path d="M14 284H366" stroke="#4E5B86" stroke-width="1"/>
-      <g fill="#4E5B86" font-size="12" text-anchor="middle">
+      <path d="M14 284H366" stroke="#4C6660" stroke-width="1"/>
+      <g fill="#4C6660" font-size="12" text-anchor="middle">
         <text x="14.0" y="300">1</text><text x="81.05" y="300">5</text><text x="148.1" y="300">9</text><text x="215.14" y="300">13</text><text x="282.19" y="300">17</text><text x="366.0" y="300">22</text>
       </g>
-      <text x="190" y="322" text-anchor="middle" fill="#2E3D70" font-size="13">Project week</text>
+      <text x="190" y="322" text-anchor="middle" fill="#2D4842" font-size="13">Project week</text>
     </svg>
     <div>
       <h3 style="margin-top:0">Milestones</h3>

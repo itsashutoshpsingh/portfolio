@@ -4,18 +4,18 @@
 @font-face { font-family: "Gelasio"; src: url("../fonts/gelasio-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
 :root {
-  --bg: #EEF2FB;
+  --bg: #FAF6EC;
   --surface: #FFFFFF;
-  --ink: #0F1B4D;
-  --ink-2: #2E3D70;
-  --ink-3: #4E5B86;
-  --line: #C3CDE6;
+  --ink: #10241F;
+  --ink-2: #2D4842;
+  --ink-3: #4C6660;
+  --line: #D9CFB8;
   --line-soft: #DDE3F2;
-  --accent: #1E56D6;
-  --green: #0B7A4B;
+  --accent: #1A6B43;
+  --green: #1A6B43;
   --amber: #9A5B00;
-  --crit: #8E2B57;
-  --crit-2: #B23A68;
+  --crit: #8A2E4F;
+  --crit-2: #B4235A;
   --t-crit: #F5E1EA;
   --t-high: #F7EAD6;
   --t-med: #E1E9FA;
@@ -273,3 +273,7 @@ th[aria-sort="descending"] button::after { border-top-color: var(--ink-3); margi
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* a soft vertical gradient behind everything */
+html { background: linear-gradient(180deg, #FAF6EC 0%, #EFE8D6 100%) fixed; }
+body { background: transparent; }

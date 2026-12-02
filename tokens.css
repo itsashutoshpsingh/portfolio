@@ -7,26 +7,31 @@
 @font-face { font-family: "Carlito"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/carlito-bold.woff2") format("woff2"); }
 :root {
   color-scheme: light;
-  --c-bg: #EEF2FB;        /* pale blue-white paper: the base */
-  --c-bg-2: #E6ECF9;      /* the page background is a gradient between the two */
-  --c-surface-1: #FFFFFF;
-  --c-surface-2: #F6F8FE;
-  --c-surface-3: #E2E8F6;
-  --c-line: #C3CDE6;
-  --c-ink: #0F1B4D;       /* royal navy: text */
-  --c-ink-2: #2E3D70;     /* secondary text, from the same blue */
-  --c-ink-3: #4E5B86;     /* captions */
-  --c-scrim: 238, 242, 251;  /* rgb of the base, for overlays */
-  --c-tint: 15, 27, 77;      /* rgb of the ink, for faint lines and dots */
-  --c-accent: #1E56D6;    /* electric royal blue: actions, the lit path, the current place */
-  --c-glacier: #1A4DBF;   /* deeper blue: labels, links and focus */
-  --c-royal: #3355E6;     /* royal blue: depth, tracks and fills */
-  --c-green: #0B7A4B;     /* emerald: status, the current stop, good results */
-  --c-burgundy: #8E2B57;  /* burgundy: tags and badges */
-  --c-blue: #2563EB;      /* data: neutral bars */
-  --c-cyan: #1A4DBF;      /* older name for the label blue, still used by the motion styles */
-  --c-amber: #9A5B00;     /* data: warnings */
-  --c-red: #B23A68;       /* data: misses and loss, a burgundy rose rather than a red */
+  --c-bg: #FAF6EC;        /* cream: the base */
+  --c-bg-2: #EFE8D6;      /* the page background is a gradient between the two */
+  --c-surface-1: #FFFFFF; /* ice white cards */
+  --c-surface-2: #FCFAF4;
+  --c-surface-3: #EFE9DA;
+  --c-line: #D9CFB8;
+  --c-ink: #10241F;       /* deep green-black: text */
+  --c-ink-2: #2D4842;
+  --c-ink-3: #4C6660;     /* captions */
+  --c-scrim: 250, 246, 236;  /* rgb of the base, for overlays */
+  --c-tint: 16, 36, 31;      /* rgb of the ink, for faint lines and dots */
+  --c-accent: #1A6B43;    /* green: actions, the lit path, the current place */
+  --c-accent-rgb: 26, 107, 67;
+  --c-on-accent: #FFFFFF;
+  --c-shadow: 16, 36, 31;     /* rgb for shadows */
+  --c-glacier: #17613D;   /* deeper green: labels, links and focus */
+  --c-royal: #2F8F5B;     /* fills and tracks */
+  --c-green: #1A6B43;     /* good results */
+  --c-burgundy: #8A2E4F;  /* tags and badges */
+  --c-blue: #1D6A8A;      /* data: neutral bars */
+  --c-cyan: #17613D;      /* older name for the label green, still used by the motion styles */
+  --c-amber: #8A5A00;     /* data: warnings */
+  --c-red: #B4235A;       /* data: misses and loss */
+  --g-primary: linear-gradient(135deg, #1A6B43 0%, #2F8F5B 55%, #0F766E 100%);   /* actions */
+  --g-deep: linear-gradient(135deg, #0E2A24 0%, #134236 55%, #0F4F4A 100%);      /* the deep contact band */
   --glow-blue: transparent;   /* glows are off everywhere: solid colours only */
   --glow-cyan: transparent;
   --glow-green: transparent;
@@ -34,4 +39,34 @@
   --font-serif: Georgia, "Gelasio", "Times New Roman", serif;               /* headings and reading text */
   --font-ui: Calibri, "Carlito", "Segoe UI", system-ui, sans-serif;        /* labels, numbers, buttons, charts */
   --font-code: "Geist Mono", ui-monospace, Consolas, "Courier New", monospace;  /* code only */
+}
+
+/* Dark theme: set by the toggle in the top bar (html[data-theme="dark"]) */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --c-bg: #0B1F1A;
+  --c-bg-2: #102A24;
+  --c-surface-1: #12302A;
+  --c-surface-2: #163A33;
+  --c-surface-3: #1C463D;
+  --c-line: #2E5A50;
+  --c-ink: #F4FAF8;       /* ice white */
+  --c-ink-2: #CFE3DC;
+  --c-ink-3: #A6C4BB;
+  --c-scrim: 11, 31, 26;
+  --c-tint: 244, 250, 248;
+  --c-accent: #9BE3B8;    /* light green */
+  --c-accent-rgb: 155, 227, 184;
+  --c-on-accent: #0B1F1A;
+  --c-shadow: 0, 0, 0;
+  --c-glacier: #B7EBCB;
+  --c-royal: #6FD39A;
+  --c-green: #9BE3B8;
+  --c-burgundy: #F0B8CB;
+  --c-blue: #8EC9E8;
+  --c-cyan: #B7EBCB;
+  --c-amber: #F2C14E;
+  --c-red: #F49AB8;
+  --g-primary: linear-gradient(135deg, #9BE3B8 0%, #C8EFD6 55%, #F3E9D2 100%);   /* light green to cream */
+  --g-deep: linear-gradient(135deg, #071713 0%, #0E2A24 55%, #12302A 100%);
 }

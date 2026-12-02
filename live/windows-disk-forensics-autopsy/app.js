@@ -224,7 +224,7 @@ function graph() {
     const [x1, y1] = POS[e.from], [x2, y2] = POS[e.to];
     g.append(s("line", { class: "edge", x1, y1, x2, y2, "data-a": e.from, "data-b": e.to }));
   }
-  const fill = { suspect: "#8E2B57", additional: "#0B7A4B", officer: "#4E5B86", device: "#0F1B4D", account: "#1E56D6", service: "#2E3D70" };
+  const fill = { suspect: "#8A2E4F", additional: "#1A6B43", officer: "#4C6660", device: "#10241F", account: "#1A6B43", service: "#2D4842" };
   for (const n of all) {
     const [x, y] = POS[n.id];
     const person = n.kind in { suspect: 1, additional: 1, officer: 1 };
@@ -237,8 +237,8 @@ function graph() {
     node.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); selectNode(n.id); } });
     g.append(node);
   }
-  const key = [["#8E2B57", "The Suspect", "50%"], ["#0B7A4B", "Further suspect", "50%"], ["#4E5B86", "Officer", "50%"],
-    ["#0F1B4D", "Exhibit", "3px"], ["#1E56D6", "Account", "3px"], ["#2E3D70", "Service", "3px"]];
+  const key = [["#8A2E4F", "The Suspect", "50%"], ["#1A6B43", "Further suspect", "50%"], ["#4C6660", "Officer", "50%"],
+    ["#10241F", "Exhibit", "3px"], ["#1A6B43", "Account", "3px"], ["#2D4842", "Service", "3px"]];
   const leg = h("div", { class: "legend" }, key.map(([c, t, r]) => h("span", { class: "lg" }, h("span", { class: "lgs", "aria-hidden": "true", style: `background:${c};border-radius:${r}` }), t)));
   g.after(leg);
   selectNode("P-pd");

@@ -25,10 +25,14 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 let still = calm.matches;
 const css = getComputedStyle(document.documentElement);
-const rgb = (name, fallback) => (css.getPropertyValue(name) || fallback).trim();
-const TINT = rgb('--c-tint', '15, 27, 77');  // ink as "r, g, b"
 const tok = (name, fallback) => (css.getPropertyValue(name) || '').trim() || fallback;
-const C = { accent: tok('--c-accent', '#1E56D6'), green: tok('--c-green', '#0B7A4B'), burgundy: tok('--c-burgundy', '#8E2B57') };
+let TINT, ACC, C;
+// colours come from the theme tokens, and are read again when the theme changes
+const readColours = () => {
+  TINT = tok('--c-tint', '16, 36, 31'); ACC = tok('--c-accent-rgb', '26, 107, 67');
+  C = { accent: tok('--c-accent', '#1A6B43'), green: tok('--c-green', '#1A6B43'), burgundy: tok('--c-burgundy', '#8A2E4F') };
+};
+readColours();
 
 if (!ctx) { if (canvas) canvas.remove(); } else start();
 
@@ -40,19 +44,25 @@ function start() {
   document.body.appendChild(meter);
   const mYear = meter.querySelector('.meter__year'), mPlace = meter.querySelector('.meter__place'), mWhat = meter.querySelector('.meter__what');
 
-  // ---- the scroll cube: a small glass cube that turns as you scroll and fills from the bottom with how
-  // far down the page you are; it is also the way back to the top ----
+  // ---- the hourglass: the top bulb empties and the bottom fills as you read down the page; sand runs
+  // while you scroll, and a click turns the glass over and takes you back to the top ----
   const top = document.createElement('button');
-  top.type = 'button'; top.className = 'cube'; top.setAttribute('aria-label', 'Back to top');
-  top.innerHTML = '<span class="cube__stage" aria-hidden="true"><span class="cube__box">' +
-    ['front', 'back', 'right', 'left', 'top', 'bottom'].map((f) => `<i class="cube__f cube__f--${f}"><b></b></i>`).join('') +
-    '</span></span><span class="cube__pct" aria-hidden="true">0%</span><span class="cube__up" aria-hidden="true">Top</span>';
+  top.type = 'button'; top.className = 'hourglass'; top.setAttribute('aria-label', 'Back to top');
+  top.innerHTML = '<svg class="hourglass__svg" viewBox="0 0 24 36" aria-hidden="true"><defs><clipPath id="hgGlass">' +
+    '<path d="M3 2H21C21 9 13.6 13 13 18C13.6 23 21 27 21 34H3C3 27 10.4 23 11 18C10.4 13 3 9 3 2Z"/></clipPath></defs>' +
+    '<g clip-path="url(#hgGlass)"><rect class="hourglass__top" x="0" y="5" width="24" height="13"/>' +
+    '<rect class="hourglass__bottom" x="0" y="21" width="24" height="13"/><rect class="hourglass__stream" x="11.4" y="17" width="1.2" height="17"/></g>' +
+    '<path class="hourglass__glass" d="M3 2H21C21 9 13.6 13 13 18C13.6 23 21 27 21 34H3C3 27 10.4 23 11 18C10.4 13 3 9 3 2Z"/>' +
+    '<rect class="hourglass__cap" x="1" y="0.5" width="22" height="2.4" rx="1.2"/><rect class="hourglass__cap" x="1" y="33.1" width="22" height="2.4" rx="1.2"/></svg>' +
+    '<span class="hourglass__pct" aria-hidden="true">0%</span><span class="hourglass__up" aria-hidden="true">Top</span>';
   document.body.appendChild(top);
-  const box = top.querySelector('.cube__box'), pctEl = top.querySelector('.cube__pct');
+  const svgEl = top.querySelector('.hourglass__svg'), pctEl = top.querySelector('.hourglass__pct');
   top.addEventListener('click', () => {
+    if (!still) { top.classList.remove('is-flipping'); void top.offsetWidth; top.classList.add('is-flipping'); }
     if (window.lenis && !still) window.lenis.scrollTo(0, { duration: 1.2 }); else scrollTo({ top: 0, behavior: still ? 'instant' : 'smooth' });
     const h = document.querySelector('h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
   });
+  top.addEventListener('animationend', () => top.classList.remove('is-flipping'));
   // where native scroll timelines are missing (Safari, Firefox), the top bar is driven from here
   const bar = CSS.supports && CSS.supports('animation-timeline: scroll()') ? null : document.querySelector('.progress');
   let shownPct = -1;
@@ -65,11 +75,12 @@ function start() {
     top.classList.toggle('is-shown', scrollY > 160 && !document.body.classList.contains('gated'));
     if (bar) bar.style.transform = `scaleX(${(pct / 100).toFixed(4)})`;
   };
-  // the cube's turn follows the page exactly, and leans into fast scrolling
+  // sand runs while the page is moving, and the glass leans a little into fast scrolling
   let lean = 0;
   const turn = (dt) => {
     lean += (Math.max(-1, Math.min(1, vel / 2500)) - lean) * Math.min(1, dt * 6);
-    box.style.transform = still ? 'rotateX(-24deg) rotateY(38deg)' : `rotateX(${-24 - lean * 26}deg) rotateY(${38 + progress * 720}deg)`;
+    top.classList.toggle('is-running', !still && Math.abs(vel) > 40 && progress > 0.002 && progress < 0.998);
+    svgEl.style.transform = still ? '' : `rotate(${(lean * 6).toFixed(2)}deg)`;
   };
 
   // ---- which chapter the reader is on ----
@@ -146,9 +157,9 @@ function start() {
 
     // the scan line: a hairline with a soft band under it
     const g = ctx.createLinearGradient(0, scan - 40, 0, scan + 1);
-    g.addColorStop(0, 'rgba(30, 86, 214, 0)'); g.addColorStop(1, 'rgba(30, 86, 214, .07)');
+    g.addColorStop(0, `rgba(${ACC}, 0)`); g.addColorStop(1, `rgba(${ACC}, .08)`);
     ctx.fillStyle = g; ctx.fillRect(0, scan - 40, W, 41);
-    ctx.fillStyle = 'rgba(30, 86, 214, .35)'; ctx.fillRect(0, scan, W, 1);
+    ctx.fillStyle = `rgba(${ACC}, .4)`; ctx.fillRect(0, scan, W, 1);
 
     // hosts: small squares; the ones the scan line passes light up and fade
     nodes.forEach((nd, i) => {
@@ -165,7 +176,7 @@ function start() {
 
     // the pointer: nearby hosts draw a line to it
     if (px > -1e3) {
-      ctx.strokeStyle = 'rgba(30, 86, 214, .22)'; ctx.beginPath();
+      ctx.strokeStyle = `rgba(${ACC}, .25)`; ctx.beginPath();
       for (const [x, y] of pos) { const d = Math.hypot(x - px, y - py); if (d < 150) { ctx.moveTo(x, y); ctx.lineTo(px, py); } }
       ctx.stroke();
     }
@@ -220,6 +231,8 @@ function start() {
   }
   document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
   calm.addEventListener('change', (e) => { still = e.matches; wake(); });
+  // packets keep the colour they were born with; new ones take the new theme's colours
+  addEventListener('themechange', () => { readColours(); wake(); });
   new MutationObserver(() => { read(); wake(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });  // the doors opening and closing
   canvas.classList.add('is-ready');
 }

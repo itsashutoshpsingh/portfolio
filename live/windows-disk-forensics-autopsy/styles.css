@@ -4,12 +4,12 @@
 @font-face { font-family: "Carlito"; src: url("fonts/carlito-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
 :root {
-  --bg: #EEF2FB; --surface: #FFFFFF; --ink: #0F1B4D; --ink-2: #2E3D70; --ink-3: #4E5B86; --line: #C3CDE6;
-  --accent: #1E56D6; --green: #0B7A4B; --burgundy: #8E2B57; --tint: #F5F7FD;
+  --bg: #FAF6EC; --surface: #FFFFFF; --ink: #10241F; --ink-2: #2D4842; --ink-3: #4C6660; --line: #D9CFB8;
+  --accent: #1A6B43; --green: #1A6B43; --burgundy: #8A2E4F; --tint: #F5F7FD;
   --serif: "Gelasio", Georgia, "Times New Roman", serif;
   --sans: "Carlito", Calibri, "Segoe UI", system-ui, sans-serif;
   --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --l-drug: #8E2B57; --l-other: #1E56D6; --l-suspects: #0B7A4B; --l-issues: #2E3D70; --l-case: #4E5B86;
+  --l-drug: #8A2E4F; --l-other: #1A6B43; --l-suspects: #1A6B43; --l-issues: #2D4842; --l-case: #4C6660;
   --fast: 160ms; --mid: 240ms;
 }
 * { box-sizing: border-box; }
@@ -212,3 +212,7 @@ dialog[open] { animation: rise var(--mid) ease-out; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* a soft vertical gradient behind everything */
+html { background: linear-gradient(180deg, #FAF6EC 0%, #EFE8D6 100%) fixed; }
+body { background: transparent; }
