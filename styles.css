@@ -855,3 +855,6 @@ html { scrollbar-gutter: stable; }
 .gate.is-leaving .door.is-open .door__no { opacity: 0; transition: opacity 200ms var(--ease-out-strong); }
 @media (max-height: 800px) { .gate__inner { gap: 12px; } .gate__h { font-size: 30px; } .door__frame { height: min(30svh, 260px); } .gate__skip { margin-top: 8px; } }
 @media (max-width: 720px) { .door__smoke { width: 34%; } }  /* on phones the smoke stays on screen */
+
+/* Project cards: live page and code links side by side */
+.proj__links { display: flex; flex-wrap: wrap; gap: var(--s-300); margin-top: auto; }
