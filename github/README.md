@@ -22,6 +22,20 @@ Investigators trust tools they rarely measure. I build open benchmarks that chec
 - **[fixproof](https://github.com/itsashutoshpsingh/fixproof):** do vulnerability scanners say fixed while the old vulnerable code is still running? 22 public CVEs on 8 Linux images, each host state built 3 times.
 - **[logcanary](https://github.com/itsashutoshpsingh/logcanary):** how many logs Filebeat, Fluent Bit and Vector lose between rsyslog or journald and Elasticsearch under crashes, partitions, outages and bursts, counted with numbered canary events, and whether anything says so.
 
+### Projects
+
+| Project | Stack | |
+|---|---|---|
+| **Network segmentation with a Cisco zone-based firewall** | Packet Tracer · ZBF · ACLs | [Live](https://itsashutoshpsingh.github.io/portfolio/live/cisco-zone-firewall-segmentation/) · [Code](https://github.com/itsashutoshpsingh/cisco-zone-firewall-segmentation) |
+| **Splunk incident response: web compromise and ransomware** | SPL · Sigma · Sentinel KQL · ATT&CK | [Live](https://itsashutoshpsingh.github.io/portfolio/live/splunk-ransomware-incident-response/) · [Code](https://github.com/itsashutoshpsingh/splunk-ransomware-incident-response) |
+| **Windows disk forensics with Autopsy** | Autopsy · E01 · Windows artefacts | [Live](https://itsashutoshpsingh.github.io/portfolio/live/windows-disk-forensics-autopsy/) · [Code](https://github.com/itsashutoshpsingh/windows-disk-forensics-autopsy) |
+| **Internal network and Active Directory penetration test** | Kali · Active Directory · Windows Server | [Live](https://itsashutoshpsingh.github.io/portfolio/live/active-directory-network-pentest/) · [Code](https://github.com/itsashutoshpsingh/active-directory-network-pentest) |
+| **Automotive OT risk assessment** | IEC 62443 · ISO 27005 · CVSS 3.1/4.0 | [Live](https://itsashutoshpsingh.github.io/portfolio/live/automotive-ot-risk-iec62443-cvss/) · [Code](https://github.com/itsashutoshpsingh/automotive-ot-risk-iec62443-cvss) |
+| **Secure clinical research platform** | Python · AES-256-GCM · RSA-PSS · HMAC chain | [Live](https://itsashutoshpsingh.github.io/portfolio/live/secure-clinical-data-crypto-python/) · [Code](https://github.com/itsashutoshpsingh/secure-clinical-data-crypto-python) |
+| **ML intrusion detection on CIC-IDS2017** | Python · Random Forest · evaluation | [Live](https://itsashutoshpsingh.github.io/portfolio/live/ml-intrusion-detection-cicids2017/) · [Code](https://github.com/itsashutoshpsingh/ml-intrusion-detection-cicids2017) |
+| **DeFi fraud detection with differential privacy** | Ethereum · Bitcoin · DP · LINDDUN | [Live](https://itsashutoshpsingh.github.io/portfolio/live/defi-fraud-detection-differential-privacy/) · [Code](https://github.com/itsashutoshpsingh/defi-fraud-detection-differential-privacy) |
+| **Adaptive phishing detection (research proposal)** | Continual learning · adversarial ML | [Live](https://itsashutoshpsingh.github.io/portfolio/live/adaptive-phishing-detection-research/) · [Code](https://github.com/itsashutoshpsingh/adaptive-phishing-detection-research) |
+
 ### Before the research
 
 A live online store in Coventry hardened against a formal threat model (two step staff login, least privilege, CSP, HSTS, CSRF protection, 237 commits scanned for secrets), seven months at Kyoka Embedded Systems securing a 1,000+ device smart-home IoT estate (Nessus, Qualys, CVSS, firmware fixes down to the bootloader, mutual TLS), and two home labs: Elastic and Sysmon detection on hardened Debian, and twelve Linux hosts across Fedora, Debian and Arch.
