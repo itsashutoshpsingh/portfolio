@@ -7,31 +7,32 @@
 @font-face { font-family: "Carlito"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/carlito-bold.woff2") format("woff2"); }
 :root {
   color-scheme: light;
-  --c-bg: #FAF6EC;        /* cream: the base */
-  --c-bg-2: #EFE8D6;      /* the page background is a gradient between the two */
+  --c-bg: #FBF8F1;        /* cream: the base */
+  --c-bg-2: #EAF0F1;      /* the page background is a gradient between the two */
   --c-surface-1: #FFFFFF; /* ice white cards */
-  --c-surface-2: #FCFAF4;
-  --c-surface-3: #EFE9DA;
-  --c-line: #D9CFB8;
-  --c-ink: #10241F;       /* deep green-black: text */
-  --c-ink-2: #2D4842;
-  --c-ink-3: #4C6660;     /* captions */
-  --c-scrim: 250, 246, 236;  /* rgb of the base, for overlays */
-  --c-tint: 16, 36, 31;      /* rgb of the ink, for faint lines and dots */
+  --c-surface-2: #FCFAF5;
+  --c-surface-3: #EEEAE0;
+  --c-line: #DCD6C8;
+  --c-ink: #171C1A;       /* near-black, neutral: text */
+  --c-ink-2: #3C4642;
+  --c-ink-3: #5A6460;     /* captions */
+  --c-scrim: 251, 248, 241;  /* rgb of the base, for overlays */
+  --c-tint: 23, 28, 26;      /* rgb of the ink, for faint lines and dots */
   --c-accent: #1A6B43;    /* green: actions, the lit path, the current place */
   --c-accent-rgb: 26, 107, 67;
   --c-on-accent: #FFFFFF;
-  --c-shadow: 16, 36, 31;     /* rgb for shadows */
-  --c-glacier: #17613D;   /* deeper green: labels, links and focus */
-  --c-royal: #2F8F5B;     /* fills and tracks */
+  --c-shadow: 23, 28, 26;     /* rgb for shadows */
+  --c-glacier: #2F5866;   /* slate teal: labels, links and focus */
+  --c-royal: #6B8F86;     /* fills and tracks */
   --c-green: #1A6B43;     /* good results */
   --c-burgundy: #8A2E4F;  /* tags and badges */
   --c-blue: #1D6A8A;      /* data: neutral bars */
-  --c-cyan: #17613D;      /* older name for the label green, still used by the motion styles */
+  --c-cyan: #2F5866;      /* older name for the label green, still used by the motion styles */
   --c-amber: #8A5A00;     /* data: warnings */
   --c-red: #B4235A;       /* data: misses and loss */
-  --g-primary: linear-gradient(135deg, #1A6B43 0%, #2F8F5B 55%, #0F766E 100%);   /* actions */
-  --g-deep: linear-gradient(135deg, #0E2A24 0%, #134236 55%, #0F4F4A 100%);      /* the deep contact band */
+  --g-page: linear-gradient(165deg, #FBF8F1 0%, #F4F1E8 42%, #EAF0F1 100%);   /* cream into ice */
+  --g-primary: linear-gradient(135deg, #1A6B43 0%, #1F6F5A 50%, #2F5866 100%);   /* actions */
+  --g-deep: linear-gradient(135deg, #161D1C 0%, #1D2A29 55%, #22393E 100%);      /* the deep contact band */
   --glow-blue: transparent;   /* glows are off everywhere: solid colours only */
   --glow-cyan: transparent;
   --glow-green: transparent;
@@ -44,29 +45,30 @@
 /* Dark theme: set by the toggle in the top bar (html[data-theme="dark"]) */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --c-bg: #0B1F1A;
-  --c-bg-2: #102A24;
-  --c-surface-1: #12302A;
-  --c-surface-2: #163A33;
-  --c-surface-3: #1C463D;
-  --c-line: #2E5A50;
-  --c-ink: #F4FAF8;       /* ice white */
-  --c-ink-2: #CFE3DC;
-  --c-ink-3: #A6C4BB;
-  --c-scrim: 11, 31, 26;
-  --c-tint: 244, 250, 248;
+  --c-bg: #0F1513;
+  --c-bg-2: #141C1E;
+  --c-surface-1: #1A2220;
+  --c-surface-2: #1F2826;
+  --c-surface-3: #26302E;
+  --c-line: #34403D;
+  --c-ink: #F2F6F5;       /* ice white */
+  --c-ink-2: #CBD5D2;
+  --c-ink-3: #9EAAA6;
+  --c-scrim: 15, 21, 19;
+  --c-tint: 242, 246, 245;
   --c-accent: #9BE3B8;    /* light green */
   --c-accent-rgb: 155, 227, 184;
   --c-on-accent: #0B1F1A;
   --c-shadow: 0, 0, 0;
-  --c-glacier: #B7EBCB;
-  --c-royal: #6FD39A;
+  --c-glacier: #A8D3DC;
+  --c-royal: #7FB89B;
   --c-green: #9BE3B8;
   --c-burgundy: #F0B8CB;
   --c-blue: #8EC9E8;
-  --c-cyan: #B7EBCB;
+  --c-cyan: #A8D3DC;
   --c-amber: #F2C14E;
   --c-red: #F49AB8;
-  --g-primary: linear-gradient(135deg, #9BE3B8 0%, #C8EFD6 55%, #F3E9D2 100%);   /* light green to cream */
-  --g-deep: linear-gradient(135deg, #071713 0%, #0E2A24 55%, #12302A 100%);
+  --g-page: linear-gradient(165deg, #0F1513 0%, #121917 45%, #141C1E 100%);
+  --g-primary: linear-gradient(135deg, #9BE3B8 0%, #BFE6DD 55%, #F3E9D2 100%);   /* light green to cream */
+  --g-deep: linear-gradient(135deg, #0B100F 0%, #131B1A 55%, #182326 100%);
 }
