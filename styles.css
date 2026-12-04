@@ -877,3 +877,15 @@ html { scrollbar-gutter: stable; }
 .close::before, .close__dim { display: none; }  /* the deep band replaces the old light veil */
 .close .social a { background: rgba(255, 255, 255, .1); }
 .close .social a:hover { background: rgba(255, 255, 255, .2); border-color: #FFFFFF; }
+
+/* Flagship: the dissertation */
+.flag { padding: var(--s-400); display: grid; gap: var(--s-300); }
+.flag__stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-200); margin: 0; }
+.flag__stats > div { border-top: 1px solid var(--c-line); padding-top: var(--s-100); }
+.flag__stats dt { color: var(--c-ink); font-variant-numeric: tabular-nums; }
+.flag__stats dd { margin: 4px 0 0; color: var(--fg-60); }
+.flag__inside { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-200); color: var(--fg-60); }
+.flag__inside b { color: var(--c-ink); display: block; }
+.flag__cta { display: flex; flex-wrap: wrap; gap: var(--s-100) var(--s-200); align-items: center; margin: 0; }
+@media (max-width: 900px) { .flag__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .flag__inside { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { .flag { padding: var(--s-300) var(--s-200); } }
