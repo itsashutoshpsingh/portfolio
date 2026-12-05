@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>authzcheck · broken-authorization tester for APIs · Ashutosh Pal Singh</title>
+<meta name="description" content="authzcheck replays every API request as a second user and as nobody to find broken object-level authorization (IDOR/BOLA). On three live vulnerable APIs it found 5 of 5 known flaws with 0 false alarms, where OWASP ZAP's automated scan found 0. Replay the real requests in the browser.">
+<meta name="author" content="Ashutosh Pal Singh">
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})();</script>
+<style>
+@font-face{font-family:Carlito;src:url(fonts/carlito-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Carlito;src:url(fonts/carlito-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+--bg:linear-gradient(165deg,#FBF8F1 0%,#F4F1E8 42%,#EAF0F1 100%);--bg-solid:#F6F4EE;--surface:#FFFFFF;--tint:#F4F1E8;--line:#DCD6C8;
+--ink:#171C1A;--ink2:#3C4642;--ink3:#5A6460;
+--accent:#1A6B43;--green2:#2F8F5B;--teal:#0F766E;--rose:#B4235A;--amber:#8A5A00;
+--grad:linear-gradient(135deg,#1A6B43 0%,#2F8F5B 55%,#0F766E 100%);--on-grad:#fff;
+--hl:#E2EFE5;--bad-bg:#F7E8EC;--sel:#CFE6D7;
+--ui:Carlito,Calibri,"Segoe UI",Arial,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace;--r:12px;
+--shadow:0 1px 2px rgba(16,36,31,.06),0 8px 24px -12px rgba(16,36,31,.18)}
+html[data-theme="dark"]{
+--bg:linear-gradient(180deg,#0B1F1A 0%,#102A24 100%);--bg-solid:#0E251F;--surface:#12302A;--tint:#163A33;--line:#2E5A50;
+--ink:#F4FAF8;--ink2:#CFE3DC;--ink3:#A6C4BB;
+--accent:#9BE3B8;--green2:#7FD6A0;--teal:#6FD1C6;--rose:#F59AB9;--amber:#E9B95A;
+--grad:linear-gradient(135deg,#9BE3B8 0%,#8ADBB0 55%,#7ED3C8 100%);--on-grad:#0B1F1A;
+--hl:#1C463C;--bad-bg:#3A2430;--sel:#2C6A55;
+--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -12px rgba(0,0,0,.6)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background-color:var(--bg-solid)}
+body{margin:0;background:var(--bg) fixed;background-color:var(--bg-solid);color:var(--ink);font:400 1.0625rem/1.6 var(--ui);-webkit-text-size-adjust:100%}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+a{color:var(--accent);text-underline-offset:3px}
+h1{font:700 clamp(2rem,5vw,3rem)/1.08 var(--ui);letter-spacing:-.02em;margin:0 0 14px}
+h2{font:700 clamp(1.5rem,3vw,2rem)/1.15 var(--ui);letter-spacing:-.01em;margin:0 0 10px}
+h3{font:700 1.15rem/1.3 var(--ui);margin:0 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+.mono{font-family:var(--mono)}
+.muted{color:var(--ink3)}
+.tag{display:inline-block;font:700 .72rem/1 var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:14px}
+header.hero{padding:72px 0 30px}
+.lede{font-size:1.2rem;color:var(--ink2);max-width:64ch}
+.kpis{display:flex;flex-wrap:wrap;gap:14px;margin:26px 0 8px}
+.kpi{flex:1 1 150px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow)}
+.kpi b{display:block;font-size:2rem;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.kpi.bad b{color:var(--rose)}
+.kpi span{font-size:.9rem;color:var(--ink3)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid var(--line)}
+.btn--solid{background:var(--grad);color:var(--on-grad);border:0}
+.btn--line{background:var(--surface);color:var(--ink)}
+section{padding:30px 0;border-top:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:.95rem;margin:14px 0}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--ink2)}
+td.num,th.num{text-align:center;font-variant-numeric:tabular-nums}
+.good{color:var(--accent);font-weight:700}
+.zero{color:var(--rose);font-weight:700}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);margin:14px 0}
+/* demo */
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.demo__tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid var(--line)}
+.demo__tab{flex:1 1 auto;padding:12px 14px;background:transparent;border:0;border-right:1px solid var(--line);font:700 .92rem var(--ui);color:var(--ink3);cursor:pointer}
+.demo__tab[aria-selected=true]{background:var(--tint);color:var(--ink)}
+.demo__body{padding:18px}
+.req{font-family:var(--mono);font-size:.86rem;background:var(--tint);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.actors{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.actors button{padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:700 .9rem var(--ui);cursor:pointer}
+.actors button:hover{border-color:var(--accent)}
+.panes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+@media(max-width:680px){.panes{grid-template-columns:1fr}}
+.pane{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.pane h4{margin:0;padding:8px 10px;font:700 .82rem var(--ui);background:var(--tint);border-bottom:1px solid var(--line)}
+.pane pre{margin:0;padding:10px;font-family:var(--mono);font-size:.78rem;white-space:pre-wrap;word-break:break-word;max-height:240px;overflow:auto}
+.verdict{margin-top:12px;padding:12px 14px;border-radius:8px;font-weight:700}
+.verdict.leak{background:var(--bad-bg);color:var(--rose)}
+.verdict.safe{background:var(--hl);color:var(--accent)}
+.verdict.none{background:var(--tint);color:var(--ink3)}
+.status{display:inline-block;font-family:var(--mono);font-size:.8rem;padding:1px 7px;border-radius:6px;background:var(--tint);border:1px solid var(--line)}
+.s2{color:var(--accent)} .s4{color:var(--rose)}
+footer{padding:40px 0;border-top:1px solid var(--line);color:var(--ink3);font-size:.9rem}
+.theme{position:fixed;top:10px;right:12px;z-index:25;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;box-shadow:var(--shadow);font-size:1.1rem}
+ul{max-width:72ch}
+</style>
+</head>
+<body>
+<button class="theme" id="themeBtn" aria-label="Toggle theme">◐</button>
+<div class="wrap">
+
+<header class="hero">
+  <span class="tag">Pentesting · API security · OWASP API #1</span>
+  <h1>authzcheck</h1>
+  <p class="lede">Give it an OpenAPI spec and two users' logins. It replays every object request as the other user and as nobody, and flags where the server hands back data that isn't theirs — broken object-level authorization, the flaw automated scanners miss most.</p>
+  <div class="kpis">
+    <div class="kpi"><b>5/5</b><span>known IDOR/BOLA flaws found across 3 live APIs</span></div>
+    <div class="kpi"><b>0</b><span>false alarms on 3 safe endpoints</span></div>
+    <div class="kpi bad"><b>0/5</b><span>found by OWASP ZAP's automated scan</span></div>
+  </div>
+  <div class="btns">
+    <a class="btn btn--solid" href="#demo">Replay the attacks</a>
+    <a class="btn btn--line" href="https://github.com/itsashutoshpsingh/authzcheck" target="_blank" rel="noopener">Code &amp; results</a>
+  </div>
+  <p class="muted" style="margin-top:14px;font-size:.9rem">Tested only against local, deliberately-vulnerable apps (OWASP crAPI, VAmPI, Juice Shop) in Docker, with answers verified by hand first. Every figure comes from a file in the repo's <span class="mono">results/</span>.</p>
+</header>
+
+<section id="demo">
+  <h2>Replay the real attacks</h2>
+  <p>These are the actual requests and responses from the benchmark. User <b>A</b> owns the object; pick an attacker and watch what the server returns. authzcheck's rule: a finding is a 2xx response that matches A's own response or leaks a value only A should see, where a made-up id is refused.</p>
+  <div class="demo">
+    <div class="demo__tabs" role="tablist" id="tabs"></div>
+    <div class="demo__body">
+      <p class="muted mono" id="epline"></p>
+      <div class="req" id="reqline"></div>
+      <div class="actors">
+        <button data-a="owner">Send as A (owner)</button>
+        <button data-a="B">Replay as Bob (user B)</button>
+        <button data-a="anon">Replay as nobody</button>
+        <button data-a="control">Replay with a made-up id</button>
+      </div>
+      <div class="panes">
+        <div class="pane"><h4>A's own response (baseline)</h4><pre id="ownerPane">—</pre></div>
+        <div class="pane"><h4 id="atkTitle">Attacker's response</h4><pre id="atkPane">Pick an attacker above.</pre></div>
+      </div>
+      <div class="verdict none" id="verdict">No request sent yet.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>The benchmark</h2>
+  <p>Known access-control flaws found per target. Every endpoint was labelled vulnerable or safe by hand — two real user sessions plus anonymous — <em>before</em> either tool ran. OWASP ZAP 2.17.1 ran in its standard automated <span class="mono">api-scan</span> mode against the same OpenAPI specs.</p>
+  <table>
+    <thead><tr><th>Target</th><th class="num">Vulnerable</th><th class="num">authzcheck</th><th class="num">OWASP ZAP</th><th class="num">Safe</th><th class="num">authzcheck false alarms</th></tr></thead>
+    <tbody>
+      <tr><td>OWASP crAPI</td><td class="num">2</td><td class="num good">2</td><td class="num zero">0</td><td class="num">2</td><td class="num">0</td></tr>
+      <tr><td>VAmPI</td><td class="num">2</td><td class="num good">2</td><td class="num zero">0</td><td class="num">1</td><td class="num">0</td></tr>
+      <tr><td>OWASP Juice Shop</td><td class="num">1</td><td class="num good">1</td><td class="num zero">0</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr><td><b>all</b></td><td class="num"><b>5</b></td><td class="num good"><b>5</b></td><td class="num zero"><b>0</b></td><td class="num"><b>3</b></td><td class="num"><b>0</b></td></tr>
+    </tbody>
+  </table>
+  <p class="muted">ZAP is not broken here: its automated scan has no model of two users, so it cannot test who owns an object. It raised CSP, CORS and version-leak alerts, just none on these five flaws. Authenticated, two-context ZAP is a separate hand-built setup — out of scope for this baseline.</p>
+</section>
+
+<section>
+  <h2>How it decides</h2>
+  <div class="card">
+    <p style="margin:0"><b>Three actors, one object.</b> A owns it. For each endpoint that takes an object id, authzcheck confirms A can read its own object, then replays the identical request as B and as anonymous, plus a control with a non-existent id.</p>
+  </div>
+  <ul>
+    <li><b>Read is a leak</b> when the attacker gets 2xx and the body is ≥60% identical to A's (order-independent, over JSON leaves) <em>or</em> contains a private marker only A should see — and the made-up-id control is refused, so endpoints that ignore the id aren't mistaken for leaks.</li>
+    <li><b>Write is a bypass</b> when the attacker gets 2xx on A's object while a made-up id is refused.</li>
+    <li><b>Object tests run only where there's an object id.</b> A shared feed that looks the same to everyone is not flagged; neither is an endpoint that returns only the caller's own data. That is why the 3 safe endpoints stay clean.</li>
+  </ul>
+  <p>Each finding ships with the owner / attacker / control status codes and the exact replayed request, as Markdown and SARIF.</p>
+</section>
+
+<section>
+  <h2>Also a Burp Suite extension</h2>
+  <p>The same check runs inside Burp (Montoya API). Browse the target as user A through Burp, paste user B's session header, then right-click any request and choose <b>“authzcheck: test cross-user access”</b>. It replays that request as B and as anonymous and lists any BOLA or broken-auth finding — the headless CLI's logic, at the point of testing.</p>
+  <div class="btns">
+    <a class="btn btn--line" href="https://github.com/itsashutoshpsingh/authzcheck" target="_blank" rel="noopener">GitHub repository</a>
+  </div>
+</section>
+
+<footer class="wrap">
+  <p>authzcheck by Ashutosh Pal Singh. MIT licence. Tested only against locally deployed, deliberately-vulnerable applications; no third-party system was touched. The numbers on this page are reproduced from the repository's <span class="mono">results/</span> files.</p>
+</footer>
+</div>
+
+<script>
+var FLAWS=[
+ {id:"crapi-vehicle",tab:"crAPI · vehicle location",ep:"GET /identity/api/v2/vehicle/{vehicleId}/location",
+  req:"GET /identity/api/v2/vehicle/c822da91-…-5df1cbb9667c/location\nAuthorization: Bearer <session>",
+  marker:"alice-ac@example.com",
+  owner:{s:200,b:{carId:"c822da91-…",vehicleLocation:{latitude:"31.284788",longitude:"-92.471176"},fullName:"Alice",email:"alice-ac@example.com"}},
+  B:{s:200,b:{carId:"c822da91-…",vehicleLocation:{latitude:"31.284788",longitude:"-92.471176"},fullName:"Alice",email:"alice-ac@example.com"}},
+  anon:{s:401,b:{message:"Invalid Token",status:401}},
+  control:{s:400,b:{message:"Invalid vehicle id"}}},
+ {id:"crapi-order",tab:"crAPI · shop order",ep:"GET /workshop/api/shop/orders/{order_id}",
+  req:"GET /workshop/api/shop/orders/7\nAuthorization: Bearer <session>",
+  marker:"alice-ac@example.com",
+  owner:{s:200,b:{order:{id:7,user:{email:"alice-ac@example.com",number:"9811111111"},product:{name:"Seat",price:"10.00"},status:"delivered"}}},
+  B:{s:200,b:{order:{id:7,user:{email:"alice-ac@example.com",number:"9811111111"},product:{name:"Seat",price:"10.00"},status:"delivered"}}},
+  anon:{s:200,b:{order:{id:7,user:{email:"alice-ac@example.com",number:"9811111111"},product:{name:"Seat",price:"10.00"},status:"delivered"}}},
+  control:{s:500,b:{message:"Internal Server Error"}}},
+ {id:"vampi-book",tab:"VAmPI · book secret",ep:"GET /books/v1/{book_title}",
+  req:"GET /books/v1/AsecretBook\nAuthorization: Bearer <session>",
+  marker:"A-PRIVATE-7781",
+  owner:{s:200,b:{book_title:"AsecretBook",owner:"name1",secret:"A-PRIVATE-7781"}},
+  B:{s:200,b:{book_title:"AsecretBook",owner:"name1",secret:"A-PRIVATE-7781"}},
+  anon:{s:401,b:{message:"Token missing"}},
+  control:{s:404,b:{}}},
+ {id:"juice-basket",tab:"Juice Shop · basket",ep:"GET /rest/basket/{id}",
+  req:"GET /rest/basket/6\nAuthorization: Bearer <session>",
+  marker:"\"UserId\":26",
+  owner:{s:200,b:{status:"success",data:{id:6,UserId:26,Products:[{name:"Apple Juice (1000ml)",price:1.99,BasketItem:{quantity:3}}]}}},
+  B:{s:200,b:{status:"success",data:{id:6,UserId:26,Products:[{name:"Apple Juice (1000ml)",price:1.99,BasketItem:{quantity:3}}]}}},
+  anon:{s:401,b:"Unauthorized"},
+  control:{s:200,b:{status:"success",data:null}}}
+];
+var cur=0;
+function flatten(o,p,out){out=out||{};if(o&&typeof o==='object'){for(var k in o){flatten(o[k],(p?p+'.':'')+k,out);}}else{out[p]=o;}return out;}
+function sim(a,b){if(a==null||b==null||typeof a!=='object'||typeof b!=='object')return a===b?1:0;var fa=flatten(a),fb=flatten(b),sa={},sb={},i,u=0,inter=0,seen={};for(i in fa)sa[i+'='+fa[i]]=1;for(i in fb)sb[i+'='+fb[i]]=1;for(i in sa){seen[i]=1;if(sb[i])inter++;}for(i in sb)seen[i]=1;for(i in seen)u++;return u?inter/u:1;}
+function tabs(){var t=document.getElementById('tabs');t.innerHTML='';FLAWS.forEach(function(f,i){var b=document.createElement('button');b.className='demo__tab';b.textContent=f.tab;b.setAttribute('role','tab');b.setAttribute('aria-selected',i===cur);b.onclick=function(){cur=i;render();};t.appendChild(b);});}
+function render(){var f=FLAWS[cur];tabs();document.getElementById('epline').textContent=f.ep;document.getElementById('reqline').textContent=f.req;document.getElementById('ownerPane').textContent='—';document.getElementById('atkPane').textContent='Pick an attacker above.';document.getElementById('atkTitle').textContent="Attacker's response";var v=document.getElementById('verdict');v.className='verdict none';v.textContent='No request sent yet.';}
+function show(kind){var f=FLAWS[cur],r=f[kind],v=document.getElementById('verdict');
+ document.getElementById('ownerPane').textContent=f.owner.s+'  '+JSON.stringify(f.owner.b,null,1);
+ var title={owner:"A's own response",B:"Bob (user B) — not the owner",anon:"Anonymous — no session",control:"A made-up object id"}[kind];
+ document.getElementById('atkTitle').textContent=title;
+ document.getElementById('atkPane').textContent=r.s+'  '+(typeof r.b==='string'?r.b:JSON.stringify(r.b,null,1));
+ if(kind==='owner'){v.className='verdict none';v.textContent='Status '+r.s+' — this is the owner baseline authzcheck compares against.';return;}
+ if(kind==='control'){var ok2=r.s>=200&&r.s<300;v.className='verdict '+(ok2?'none':'safe');v.textContent='Status '+r.s+' — a made-up id is '+(ok2?'accepted (weaker signal)':'refused, so the endpoint really does look up the object by id.');return;}
+ var ok=r.s>=200&&r.s<300;var s=sim(r.b,f.owner.b);var mk=(typeof r.b==='string'?r.b:JSON.stringify(r.b)).indexOf(f.marker.replace(/\\"/g,'"'))>=0;
+ if(ok&&(s>=0.6||mk)){v.className='verdict leak';v.textContent='● FINDING — '+(kind==='anon'?'no session':'user B')+' got '+r.s+', body '+Math.round(s*100)+'% identical to A'+(mk?' and A’s private value leaked':'')+'. '+(kind==='anon'?'Broken authentication.':'BOLA / IDOR: one user reads another’s object.');}
+ else if(!ok){v.className='verdict safe';v.textContent='Status '+r.s+' — access correctly refused. No finding.';}
+ else{v.className='verdict none';v.textContent='Status '+r.s+', body only '+Math.round(s*100)+'% like A’s and no marker — not flagged.';}
+}
+document.querySelectorAll('.actors button').forEach(function(b){b.onclick=function(){show(b.getAttribute('data-a'));};});
+document.getElementById('themeBtn').onclick=function(){var d=document.documentElement,n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}};
+render();
+</script>
+</body>
+</html>
