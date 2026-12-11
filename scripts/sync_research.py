@@ -28,6 +28,14 @@ def typo(s):
     return re.sub(r"(?<=\w)'(?=\w)", "’", str(s))
 
 
+def tidy(s):
+    """House style for numbers: no dashes in ranges, no trailing .0 on percentages, thousands separators."""
+    s = re.sub(r"(?<=\d)\s*[\u2013\u2014]\s*(?=\d)", " to ", str(s))
+    s = re.sub(r"(?<![\d.])(\d+)\.0%", r"\1%", s)
+    s = re.sub(r"(?<=\d) x (?=\d)", " × ", s)
+    return re.sub(r"(?<![\d.,])(\d{4,})(?![\d.,%])", lambda m: f"{int(m.group(1)):,}" if not 1900 <= int(m.group(1)) <= 2100 else m.group(1), s)
+
+
 MAX_W = 1600  # charts show at about 600-900px and zoom to full width; 2x of that is plenty
 
 
@@ -71,13 +79,20 @@ def chart_list(summary, repo_dir, slug, chart_meta):
     return out
 
 
+def ordered(items, order):
+    """site-meta may choose which inline charts lead (by index in the summary); the rest follow in place."""
+    if not order:
+        return items
+    return [items[i] for i in order] + [x for i, x in enumerate(items) if i not in order]
+
+
 def main():
     meta = json.loads((SITE / "data/site-meta.json").read_text())
     projects = []
     for m in meta["projects"]:
         repo_dir = SRC / m["slug"]
         summary = json.loads((repo_dir / "results/summary.json").read_text())
-        metrics = [{"label": cap(x["label"]), "value": str(x["value"])} for x in summary["metrics"]]
+        metrics = [{"label": cap(x["label"]), "value": tidy(x["value"])} for x in summary["metrics"]]
         if m.get("metric_labels"):
             by = {x["label"].lower(): x for x in metrics}
             metrics = [by[l.lower()] for l in m["metric_labels"]]  # KeyError = stale label, fail loudly
@@ -89,14 +104,16 @@ def main():
             "title": m["slug"],
             "tags": m["tags"],
             "oneLine": m["oneLine"],
-            "headline": summary["headline"],
+            "headline": tidy(m.get("headline") or summary["headline"]),  # site-meta may override with a clearer lead
+            "hero": m.get("hero", True),
             "metrics": metrics[: m.get("max_metrics", 4)],
             "proof": {"value": metrics[proof_idx]["value"], "label": cap(m.get("proof_label") or metrics[proof_idx]["label"])},
             "charts": chart_list(summary, repo_dir, m["slug"], m.get("chart_meta", {})),
             "repo": f"{GH}/{m['slug']}",
             "report": f"{GH}/{m['slug']}#readme",
             "misses": m["misses"],
-            "viz": [dict(v, title=typo(cap(v["title"])), bars=[dict(b, label=cap(b["label"])) for b in v["bars"]]) for v in summary.get("viz", [])],
+            "viz": [dict(v, title=tidy(typo(cap(v["title"]))), bars=[dict(b, label=cap(b["label"])) for b in v["bars"]])
+                    for v in ordered(summary.get("viz", []), m.get("viz_order"))],
         })
     terminal = [{"cmd": m["cmd"], "out": m.get("terminal_out") or [p["headline"]]} for m, p in zip(meta["projects"], projects)]
     data = {"profile": meta.get("profile"), "projects": projects, "terminal": terminal}
@@ -106,5 +123,6 @@ def main():
 
 if __name__ == "__main__":
     assert cap("ext4") == "ext4" and cap("seeded findings") == "Seeded findings" and cap("15%") == "15%"
+    assert tidy("0.1–1.8%") == "0.1 to 1.8%" and tidy("100.0%") == "100%" and tidy("99.0%") == "99%" and tidy("1828 times in 2026") == "1,828 times in 2026"
     assert typo("each scanner's verdict") == "each scanner’s verdict" and typo("'quoted'") == "'quoted'"
     main()

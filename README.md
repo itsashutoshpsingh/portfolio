@@ -15,5 +15,5 @@ Live at **https://itsashutoshpsingh.github.io/portfolio/**
 
 ## Design notes
 
-A light page: pale blue-white base, royal navy text, electric blue for actions, green for good results, burgundy for tags (`tokens.css`). Calibri/Carlito for the interface, Georgia/Gelasio for reading. Entrance doors with a walk-through in perspective and a small Web Audio door sound. Behind the page, a 2D canvas network that reacts to scrolling; a 3D CSS cube in the corner shows progress and returns to the top. Motion is transform and opacity; reduced motion gets still frames and instant cuts. Everything is readable without JavaScript.
+A light page: pale blue-white base, royal navy text, electric blue for actions, green for good results, burgundy for tags (`tokens.css`). Calibri/Carlito for the interface, Georgia/Gelasio for reading. Behind the page, a 2D canvas network that reacts to scrolling; a 3D CSS cube in the corner shows progress and returns to the top. Motion is transform and opacity; reduced motion gets still frames and instant cuts. Everything on the home page is readable without JavaScript; the research results are drawn from `research/data/projects.json` and need it.
 

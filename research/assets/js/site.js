@@ -99,7 +99,7 @@
   /* Render projects from data/projects.json. Values are written once, as published: no counting up. */
   const render = (data) => {
     const projects = data.projects || [];
-    $("#proof").innerHTML = projects.map((p) => `
+    $("#proof").innerHTML = projects.filter((p) => p.hero !== false).map((p) => `
       <div class="proof__item"><span class="proof__value">${esc(p.proof.value)}</span><span class="caption-5 muted">${esc(p.proof.label)}</span></div>`).join("");
     $("#projects").innerHTML = projects.map((p, i) => {
       const c0 = p.charts[0], name = esc(p.title);
