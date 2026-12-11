@@ -52,6 +52,7 @@ SCENARIO = {
     "qready": r"Hand-labelled open-source code",
     "authzcheck": r"Local lab of deliberately vulnerable apps",
     "mcpguard": r"Lab test with a scripted agent",
+    "cloudpath": r"A lab with known answers",
 }
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
