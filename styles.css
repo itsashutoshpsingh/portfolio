@@ -952,3 +952,14 @@ html { scrollbar-gutter: stable; }
 .skill { padding: var(--s-300); display: flex; flex-direction: column; gap: var(--s-100); }
 .skill__k { color: var(--fg-40); }
 .skill .body-6 { color: var(--fg-60); flex: 1; }
+
+/* Dissertation: its own band after the headline numbers */
+.diss { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--s-600); align-items: center; padding: var(--s-600); border: 1px solid var(--c-line); border-radius: 24px; background: var(--c-surface-1); }
+.diss__lede { margin-top: var(--s-200); max-width: 56ch; color: var(--c-ink-2); }
+.diss__name { margin-top: var(--s-200); font: italic 400 17px/1.5 var(--font-serif); color: var(--c-ink-3); max-width: 60ch; }
+.diss__links { display: flex; flex-wrap: wrap; gap: var(--s-100); margin-top: var(--s-400); }
+.diss__nums { display: grid; gap: var(--s-100); margin: 0; padding: 0; list-style: none; }
+.diss__nums li { display: grid; gap: 4px; padding: var(--s-300); border-radius: 16px; background: var(--c-surface-2); border: 1px solid var(--c-line); }
+.diss__nums b { font: 700 30px/1.1 var(--font-ui); color: var(--c-ink); font-variant-numeric: tabular-nums; }
+.diss__nums span { font: 400 15px/1.45 var(--font-ui); color: var(--c-ink-2); }
+@media (max-width: 860px) { .diss { grid-template-columns: minmax(0, 1fr); padding: var(--s-400) var(--s-300); gap: var(--s-400); } }
