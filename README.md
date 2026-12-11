@@ -15,7 +15,7 @@ Live at **https://itsashutoshpsingh.github.io/portfolio/**
 
 ## Checks
 
-`python3 scripts/check_site.py` fails (exit 1) if any served page, `research/data/projects.json`, `github/README.md` or the CV text contains a banned phrase, an em or en dash, a phone number, residency wording, or a `live/` page without "MSc coursework" or "MSc dissertation". The phrase list sits at the top of the script; edit it there. It needs `pdftotext` (poppler-utils) to read the CV.
+`python3 scripts/check_site.py` fails (exit 1) if any served page, `research/data/projects.json`, `github/README.md` or the CV text contains a banned phrase, an em or en dash, a phone number, residency wording, or a `live/` project page that does not state its setting (fictional client, simulated network, public dataset). The phrase list sits at the top of the script; edit it there. It needs `pdftotext` (poppler-utils) to read the CV.
 
 It runs on every pull request (`.github/workflows/check.yml`) and in the weekly sync (`.github/workflows/cards.yml`) before anything is committed, so a project repo that reintroduces a banned word stops the sync instead of reaching the site.
 

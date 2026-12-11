@@ -2,7 +2,8 @@
 
 Checks every served HTML page, research/data/projects.json, github/README.md and the CV text
 (via pdftotext) for banned phrases, em and en dashes, phone numbers and residency wording,
-and checks that every live/ project page is labelled as MSc coursework or the MSc dissertation.
+and checks that every live/ project page states its setting (fictional client, simulated network, public dataset...)
+so nothing reads as paid client work.
 
 Usage: python3 scripts/check_site.py        (exit 0 = clean, 1 = problems listed)
 """
@@ -36,7 +37,18 @@ BANNED = [
 ]
 DASHES = "–—"
 PHONE = r"(\+44|\b0)\s?7\d{3}\s?\d{3}\s?\d{3}\b|\+\d{1,3}[\s-]?\d{4,5}[\s-]?\d{5,6}\b"
-COURSEWORK_MARK = re.compile(r"MSc (coursework|dissertation)")
+# Each live/ page must say plainly what setting the work was done in. Add a line when a project is added.
+SCENARIO = {
+    "cisco-zone-firewall-segmentation": r"fictional client",
+    "automotive-ot-risk-iec62443-cvss": r"Simulated audit",
+    "active-directory-network-pentest": r"simulated five host network",
+    "windows-disk-forensics-autopsy": r"Fictional training case",
+    "splunk-ransomware-incident-response": r"BOTS v1 public dataset",
+    "ml-intrusion-detection-cicids2017": r"public CIC-IDS2017 dataset",
+    "adaptive-phishing-detection-research": r"no experiments run",
+    "defi-fraud-detection-differential-privacy": r"public",
+    "secure-clinical-data-crypto-python": r"Applied cryptography project",
+}
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SKIP = {"node_modules", ".git", "projects", "vendor"}
@@ -79,8 +91,12 @@ def check():
             problems.append(f"{rel}: dash U+{ord(m.group(0)):04X} in \"...{flat[max(0, m.start() - 30):m.end() + 30]}...\"")
         for m in re.finditer(PHONE, flat):
             problems.append(f"{rel}: phone number pattern '{m.group(0)}'")
-        if rel.parts[0] == "live" and rel.name == "index.html" and not COURSEWORK_MARK.search(flat):
-            problems.append(f"{rel}: coursework page without the words 'MSc coursework' or 'MSc dissertation'")
+        if rel.parts[0] == "live" and rel.name == "index.html" and len(rel.parts) == 3:
+            mark = SCENARIO.get(rel.parts[1])
+            if mark is None:
+                problems.append(f"{rel}: new project page; add its setting to SCENARIO in scripts/check_site.py")
+            elif not re.search(mark, flat, re.I):
+                problems.append(f"{rel}: does not state its setting ('{mark}')")
     return problems
 
 
