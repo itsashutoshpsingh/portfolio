@@ -1,7 +1,7 @@
 /* Smooth, eased wheel and trackpad scrolling. Touch keeps the phone's own scroll, and under reduced motion
    the browser scrolls as usual. Scrolling stops behind the doors and the open menu, as it does natively. */
 (function () {
-  if (!window.Lenis || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!window.Lenis || matchMedia('(prefers-reduced-motion: reduce)').matches || matchMedia('(pointer: coarse)').matches) return;  // touch keeps native scrolling
   var lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, anchors: { offset: -96 }, allowNestedScroll: true, autoRaf: true });
   window.lenis = lenis;
   var root = document.documentElement;
