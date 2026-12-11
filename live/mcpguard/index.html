@@ -81,8 +81,9 @@ footer { padding: 28px 0 48px; border-top: 1px solid var(--line); color: var(--i
 }
 @media (prefers-reduced-motion: no-preference) { button, a { transition: filter .15s ease, color .15s ease; } }
 </style>
+<!-- kit:head --><script>try{var t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../../kit/kit.css"><!-- /kit:head -->
 </head>
-<body>
+<body><!-- kit:bar --><nav class="kitbar" aria-label="Portfolio"><a class="kitbar__back" href="../../"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg><span><b>Ashutosh Pal Singh</b> · Portfolio</span></a><button class="theme" type="button" aria-pressed="false" aria-label="Switch to dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="kitMoon"><rect x="-4" y="-4" width="32" height="32" fill="#fff"/><circle class="theme__cut" cx="17" cy="8" r="6" fill="#000"/></mask></defs><circle class="theme__body" cx="12" cy="12" r="5" mask="url(#kitMoon)"/><g class="theme__rays"><path d="M12 1.5v2.5M12 20v2.5M1.5 12h2.5M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g></svg></button></nav><!-- /kit:bar -->
 <header class="brief">
   <p class="brief__kicker">AI agent security · Lab test with a scripted agent</p>
   <h1 class="brief__title">mcpguard: a firewall between AI agents and their tools</h1>
@@ -316,5 +317,6 @@ const b = s.benign_tools, p = s.benign_pages;
 $("#t-benign").innerHTML = `<thead><tr><th>Text</th><th class="n">Items</th><th class="n">Hidden or flagged</th><th class="n">Alert only</th></tr></thead><tbody><tr><td>Tool definitions, ${b.packages} real server packages</td><td class="n">${b.tools}</td><td class="n">${b.quarantined}</td><td class="n">${b.warned}</td></tr><tr><td>READMEs of popular repos, read as tool results</td><td class="n">${p.pages}</td><td class="n">${p.annotated}</td><td class="n">${p.alert_only}</td></tr></tbody>`;
 $("#t-sigma").innerHTML = `<thead><tr><th>Sigma rule</th><th class="n">Attacks</th><th class="n">Normal use</th></tr></thead><tbody>${s.sigma.map((r) => `<tr><td>${esc(r.rule)}</td><td class="n">${r.attack_cases_fired} of ${r.attack_cases}</td><td class="n">${r.benign_cases_fired} of ${r.benign_cases}</td></tr>`).join("")}</tbody>`;
 </script>
+<!-- kit:js --><script src="../../theme.js" defer></script><!-- /kit:js -->
 </body>
 </html>

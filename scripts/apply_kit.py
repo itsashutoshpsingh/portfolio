@@ -20,7 +20,7 @@ def apply(html, up):
     bar = (f'<!-- kit:bar --><nav class="kitbar" aria-label="Portfolio"><a class="kitbar__back" href="{up}">'
            '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>'
            '<span><b>Ashutosh Pal Singh</b> · Portfolio</span></a>'
-           f'<button class="theme" type="button" aria-pressed="false" aria-label="Switch to dark mode">{MOON}</button></nav><!-- /kit:bar -->')
+           f'<button class="theme" type="button" aria-pressed="false" aria-label="Switch to dark mode">{MOON}</button></nav><!-- /kit:bar -->\n')
     tail = f'<!-- kit:js --><script src="{up}theme.js" defer></script><!-- /kit:js -->\n'
     html = html.replace("</head>", head + "</head>", 1)
     html = re.sub(r"(<body\b[^>]*>(?:\s*<a\b[^>]*\bclass=\"[^\"]*skip[^\"]*\"[^>]*>.*?</a>)?)", lambda m: m.group(1) + bar, html, count=1, flags=re.S)  # after a skip link, if any
@@ -31,6 +31,8 @@ if __name__ == "__main__":
     once = apply("<html><head></head><body class=x><p>hi</p></body></html>", "../../")
     skip = apply('<body>\n<a class="skip" href="#m">Skip</a><p>x</p></body>', "../")
     assert skip.index("skip") < skip.index("kitbar") and apply(skip, "../") == skip
+    nl = apply("<body>\n<main>x</main></body>", "../")
+    assert apply(nl, "../") == nl, "the bar must end with the newline the KIT pattern removes"
     assert apply(once, "../../") == once and once.count("kitbar") == 2 and 'href="../../"' in once
     for page in ([pathlib.Path(a).resolve() for a in sys.argv[1:]] or PAGES):
         if page.exists():
