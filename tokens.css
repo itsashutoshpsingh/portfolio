@@ -26,8 +26,8 @@
   --c-shadow: 14, 26, 43;     /* rgb for shadows */
   --c-glacier: #1F3F8F;   /* navy blue: labels, links and focus */
   --c-royal: #8A96A8;     /* steel: fills and tracks */
-  --c-green: #1F7A55;     /* data: good results */
-  --c-burgundy: #3D4F6E;  /* tags and badges: slate on silver */
+  --c-green: #17694A;     /* data: good results and permit */
+  --c-burgundy: #8A2E4F;  /* data: danger, critical and deny */
   --c-blue: #2F6FB0;      /* data: neutral bars */
   --c-cyan: #1F3F8F;      /* older name for the label colour, still used by the motion styles */
   --c-amber: #8A5A00;     /* data: warnings */
@@ -66,7 +66,7 @@
   --c-glacier: #A9C8F0;
   --c-royal: #8D9BB3;
   --c-green: #8FD9B6;
-  --c-burgundy: #D3DAE5;
+  --c-burgundy: #F0B8CB;
   --c-blue: #8EC2F5;
   --c-cyan: #A9C8F0;
   --c-amber: #F2C14E;

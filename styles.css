@@ -672,7 +672,7 @@ a, button, summary { touch-action: manipulation; -webkit-tap-highlight-color: tr
 .xpv__nd--weak { fill: var(--c-red); }
 .xpv__sw { fill: var(--c-glacier); }
 .xpv__rt { fill: var(--c-accent); }
-.tags li { background: var(--g-metal); border-color: var(--c-line); color: var(--c-burgundy); }
+.tags li { background: var(--g-metal); border-color: var(--c-line); color: var(--c-ink-2); }
 @media (max-width: 720px) {
   .xpv { padding: var(--s-200); }
   .xpv--split { grid-template-columns: 1fr; }

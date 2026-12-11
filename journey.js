@@ -30,7 +30,7 @@ let TINT, ACC, C;
 // colours come from the theme tokens, and are read again when the theme changes
 const readColours = () => {
   TINT = tok('--c-tint', '14, 26, 43'); ACC = tok('--c-accent-rgb', '0, 94, 184');
-  C = { accent: tok('--c-accent', '#005EB8'), green: tok('--c-glacier', '#1F3F8F'), burgundy: tok('--c-burgundy', '#3D4F6E') };
+  C = { accent: tok('--c-accent', '#005EB8'), green: tok('--c-glacier', '#1F3F8F'), burgundy: tok('--c-burgundy', '#8A2E4F') };
 };
 readColours();
 
