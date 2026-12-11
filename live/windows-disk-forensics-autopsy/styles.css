@@ -111,7 +111,7 @@ td.mono, td .mono { word-break: break-all; }
 .card-label { display: flex; justify-content: space-between; gap: .5rem; padding: .45rem .75rem; background: var(--ink); color: #fff; border-radius: 4px 4px 0 0; font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; }
 .card-label b { font: 700 .95rem var(--serif); letter-spacing: 0; text-transform: none; }
 .card-body { padding: .8rem .85rem; flex: 1; display: flex; flex-direction: column; gap: .5rem; }
-.card h4 { font: 700 1.05rem var(--serif); margin: 0; }
+.card h3 { font: 700 1.05rem var(--serif); margin: 0; color: inherit; }
 .card p { margin: 0; font-size: .95rem; color: var(--ink-2); }
 .card .src { font-family: var(--mono); font-size: .78rem; color: var(--ink-3); word-break: break-all; }
 .card-foot { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0 .85rem .85rem; align-items: center; }
@@ -150,7 +150,7 @@ td.mono, td .mono { word-break: break-all; }
 .flow li:not(:last-child)::after { content: ""; position: absolute; left: 1.7rem; bottom: -1.6rem; height: 1.6rem; border-left: 2px solid var(--line); }
 .flow li.missing { border-left-color: var(--burgundy); border-style: dashed; border-left-style: solid; background: #FCF7F9; }
 .flow li.missing::before { background: var(--burgundy); }
-.flow h4 { margin: 0 0 .2rem; font: 700 1.05rem var(--serif); }
+.flow h3 { margin: 0 0 .2rem; font: 700 1.05rem var(--serif); color: inherit; }
 .flow p { margin: 0; color: var(--ink-2); }
 .flow .where { font-size: .82rem; color: var(--ink-3); margin-top: .25rem; }
 .badge { display: inline-block; font: 700 .72rem var(--sans); letter-spacing: .06em; text-transform: uppercase; padding: .1rem .45rem; border-radius: 3px; margin-left: .4rem; vertical-align: middle; background: var(--burgundy); color: #fff; }
@@ -216,3 +216,4 @@ dialog[open] { animation: rise var(--mid) ease-out; }
 /* a soft vertical gradient behind everything */
 html { background: linear-gradient(180deg, #FAF6EC 0%, #EFE8D6 100%) fixed; }
 body { background: transparent; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

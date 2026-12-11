@@ -13,7 +13,13 @@ Live at **https://itsashutoshpsingh.github.io/portfolio/**
 - `favicon.svg`, `og.png`: tab icon and link preview.
 - `github/`: animated SVG cards and the README for the GitHub profile page.
 
+## Checks
+
+`python3 scripts/check_site.py` fails (exit 1) if any served page, `research/data/projects.json`, `github/README.md` or the CV text contains a banned phrase, an em or en dash, a phone number, residency wording, or a `live/` project page that does not state its setting (fictional client, simulated network, public dataset). The phrase list sits at the top of the script; edit it there. It needs `pdftotext` (poppler-utils) to read the CV.
+
+It runs on every pull request (`.github/workflows/check.yml`) and in the weekly sync (`.github/workflows/cards.yml`) before anything is committed, so a project repo that reintroduces a banned word stops the sync instead of reaching the site.
+
 ## Design notes
 
-A light page: pale blue-white base, royal navy text, electric blue for actions, green for good results, burgundy for tags (`tokens.css`). Calibri/Carlito for the interface, Georgia/Gelasio for reading. Entrance doors with a walk-through in perspective and a small Web Audio door sound. Behind the page, a 2D canvas network that reacts to scrolling; a 3D CSS cube in the corner shows progress and returns to the top. Motion is transform and opacity; reduced motion gets still frames and instant cuts. Everything is readable without JavaScript.
+A light page: pale blue-white base, royal navy text, electric blue for actions, green for good results, burgundy for tags (`tokens.css`). Calibri/Carlito for the interface, Georgia/Gelasio for reading. Behind the page, a 2D canvas network that reacts to scrolling; a 3D CSS cube in the corner shows progress and returns to the top. Motion is transform and opacity; reduced motion gets still frames and instant cuts. Everything on the home page is readable without JavaScript; the research results are drawn from `research/data/projects.json` and need it.
 

@@ -277,3 +277,4 @@ th[aria-sort="descending"] button::after { border-top-color: var(--ink-3); margi
 /* a soft vertical gradient behind everything */
 html { background: linear-gradient(180deg, #FAF6EC 0%, #EFE8D6 100%) fixed; }
 body { background: transparent; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

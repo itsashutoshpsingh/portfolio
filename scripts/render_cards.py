@@ -111,7 +111,7 @@ def arrow(x, y, colour, size=16):
 NODES = [(640, 92), (690, 70), (705, 128), (660, 150), (735, 96),
          (790, 178), (835, 150), (820, 214), (770, 226), (850, 198)]
 EDGES = [(0, 1), (0, 2), (1, 4), (2, 3), (2, 4), (0, 3), (5, 6), (5, 7), (6, 9), (7, 8), (7, 9), (5, 8)]
-FACTS = ["Month offset bug found in libfsfat", "45% fewer open vulnerabilities at Kyoka", "Microsoft SC-200 certified"]
+FACTS = ["45% fewer open vulnerabilities at Kyoka", "20 issues found before a shop launch", "Microsoft SC-200 certified"]
 
 
 def hero():
@@ -146,18 +146,18 @@ def hero():
     text = (
         f'<g class="rise"{d(0)}><rect x="40.5" y="34.5" width="252" height="32" rx="16" fill="var(--navy)" fill-opacity=".6" stroke="var(--pearl)" stroke-opacity=".3"/>'
         f'<circle cx="58" cy="50.5" r="4" fill="var(--tang)"/><circle class="ping" cx="58" cy="50.5" r="4" fill="none" stroke="var(--tang)" stroke-width="1.5"/>'
-        f'<text x="70" y="55.5" font-size="14" {p}>Security analyst, open to roles</text></g>'
-        f'<text class="rise pearl"{d(1)} x="38" y="134" font-size="62" letter-spacing="-2.2">I find the errors</text>'
-        f'<text class="rise pearl"{d(2)} x="38" y="198" font-size="62" letter-spacing="-2.2">in the evidence<tspan class="blink" style="fill:var(--tang)">.</tspan></text>'
+        f'<text x="70" y="55.5" font-size="14" {p}>Open to UK roles</text></g>'
+        f'<text class="rise pearl"{d(1)} x="38" y="134" font-size="50" letter-spacing="-1.6">Security analyst for SOC</text>'
+        f'<text class="rise pearl"{d(2)} x="38" y="194" font-size="50" letter-spacing="-1.6">and vulnerability management<tspan class="blink" style="fill:var(--tang)">.</tspan></text>'
         f'<text class="rise pearl2"{d(3)} x="40" y="240" font-size="15.5">Ashutosh Pal Singh. MSc Cyber Security Engineering, Warwick (NCSC certified).</text>'
-        f'<text class="rise pearl2"{d(3)} x="40" y="262" font-size="15.5">Open to roles in blockchain analytics, DFIR, fincrime, SOC, vulnerability management and research.</text>'
+        f'<text class="rise pearl2"{d(3)} x="40" y="262" font-size="15.5">Open to UK roles in SOC, vulnerability management, detection engineering and security research.</text>'
         f'<g class="rise"{d(4)}><rect x="40" y="284" width="196" height="44" rx="22" fill="var(--tang)"/>'
         f'<text x="62" y="312" font-size="16" font-weight="700" style="fill:var(--navy)">Open the portfolio</text>{arrow(201, 306, "var(--navy)", 14)}'
         '<rect x="248.5" y="284.5" width="166" height="43" rx="21.5" fill="none" stroke="var(--pearl)"/>'
         f'<text x="270" y="312" font-size="16" font-weight="700" {p}>See the research</text></g>'
         f'<rect x="40" y="346" width="{w - 80}" height="1" fill="var(--pearl)" fill-opacity=".25"/>'
         + "".join(f'<text class="rise pearl2" x="{40 + k * 280}" y="366" font-size="12.5"{d(5 + k)}>{html.escape(t)}</text>' for k, t in enumerate(FACTS)))
-    return svg(w, h, "Ashutosh Pal Singh, security analyst: I find the errors in the evidence", photo + graph + text, defs)
+    return svg(w, h, "Ashutosh Pal Singh, security analyst for SOC and vulnerability management", photo + graph + text, defs)
 
 
 def terminal(projects, term):
@@ -217,9 +217,9 @@ TOOLKIT = [
     ("Detection", ["Microsoft Sentinel", "KQL", "Defender XDR", "Splunk", "Elastic", "Sigma", "MITRE ATT&CK"]),
     ("Vulnerability and AppSec", ["Nessus", "Qualys", "Trivy", "OSV-Scanner", "Burp Suite", "CVSS", "OWASP Top 10"]),
     ("Cloud and identity", ["Microsoft Azure", "Microsoft 365", "Entra ID", "Conditional Access", "Intune", "mTLS"]),
-    ("Blockchain forensics", ["Ethereum JSON-RPC", "ERC-4337", "EIP-7702", "Clustering", "Taint analysis"]),
-    ("DFIR", ["The Sleuth Kit", "Plaso", "Volatility", "Autopsy", "NTFS", "exFAT and FAT32", "Timelines"]),
+    ("DFIR", ["The Sleuth Kit", "Plaso", "Autopsy", "NTFS", "exFAT and FAT32", "Timelines"]),
     ("Code and data", ["Python", "Bash", "SQL", "Node.js", "pandas", "pytest", "GitHub Actions", "Docker"]),
+    ("Blockchain data", ["Ethereum JSON-RPC", "ERC-4337", "EIP-7702", "Clustering", "Taint analysis"]),
 ]
 
 
@@ -241,7 +241,7 @@ def toolkit():
 
 
 PUBLISHED = [
-    ("Peer reviewed paper", ["Safeguarding Authenticity in the", "Digital Realm: content provenance", "and watermarking to combat", "deepfakes. IJFMR 6(3), 2024."]),
+    ("Paper", ["Safeguarding Authenticity in the", "Digital Realm: content provenance", "and watermarking to combat", "deepfakes. IJFMR 6(3), 2024."]),
     ("Certifications", ["Microsoft SC-200, Security", "Operations Analyst Associate, 2026", "Google Cybersecurity, 2024", "EC-Council Digital Forensics"]),
     ("Education", ["MSc Cyber Security Engineering,", "Warwick (NCSC certified)", "BTech Computer Science,", "Symbiosis Institute of Technology"]),
 ]
@@ -305,8 +305,8 @@ def main():
         "terminal.svg": terminal(projects, term),
         "toolkit.svg": toolkit(),
         "published.svg": published(),
-        "experience.svg": tile("Experience", "5 roles", ["Perfume Reverie, Kyoka, NASSCOM, Cisco and Verzeo,", "plus open research and two home labs."], 0),
-        "work.svg": tile("Production work", "1,000+", ["IoT devices secured at Kyoka, and a live online", "store hardened against a formal threat model."], 1),
+        "experience.svg": tile("Experience", "5 roles", ["Perfume Reverie, Kyoka, NASSCOM, Cisco and Verzeo,", "plus open research and private labs."], 0),
+        "work.svg": tile("Production work", "1,000+", ["IoT devices under vulnerability management at", "Kyoka, and a pre-launch shop security assessment."], 1),
     }
     for i, p in enumerate(projects):
         cards[f"research-{i + 1}.svg"] = research_card(p, i)

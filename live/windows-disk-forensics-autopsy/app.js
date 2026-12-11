@@ -117,9 +117,9 @@ function renderChronology() {
   for (const e of evs) {
     const k = dayKey(e.t0);
     if (k !== last) { ol.append(h("li", { class: "day", "aria-hidden": "true" }, dayLabel(e.t0))); last = k; }
-    const when = e.t1 ? `${hm(e.t0)}–${hm(e.t1)}` : hm(e.t0);
-    ol.append(h("li", {}, h("button", { type: "button", class: "ev", style: `--c:${lineColour(e.lines[0])}`, onclick: () => openEvent(e),
-      "aria-label": `${dayLabel(e.t0)}, ${when} GMT: ${e.title}` },
+    const when = e.t1 ? `${hm(e.t0)} to ${hm(e.t1)}` : hm(e.t0);
+    ol.append(h("li", {}, h("button", { type: "button", class: "ev", style: `--c:${lineColour(e.lines[0])}`, onclick: () => openEvent(e) },
+    h("span", { class: "sr-only" }, `${dayLabel(e.t0)}, GMT `),
     h("time", { datetime: e.start }, when),
     h("span", {}, h("span", { class: "t" }, e.title),
       h("span", { class: "meta" }, e.lines.map((l) => h("span", { class: "tag", style: `--c:${lineColour(l)}` }, lineById[l].label)),
@@ -193,7 +193,7 @@ function board() {
     b.append(h("article", { class: "card", "aria-labelledby": `card-${a.id}` },
       h("div", { class: "card-label" }, h("span", {}, "Item"), h("b", {}, a.id)),
       h("div", { class: "card-body" },
-        h("h4", { id: `card-${a.id}` }, a.title),
+        h("h3", { id: `card-${a.id}` }, a.title),
         h("p", {}, a.shows),
         h("p", { class: "src" }, a.source),
         h("p", { class: "meta" }, a.lines.map((l) => h("span", { class: "tag", style: `--c:${lineColour(l)};margin-right:.7rem;font-size:.85rem` }, lineById[l].label)))),
@@ -267,7 +267,7 @@ function selectNode(id, scroll) {
 /* D. Method */
 function method() {
   $("#flow").append(...C.method.map((m) => h("li", { class: m.stated === "no" ? "missing" : "" },
-    h("h4", {}, m.title, m.stated === "no" ? h("span", { class: "badge" }, "Not stated") : null),
+    h("h3", {}, m.title, m.stated === "no" ? h("span", { class: "badge" }, "Not stated") : null),
     h("p", {}, m.detail), m.location ? h("p", { class: "where" }, `Report: ${m.location}`) : null)));
   $("#acpo").append(...C.acpo.map((a) => h("li", {}, a)));
   const tb = $("#paths tbody");

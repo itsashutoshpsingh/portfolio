@@ -12,8 +12,8 @@ const STOPS = [
   { year: '2023', place: 'Pune', what: 'Network security, Cisco' },
   { year: '2024', place: 'Noida', what: 'Research analyst, NASSCOM' },
   { year: '2024', place: 'Rajkot', what: 'Security analyst, Kyoka' },
-  { year: '2025', place: 'Home labs', what: 'Detection and Linux labs' },
-  { year: '2025', place: 'Coventry', what: 'MSc, Warwick' },
+  { year: 'Labs', place: 'Private', what: 'Detection and Linux labs' },
+  { year: '2026', place: 'Coventry', what: 'MSc, Warwick' },
   { year: '2026', place: 'Coventry', what: 'Open research' },
   { year: '2026', place: 'Coventry', what: 'Web security, Perfume Reverie' },
 ];

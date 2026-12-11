@@ -1,0 +1,22 @@
+name: Check site
+
+# Every pull request: fail if any page, projects.json, the profile README or the CV says something it must never say.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pdftotext (reads the CV)
+        run: sudo apt-get install -y -qq poppler-utils >/dev/null
+      - name: Check wording
+        run: python scripts/check_site.py

@@ -5,6 +5,8 @@
 @font-face { font-family: "Gelasio"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/gelasio-regular.woff2") format("woff2"); }  /* Georgia metrics, for devices without Georgia */
 @font-face { font-family: "Gelasio"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/gelasio-bold.woff2") format("woff2"); }
 @font-face { font-family: "Carlito"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/carlito-bold.woff2") format("woff2"); }
+@font-face { font-family: "Geist Mono"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/geist-mono-regular.woff2") format("woff2"); }
+@font-face { font-family: "Geist Mono"; font-weight: 500 700; font-style: normal; font-display: swap; src: url("fonts/geist-mono-semibold.woff2") format("woff2"); }  /* SIL OFL 1.1, fonts/LICENSE-geist-mono.txt */
 :root {
   color-scheme: light;
   --c-bg: #FBF8F1;        /* cream: the base */
