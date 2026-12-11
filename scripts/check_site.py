@@ -48,6 +48,7 @@ SCENARIO = {
     "adaptive-phishing-detection-research": r"no experiments run",
     "defi-fraud-detection-differential-privacy": r"public",
     "secure-clinical-data-crypto-python": r"Applied cryptography project",
+    "mcpguard": r"scripted agent",
 }
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
