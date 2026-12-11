@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pre-launch shop security assessment | Ashutosh Pal Singh</title>
+<meta name="description" content="Case study: a pre-launch security assessment and penetration test of a UK fragrance retailer's online shop. 20 issues found, five mediums fixed within a day.">
+<meta name="theme-color" content="#FAF6EC">
+<script>try{var t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://itsashutoshpsingh.github.io/portfolio/case/perfume-reverie/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Pre-launch shop security assessment | Ashutosh Pal Singh">
+<meta property="og:description" content="A pre-launch security assessment and penetration test of a UK fragrance retailer's online shop: 20 issues found, five mediums fixed within a day.">
+<meta property="og:url" content="https://itsashutoshpsingh.github.io/portfolio/case/perfume-reverie/">
+<meta property="og:image" content="https://itsashutoshpsingh.github.io/portfolio/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  .case { max-width: 760px; margin-inline: auto; padding: 128px var(--gutter) var(--s-800); }
+  .case h1 { margin: var(--s-200) 0 var(--s-300); max-width: 20ch; text-wrap: balance; }
+  .case h2 { margin: var(--s-600) 0 var(--s-200); }
+  .case .list { margin-top: var(--s-200); }
+  .case p { color: var(--fg-80); }
+  .case__meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-200) var(--s-400); margin: var(--s-400) 0; padding: var(--s-300) 0; border-block: 1px solid var(--line); }
+  .case__meta dt { font: 400 14px/20px var(--font-ui); color: var(--fg-40); }
+  .case__meta dd { margin: 0; font: 400 18px/27px var(--font-ui); }
+  .case__back { display: inline-flex; min-height: 44px; align-items: center; }
+  @media (max-width: 600px) { .case__meta { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="case" id="main">
+  <a class="textlink case__back" href="../../#experience">Back to the portfolio</a>
+  <p class="eyebrow caption-3">Case study · Perfume Reverie, Coventry · Aug 2026 to present</p>
+  <h1 class="heading-2">Testing an online shop before it launched.</h1>
+  <p class="body-3">I work part time as the Web Security Analyst and Developer for a UK fragrance retailer. Before the online shop went live, I led an AI assisted security assessment and penetration test of the shop and its full code history.</p>
+
+  <dl class="case__meta">
+    <div><dt>Scope</dt><dd>The shop and all 237 commits</dd></div>
+    <div><dt>Result</dt><dd>20 issues: 8 medium, 12 low</dd></div>
+    <div><dt>Fix time</dt><dd>Five mediums fixed within a day</dd></div>
+    <div><dt>Secrets exposed</dt><dd>None</dd></div>
+  </dl>
+
+  <h2 class="heading-5">How it was scoped</h2>
+  <p class="body-5">A threat model of five attacker types and six trust boundaries set the scope. I then traced every visitor input by hand, from where it enters the site to where it is used.</p>
+
+  <h2 class="heading-5">Findings and fixes</h2>
+  <ul class="list">
+    <li class="body-5">Four possible XSS sinks, fixed with output escaping.</li>
+    <li class="body-5">An SSRF flaw with unbounded reads in the brand data fetcher. It now makes HTTPS requests to public hosts only, rechecks each redirect and caps the response size.</li>
+    <li class="body-5">An import path that could have listed 54 unpriced products at £0, and a delivery price mismatch at checkout. Both are fixed, and the build now rejects any row with a zero price.</li>
+  </ul>
+
+  <h2 class="heading-5">What was identified but not demonstrated</h2>
+  <p class="body-5">A prompt injected through brand data could have steered an AI connector holding about 60 write scopes. I did not demonstrate the attack. I recommended MFA and least privilege for the connector.</p>
+
+  <h2 class="heading-5">What was checked and came back clean</h2>
+  <ul class="list">
+    <li class="body-5">A secrets scan of the full history, 54 archived builds and 1,644 images. Nothing was exposed.</li>
+    <li class="body-5">A dependency audit.</li>
+    <li class="body-5">HSTS, Content Security Policy, X-Frame-Options and secure cookie flags, each verified.</li>
+  </ul>
+
+  <h2 class="heading-5">Compliance</h2>
+  <p class="body-5">I mapped the findings to UK GDPR Article 13, the Consumer Contracts Regulations and the pricing rules in the DMCC Act. ISO 27001, UK GDPR, DPIA and supplier documents are in draft.</p>
+
+  <h2 class="heading-5">The build</h2>
+  <p class="body-5">I also built the storefront, with 28 sections and 38 reusable components, and automated catalogue set up for 1,300+ products in Node.js and Python.</p>
+
+  <p class="body-5" style="margin-top: var(--s-600)"><a class="btn btn--solid" href="mailto:itsashutoshpsingh@gmail.com">Ask me about this work</a></p>
+</main>
+</body>
+</html>
