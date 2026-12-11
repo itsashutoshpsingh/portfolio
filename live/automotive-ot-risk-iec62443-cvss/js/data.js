@@ -55,7 +55,7 @@
       }],
     },
     {
-      id: 3, asset: "Autodesk AutoCAD 2023–2025 + AcTranslators", role: "Enterprise design workstations", zone: "enterprise",
+      id: 3, asset: "Autodesk AutoCAD 2023 to 2025 + AcTranslators", role: "Enterprise design workstations", zone: "enterprise",
       vulnerability: "Heap-based buffer overflow in AcTranslators.exe when parsing a malicious 3DM file enables code execution in the context of the current process.",
       threat: "Attacker delivers a malicious design file by email. Compromises engineering IP and, in the flat network, allows lateral movement into OT.",
       L: 3, I: 4, R: 12, level: "Medium",
@@ -226,12 +226,12 @@
 
   // IEC 62443 zones as the report recommends them. "sl" is quoted from the report where it gives one.
   const zones = [
-    { id: "enterprise", name: "Enterprise IT and design", level: "Level 4", sl: "SL 1–2 (report)", basis: "Report §1.2: enterprise IT at SL 1–2, isolated from controllers. §2.2: air-gap CAD workstations from OT." },
+    { id: "enterprise", name: "Enterprise IT and design", level: "Level 4", sl: "SL 1 to 2 (report)", basis: "Report §1.2: enterprise IT at SL 1 to 2, isolated from controllers. §2.2: air-gap CAD workstations from OT." },
     { id: "dmz", name: "Plant DMZ", level: "Level 3.5", sl: "Not stated", basis: "Report R2: IEC 62443 segmentation with defined zones and conduits, so no IT endpoint reaches OT directly. Holds no assessed asset." },
     { id: "engineering", name: "Engineering and simulation", level: "Level 3", sl: "Not stated", basis: "Report §1.1: robot controllers receive programmes from the FANUC simulation environment. §2.2: audit the simulation-to-production pipeline." },
     { id: "telematics", name: "Telematics DMZ", level: "Level 3.5 (edge)", sl: "Not stated", basis: "Report §2.2: segment the Syrus4 gateway into a hardened DMZ, mutual TLS on MQTT, egress monitoring." },
-    { id: "cell", name: "Robot safety cells", level: "Levels 1–2", sl: "SL 3–4 (report)", basis: "Report §1.2: controllers at SL 3–4. §2.2: ABB and KUKA in IEC 62443 safety zones, industrial IDS." },
-    { id: "qc", name: "Quality and condition monitoring", level: "Levels 1–2", sl: "Not stated", basis: "Report §2.2: COGNEX on a dedicated QC VLAN. FLIR AX8 placed here as a monitoring sensor (my reading; the report gives no zone for it)." },
+    { id: "cell", name: "Robot safety cells", level: "Levels 1 to 2", sl: "SL 3 to 4 (report)", basis: "Report §1.2: controllers at SL 3 to 4. §2.2: ABB and KUKA in IEC 62443 safety zones, industrial IDS." },
+    { id: "qc", name: "Quality and condition monitoring", level: "Levels 1 to 2", sl: "Not stated", basis: "Report §2.2: COGNEX on a dedicated QC VLAN. FLIR AX8 placed here as a monitoring sensor (my reading; the report gives no zone for it)." },
     { id: "surveillance", name: "Surveillance", level: "Level 2", sl: "Not stated", basis: "Report §2.2: segment surveillance (AXIS) from OT." },
     { id: "charging", name: "Fleet charging", level: "Level 2", sl: "Not stated", basis: "Report §2.2: SSA-556937 update, disable Modbus. A separate zone is my reading of 'potential lateral network access'." },
     { id: "vehicle", name: "Vehicle and IVI test", level: "Product", sl: "Not stated", basis: "Report §2.2: isolate IVI test rigs from the production CAN bus." },
@@ -259,7 +259,7 @@
     notes: [
       { name: "ISO/IEC 27005:2022", plus: "Iterative risk process that plugs into an ISO 27001 ISMS; strong audit trail and governance reporting.", minus: "Built for enterprise IT: ignores patch downtime on production lines and deterministic industrial Ethernet; pushes controls to ISO 27002." },
       { name: "NIST CSF 2.0", plus: "New Govern function and the strongest supply-chain focus, which fits OEM dependence on VW Group, Siemens and DCT.", minus: "US, outcome-based; does not map onto the UK NIS Regulations 2018 or the PSTI Act." },
-      { name: "IEC 62443", plus: "Zones and conduits with Security Levels SL 1–4; defines duties for asset owners, integrators and vendors.", minus: "Needs a governance process around it for board reporting." },
+      { name: "IEC 62443", plus: "Zones and conduits with Security Levels SL 1 to 4; defines duties for asset owners, integrators and vendors.", minus: "Needs a governance process around it for board reporting." },
       { name: "NCSC CAF", plus: "UK regulatory alignment under NIS, four objectives and Indicators of Good Practice as a maturity model.", minus: "Aimed at operators of essential services; strategic, without the OT depth this plant needs." },
     ],
     why: [
@@ -275,14 +275,14 @@
     { ref: "R2", priority: "Critical", title: "IEC 62443 network segmentation with defined zones and conduits", start: 0, end: 90, owner: "Network Arch.", rows: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], why: "The flat network allows unrestricted lateral movement. Zones contain breaches and protect safety-critical robots from IT-borne attacks." },
     { ref: "R3", priority: "High", title: "Industrial IDS and an OT monitoring capability", start: 30, end: 120, owner: "SOC Manager", rows: [1, 5, 6], why: "There is no visibility of OT traffic. Detective controls give real-time anomaly detection on controllers and gateways." },
     { ref: "R4", priority: "High", title: "Vulnerability management programme with severity-based SLAs", start: 30, end: 90, owner: "CISO", rows: [1, 3, 8, 9], why: "No structured patching. SLAs: critical CVEs 72 hours, high 30 days, medium 90 days, tracked through KRIs." },
-    { ref: "R5", priority: "High", title: "Supply-chain security assessment for third-party OEM components", start: 60, end: 180, owner: "Procurement", rows: [5, 7, 8], why: "VW MIB3, Siemens and DCT bring risk outside direct control; PCAutomotive disclosed 21 MIB3 CVEs (2022–2024). Periodic supplier audits per IEC 62443-2-4." },
+    { ref: "R5", priority: "High", title: "Supply-chain security assessment for third-party OEM components", start: 60, end: 180, owner: "Procurement", rows: [5, 7, 8], why: "VW MIB3, Siemens and DCT bring risk outside direct control; PCAutomotive disclosed 21 MIB3 CVEs (2022 to 2024). Periodic supplier audits per IEC 62443-2-4." },
     { ref: "R6", priority: "Medium", title: "OT-specific incident response plan aligned with NCSC guidance", start: 90, end: 180, owner: "CISO / Ops", rows: [1, 6, 10], why: "No IR capability for manufacturing OT; must cover compromised robots, where safety comes before evidence preservation." },
     { ref: "R7", priority: "Medium", title: "RBAC and MFA across all OT management interfaces", start: 60, end: 120, owner: "IT Sec Lead", rows: [1, 4, 6, 10], why: "ABB, FANUC, FLIR and KUKA expose web interfaces with weak or default authentication." },
     { ref: "R8", priority: "Medium", title: "Security awareness training for engineering and operations staff", start: 90, end: 180, owner: "HR / CISO", rows: [3], why: "Human error remains a primary vector, for example opening malicious AutoCAD files." },
     { ref: "R9", priority: "Low", title: "Annual penetration testing across OT and IT", start: 180, end: 365, owner: "CISO", rows: [], why: "Validates controls and feeds results back into the register, closing the risk cycle." },
     { ref: "R10", priority: "Low", title: "Cybersecurity governance board with executive representation", start: 180, end: 365, owner: "CEO / Board", rows: [], why: "Board accountability: a defined risk appetite, prioritised investment and KRI review. The directive control under all the others." },
   ];
-  // Report §3.1: immediate (0–90), medium (90–180), long (180–365).
+  // Report §3.1: immediate (0 to 90), medium (90 to 180), long (180 to 365).
   const horizons = [
     { name: "Immediate", from: 0, to: 90 },
     { name: "Medium", from: 90, to: 180 },

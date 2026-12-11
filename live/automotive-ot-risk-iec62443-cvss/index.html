@@ -3,8 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Automotive Risk Assessment (MSc coursework): IEC 62443, ISO 27005 and CVSS</title>
-<meta name="description" content="Interactive IEC 62443 and ISO 27005 cyber risk register for a simulated UK vehicle manufacturer (MSc coursework): ten technologies, live CVSS v3.1 and v4.0 calculators, heatmap, zones and conduits, roadmap and a sourced 2026 update.">
+<title>Automotive Risk Assessment: IEC 62443, ISO 27005 and CVSS</title>
+<meta name="description" content="Interactive IEC 62443 and ISO 27005 cyber risk register for a simulated UK vehicle manufacturer: ten technologies, live CVSS v3.1 and v4.0 calculators, heatmap, zones and conduits, roadmap and a sourced 2026 update.">
+<link rel="canonical" href="https://itsashutoshpsingh.github.io/portfolio/live/automotive-ot-risk-iec62443-cvss/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Automotive Risk Assessment: IEC 62443, ISO 27005 and CVSS">
+<meta property="og:description" content="Interactive IEC 62443 and ISO 27005 cyber risk register for a simulated UK vehicle manufacturer: ten technologies, live CVSS v3.1 and v4.0 calculators, heatmap, zones and conduits, roadmap and a sourced 2026 update.">
+<meta property="og:url" content="https://itsashutoshpsingh.github.io/portfolio/live/automotive-ot-risk-iec62443-cvss/">
+<meta property="og:image" content="https://itsashutoshpsingh.github.io/portfolio/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="Ashutosh Pal Singh">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1' width='14' height='14' fill='%23EEF2FB' stroke='%231E56D6' stroke-width='1.5'/%3E%3Crect x='4' y='4' width='3' height='3' fill='%238E2B57'/%3E%3Crect x='9' y='9' width='3' height='3' fill='%231E56D6'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/carlito-regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -16,7 +23,7 @@
 <header class="titleblock">
   <div class="wrap tb-grid">
     <div class="tb-main">
-      <p class="eyebrow">MSc coursework · Simulated audit of a UK vehicle manufacturer</p>
+      <p class="eyebrow">Simulated audit of a UK vehicle manufacturer</p>
       <h1>Cyber risk register</h1>
       <p class="lede">Ten technologies across robot cells, quality sensors, telematics, infotainment and design systems, rated with a hybrid IEC 62443 and ISO 27005 method from CVSS v3.1 base vectors. Every score here can be opened, edited and recomputed.</p>
     </div>
@@ -35,7 +42,7 @@
 <main>
 <section class="wrap kpis" aria-label="Headline figures">
   <div class="kpi"><span class="kpi-n">10</span><span class="kpi-l">Technologies assessed</span></div>
-  <div class="kpi crit"><span class="kpi-n">4</span><span class="kpi-l">Critical (R 20–25)</span></div>
+  <div class="kpi crit"><span class="kpi-n">4</span><span class="kpi-l">Critical (R 20 to 25)</span></div>
   <div class="kpi"><span class="kpi-n">0<small> / 2</small></span><span class="kpi-l">High: register / executive summary <a href="#note-high">(see note)</a></span></div>
   <div class="kpi"><span class="kpi-n">5 · 1</span><span class="kpi-l">Medium · Low</span></div>
   <div class="kpi"><span class="kpi-n" id="kpi-repro">9/10</span><span class="kpi-l">Reported v3.1 scores reproduced</span></div>
@@ -46,7 +53,7 @@
   <div class="sheet-head">
     <span class="tag">S-01</span>
     <h2 id="h-register">Risk register</h2>
-    <p>Report Table 2. L and I are the report's 1–5 likelihood and impact; R = L × I. Select a row to open its CVSS calculator.</p>
+    <p>Report Table 2. L and I are the report's 1 to 5 likelihood and impact; R = L × I. Select a row to open its CVSS calculator.</p>
   </div>
   <div class="filters" role="search">
     <label>Search<input id="f-q" type="search" placeholder="Asset, CVE or threat" autocomplete="off"></label>
@@ -91,10 +98,10 @@
     <div class="heat-axis-x" aria-hidden="true">Impact →</div>
   </div>
   <ul class="legend" aria-label="Bands">
-    <li><span class="sw b-Critical">C</span> Critical 20–25</li>
-    <li><span class="sw b-High">H</span> High 15–19</li>
-    <li><span class="sw b-Medium">M</span> Medium 8–14</li>
-    <li><span class="sw b-Low">L</span> Low 1–7</li>
+    <li><span class="sw b-Critical">C</span> Critical 20 to 25</li>
+    <li><span class="sw b-High">H</span> High 15 to 19</li>
+    <li><span class="sw b-Medium">M</span> Medium 8 to 14</li>
+    <li><span class="sw b-Low">L</span> Low 1 to 7</li>
   </ul>
 </section>
 
@@ -132,7 +139,7 @@
   <div class="sheet-head">
     <span class="tag">S-05</span>
     <h2 id="h-road">Prioritised roadmap</h2>
-    <p>Report Table 3, sequenced over the report's horizons: immediate (0–90 days), medium (90–180) and long (180–365).</p>
+    <p>Report Table 3, sequenced over the report's horizons: immediate (0 to 90 days), medium (90 to 180) and long (180 to 365).</p>
   </div>
   <div id="road" class="road"></div>
 </section>
@@ -152,10 +159,10 @@
         <li>JLR was hit on 31 August 2025; a group calling itself Scattered Lapsus$ Hunters claimed it. <a href="https://www.bbc.com/news/articles/cgl15ykerlro">BBC, 28 Sep 2025</a></li>
         <li>Global manufacturing halted, including Solihull, Halewood and Wolverhampton; UK vehicle production was suspended for about five weeks. <a href="https://cybermonitoringcentre.com/2025/10/22/cyber-monitoring-centre-statement-on-the-jaguar-land-rovercyber-incident-october-2025/">Cyber Monitoring Centre, 22 Oct 2025</a></li>
         <li>Phased manufacturing restart from 8 October 2025; production back to normal levels by the Q2 results. JLR reported £196m of cyber-related exceptional costs for the quarter to 30 September 2025. <a href="https://media.jlr.com/corporate/news/2025/11/jlr-performance-impacted-challenging-quarter">JLR, 14 Nov 2025</a></li>
-        <li>The CMC modelled a UK-wide loss of £1.9bn (range £1.6bn–£2.1bn) across more than 5,000 UK organisations, a Category 3 systemic event and the costliest cyber event to hit the UK. Nearly a thousand tier-one suppliers were affected. <a href="https://cybermonitoringcentre.com/2025/10/22/cyber-monitoring-centre-statement-on-the-jaguar-land-rovercyber-incident-october-2025/">CMC</a></li>
+        <li>The CMC modelled a UK-wide loss of £1.9bn (range £1.6bn to £2.1bn) across more than 5,000 UK organisations, a Category 3 systemic event and the costliest cyber event to hit the UK. Nearly a thousand tier-one suppliers were affected. <a href="https://cybermonitoringcentre.com/2025/10/22/cyber-monitoring-centre-statement-on-the-jaguar-land-rovercyber-incident-october-2025/">CMC</a></li>
         <li>The government underwrote a £1.5bn commercial loan through UK Export Finance's Export Development Guarantee, to support the supply chain. <a href="https://www.bbc.com/news/articles/cgl15ykerlro">BBC</a></li>
       </ul>
-      <p class="effect"><strong>Effect on the register.</strong> A UK carmaker lost five weeks of output to an incident the CMC traces to IT, with OT impact still unclear. This supports R2 (IT/OT segmentation) and argues for moving R6 (OT incident response, rated Medium, 90–180 days) into the immediate horizon and widening it to business continuity and supplier liquidity. It also tests the report's impact scale: availability and production loss, not data, drove almost all of the cost.</p>
+      <p class="effect"><strong>Effect on the register.</strong> A UK carmaker lost five weeks of output to an incident the CMC traces to IT, with OT impact still unclear. This supports R2 (IT/OT segmentation) and argues for moving R6 (OT incident response, rated Medium, 90 to 180 days) into the immediate horizon and widening it to business continuity and supplier liquidity. It also tests the report's impact scale: availability and production loss, not data, drove almost all of the cost.</p>
     </article>
     <article class="card">
       <h4>CDK Global dealer-software ransomware, June 2024</h4>
@@ -223,7 +230,7 @@
     <table id="chk" class="chk"></table>
   </div>
   <div class="notes">
-    <p id="note-high"><strong>High count.</strong> The executive summary says four technologies were rated critical and two high. Table 2 has four in the Critical band (20–25), none in the High band (15–19), five Medium and one Low. The register follows Table 2.</p>
+    <p id="note-high"><strong>High count.</strong> The executive summary says four technologies were rated critical and two high. Table 2 has four in the Critical band (20 to 25), none in the High band (15 to 19), five Medium and one Low. The register follows Table 2.</p>
     <p><strong>FANUC VRC 8.23.</strong> The report estimates about 7.5; NVD publishes 9.8. Both are shown; the contextual rating (L3 × I3 = 9, Medium) does not depend on the CVSS figure.</p>
     <p><strong>Contextual ratings.</strong> A 9.8 can rate Medium (COGNEX, L4 × I3) because the report weights impact by safety, fleet reach and business effect, not by the CVSS score alone.</p>
   </div>

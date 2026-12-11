@@ -6,6 +6,13 @@
 <meta name="color-scheme" content="light">
 <meta name="author" content="Ashutosh Pal Singh">
 <meta name="description" content="Adaptive Phishing Detection: Research Proposal: a research proposal for a continual and adversarially robust learning framework for phishing detection. No experiments have been run.">
+<link rel="canonical" href="https://itsashutoshpsingh.github.io/portfolio/live/adaptive-phishing-detection-research/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Adaptive Phishing Detection: Research Proposal">
+<meta property="og:description" content="Adaptive Phishing Detection: Research Proposal: a research proposal for a continual and adversarially robust learning framework for phishing detection. No experiments have been run.">
+<meta property="og:url" content="https://itsashutoshpsingh.github.io/portfolio/live/adaptive-phishing-detection-research/">
+<meta property="og:image" content="https://itsashutoshpsingh.github.io/portfolio/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <title>Adaptive Phishing Detection: Research Proposal</title>
 <style>
 @font-face{font-family:"Carlito";src:url("fonts/carlito-regular.woff2") format("woff2");font-weight:400;font-display:swap}
@@ -120,7 +127,7 @@ footer{padding:12px 0 40px;color:var(--ink-3);font-size:.9375rem}
         <rect x="10" y="10" width="290" height="86" rx="10"/>
         <circle cx="34" cy="34" r="13"/><text x="34" y="39" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">1</text>
         <text class="t" x="56" y="40">Chronological corpus</text>
-        <text class="d" x="24" y="64">PhishTank, UCI, Mendeley (2014–2024)</text>
+        <text class="d" x="24" y="64">PhishTank, UCI, Mendeley (2014 to 2024)</text>
         <text class="d" x="24" y="84">Benign: Tranco ranks, Common Crawl</text>
       </g>
       <g class="stage" tabindex="0" role="img" aria-label="Stage 2, time-based split: one training segment, several validation intervals and a final held-out test period, with no shuffling, to avoid temporal leakage.">
@@ -174,7 +181,7 @@ footer{padding:12px 0 40px;color:var(--ink-3);font-size:.9375rem}
     <dt>RO2</dt><dd>Construct a chronologically partitioned phishing corpus from at least three publicly licensed sources spanning at least four years.</dd>
     <dt>RO3</dt><dd>Implement and benchmark Random Forest, Logistic Regression and Multilayer Perceptron baselines under joint training, transfer learning and continual learning (EWC, LwF, replay).</dd>
     <dt>RO4</dt><dd>Evaluate each regime against problem-space adversarial perturbations generated following Pierazzi et al. (2020).</dd>
-    <dt>RO5</dt><dd>Reflect critically on findings and limits, and recommend a deployment template for organisations facing the drift–evasion dilemma.</dd>
+    <dt>RO5</dt><dd>Reflect critically on findings and limits, and recommend a deployment template for organisations facing the drift and evasion dilemma.</dd>
   </dl>
 
   <h3>Two testable predictions</h3>
@@ -189,7 +196,7 @@ footer{padding:12px 0 40px;color:var(--ink-3);font-size:.9375rem}
   <h3>Data</h3>
   <p>Phishing: PhishTank, the UCI Phishing Websites dataset (Mohammad, Thabtah and McCluskey, 2014) and Tan's (2018) Mendeley dataset, together covering 2014 to 2024. Benign: Tranco ranks and Common Crawl snapshots. No participants, so no recruitment. URLs are hashed after normalisation and only classification features are kept.</p>
   <h3>Analysis</h3>
-  <p>Confusion matrix, precision, recall, F1 and forgetting for every period and perturbation level. Paired t-tests with Holm correction, each p-value reported with its effect size. The review follows PRISMA across Scopus, IEEE Xplore, ACM Digital Library and Web of Science (peer-reviewed, English, 2018 to 2025), screens with the CRAAP test, and uses five-stage framework analysis (Goldsmith, 2021).</p>
+  <p>Confusion matrix, precision, recall, F1 and forgetting for every period and perturbation level. Paired t-tests with Holm correction, each p-value reported with its effect size. The review follows PRISMA across Scopus, IEEE Xplore, ACM Digital Library and Web of Science (journal and conference papers, English, 2018 to 2025), screens with the CRAAP test, and uses five-stage framework analysis (Goldsmith, 2021).</p>
 </section>
 
 <section aria-labelledby="pl">
@@ -202,15 +209,15 @@ footer{padding:12px 0 40px;color:var(--ink-3);font-size:.9375rem}
         <path d="M14.0 12V258"/><path d="M81.05 12V258"/><path d="M148.1 12V258"/><path d="M215.14 12V258"/><path d="M282.19 12V258"/><path d="M366.0 12V258"/>
       </g>
       <g font-size="14">
-        <text x="14" y="26" fill="#10241F"><tspan font-weight="700">1 Foundation</tspan> · W1–W4</text>
+        <text x="14" y="26" fill="#10241F"><tspan font-weight="700">1 Foundation</tspan> · W1 to W4</text>
         <rect x="14" y="32" width="67.05" height="16" rx="4" fill="#10241F"/>
-        <text x="14" y="70" fill="#10241F"><tspan font-weight="700">2 Data</tspan> · W4–W8</text>
+        <text x="14" y="70" fill="#10241F"><tspan font-weight="700">2 Data</tspan> · W4 to W8</text>
         <rect x="64.29" y="76" width="83.81" height="16" rx="4" fill="#2D4842"/>
-        <text x="14" y="114" fill="#10241F"><tspan font-weight="700">3 Modelling</tspan> · W8–W14</text>
+        <text x="14" y="114" fill="#10241F"><tspan font-weight="700">3 Modelling</tspan> · W8 to W14</text>
         <rect x="131.33" y="120" width="117.33" height="16" rx="4" fill="#1A6B43"/>
-        <text x="14" y="158" fill="#10241F"><tspan font-weight="700">4 Evaluation</tspan> · W14–W18</text>
+        <text x="14" y="158" fill="#10241F"><tspan font-weight="700">4 Evaluation</tspan> · W14 to W18</text>
         <rect x="231.9" y="164" width="83.81" height="16" rx="4" fill="#1A6B43"/>
-        <text x="14" y="202" fill="#10241F"><tspan font-weight="700">5 Write-up</tspan> · W15–W21</text>
+        <text x="14" y="202" fill="#10241F"><tspan font-weight="700">5 Write-up</tspan> · W15 to W21</text>
         <rect x="248.67" y="208" width="117.33" height="16" rx="4" fill="#4C6660"/>
       </g>
       <g fill="#10241F" font-size="13" font-weight="700" text-anchor="middle">

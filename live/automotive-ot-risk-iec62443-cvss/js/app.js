@@ -18,7 +18,7 @@
   }
   const put = (node, ...kids) => node.replaceChildren(...kids.flat().filter((k) => k !== null && k !== undefined && k !== false));
   const brk = (v) => v.replace(/\//g, "/\u200B"); // allow line breaks after slashes in vectors
-  const fmt = (n) => (n === null || n === undefined ? "–" : Number(n).toFixed(1));
+  const fmt = (n) => (n === null || n === undefined ? "n/a" : Number(n).toFixed(1));
   const badge = (level) => h("span", { class: "badge b-" + level, text: level });
   const primary = (row) => row.cves.find((c) => c.primary) || row.cves[0];
   const zoneName = (id) => (D.zones.find((z) => z.id === id) || {}).name || id;
@@ -227,10 +227,10 @@
         const pressed = state.cell && state.cell.L === L && state.cell.I === I;
         const label = `Likelihood ${L}, impact ${I}, R ${R}, ${band}` + (here.length ? `: ${here.map((r) => "#" + r.id + " " + r.asset).join(", ")}` : ": no technologies");
         kids.push(h("button", {
-          type: "button", class: `cell b-${band}` + (here.length ? "" : " empty"), "aria-pressed": String(!!pressed), "aria-label": label, title: label,
+          type: "button", class: `cell b-${band}` + (here.length ? "" : " empty"), "aria-pressed": String(!!pressed), title: label,
           disabled: here.length ? null : true,
           onclick: () => { state.cell = pressed ? null : { L, I }; renderHeat(); renderRegister(); if (!pressed) $("#register").scrollIntoView({ block: "start" }); },
-        }, h("span", { class: "r" }, h("span", {}, band[0]), h("span", {}, "R " + R)), h("span", { class: "ids" }, here.map((r) => h("b", {}, "#" + r.id)))));
+        }, h("span", { class: "sr-only" }, label), h("span", { class: "r", "aria-hidden": "true" }, h("span", {}, band[0]), h("span", {}, "R " + R)), h("span", { class: "ids", "aria-hidden": "true" }, here.map((r) => h("b", {}, "#" + r.id)))));
       }
     }
     kids.push(h("div", {}));
@@ -243,7 +243,7 @@
     { label: "Level 4 · Enterprise", zones: ["enterprise"], conduits: ["C1"] },
     { label: "Level 3.5 · Demilitarised zones", zones: ["dmz", "telematics", "external"], conduits: ["C2", "C5"] },
     { label: "Level 3 · Operations and engineering", zones: ["engineering"], conduits: ["C3", "C4"] },
-    { label: "Levels 1–2 · Cells and areas", zones: ["cell", "qc", "surveillance", "charging"], conduits: ["C6"] },
+    { label: "Levels 1 to 2 · Cells and areas", zones: ["cell", "qc", "surveillance", "charging"], conduits: ["C6"] },
     { label: "Product · Vehicle", zones: ["vehicle"], conduits: [] },
   ];
   let activeZone = null;
@@ -257,8 +257,7 @@
           const z = D.zones.find((x) => x.id === zid);
           const rs = D.rows.filter((r) => r.zone === zid);
           const n = D.zones.indexOf(z) + 1;
-          return h("button", { type: "button", class: "zone", "aria-pressed": String(activeZone === zid), onclick: () => { activeZone = zid; renderZones(); renderZoneDetail(); },
-            "aria-label": `Zone ${z.name}, ${z.sl}, ${rs.length} assessed assets` },
+          return h("button", { type: "button", class: "zone", "aria-pressed": String(activeZone === zid), onclick: () => { activeZone = zid; renderZones(); renderZoneDetail(); } },
           h("span", { class: "zid" }, "Z-" + String(n).padStart(2, "0")),
           h("span", { class: "zname" }, z.name),
           h("span", { class: "zsl" }, z.sl),
@@ -303,8 +302,8 @@
     const scale = h("div", { class: "road-scale", "aria-hidden": "true" }, [0, 30, 90, 180, 365].map((d) => h("span", { style: `left:${pct(d)}` + (d === 365 ? ";transform:translateX(-100%)" : "") }, d === 365 ? "365 days" : d)));
     const hz = h("div", { class: "road-hz", "aria-hidden": "true" }, D.horizons.map((x) => h("div", { style: `left:${pct(x.from)};width:${pct(x.to - x.from)}` }, x.name)));
     const rows = D.recommendations.map((r) => h("div", { class: "road-row" },
-      h("div", { class: "road-lab" }, h("b", {}, r.ref), r.title, h("small", {}, `${r.owner} · days ${r.start}–${r.end}`)),
-      h("div", { class: "road-track" }, h("div", { class: "road-bar p-" + r.priority, style: `left:${pct(r.start)};width:${pct(r.end - r.start)}`, title: `${r.ref} ${r.priority}, days ${r.start}–${r.end}` }, r.priority)),
+      h("div", { class: "road-lab" }, h("b", {}, r.ref), r.title, h("small", {}, `${r.owner} · days ${r.start} to ${r.end}`)),
+      h("div", { class: "road-track" }, h("div", { class: "road-bar p-" + r.priority, style: `left:${pct(r.start)};width:${pct(r.end - r.start)}`, title: `${r.ref} ${r.priority}, days ${r.start} to ${r.end}` }, r.priority)),
       h("p", { class: "road-why" }, r.why)));
     put($("#road"), scale, hz, ...rows);
   }
