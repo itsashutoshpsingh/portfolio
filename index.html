@@ -87,6 +87,7 @@
       <p class="chip" data-in="1">Ashutosh Pal Singh · Cyber Security Analyst</p>
       <h1 class="heading-1 hero__h1" id="h1" data-in="1">Security analyst for SOC and vulnerability management.</h1>
       <p class="body-3 hero__sub" data-in="2">I find security weaknesses in systems and websites, help fix the most serious first, and set up alerts that catch attacks early.</p>
+      <p class="hero__rot" data-in="2">Tested so far: <span class="rot" data-words="an online shop|an office network|1,000+ IoT devices|Windows domains">an online shop, an office network, 1,000+ IoT devices and Windows domains.</span></p>
       <div class="hero__cta" data-in="3">
         <a class="btn btn--solid btn--lg" href="cv/Ashutosh_Pal_Singh_CV.pdf" download>Download CV<span class="btn__chip" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v9M4 8l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
         <a class="btn btn--line btn--lg" href="mailto:itsashutoshpsingh@gmail.com">Email me</a>
@@ -126,11 +127,63 @@
     <section class="sec surf surf--grid" id="experience" aria-labelledby="xpTitle">
       <div class="wrap">
         <p class="eyebrow caption-3 sec__eyebrow">Experience</p>
-        <h2 class="heading-2 sec__h" id="xpTitle">Where I have done the work.</h2>
-        <ol class="xp">
+        <h2 class="heading-2 sec__h" id="xpTitle">From India to the UK.</h2>
+        <ol class="route" data-reveal>
+          <li class="route__stop"><a href="#xp-india"><b>India</b><span>Noida, Pune, Rajkot</span></a></li>
+          <li class="route__stop"><a href="#xp-uk"><b>United Kingdom</b><span>Warwick, Coventry</span></a></li>
+        </ol>
+        <div class="xpg">
+          <h3 class="heading-5 xpg__h" id="xp-india">India <span class="caption-4">2022 to 2024</span></h3>
+          <ol class="xp">
+          <li data-chapter="1" class="xp__item glassline">
+            <img class="xp__logo" src="logos/verzeo.webp" alt="" width="22" height="30" loading="lazy" decoding="async"><p class="caption-4 mono xp__when">Jul 2022 to Aug 2022<span>Verzeo, online</span></p>
+            <h4 class="heading-6">Penetration Tester</h4>
+            <p class="body-5 xp__plain"><b>In short:</b> With permission, I broke into practice computers and wrote up how to fix each weakness.</p>
+            <ul class="list xp__pts">
+              <li class="body-6">Tested 10+ Windows lab targets with Nmap and Metasploit on Kali Linux, reported against the OWASP Top 10, and ran phishing simulations with SET.</li>
+            </ul>
+            <ul class="tags caption-4 mono"><li>Nmap</li><li>Metasploit</li><li>Kali Linux</li><li>OWASP</li></ul>
+          </li>
+          <li data-chapter="2" class="xp__item glassline">
+            <img class="xp__logo" src="logos/cisco.svg" alt="" width="57" height="30" loading="lazy" decoding="async"><p class="caption-4 mono xp__when">Apr 2023 to Jul 2023<span>Cisco Networking Academy (AICTE programme), Pune</span></p>
+            <h4 class="heading-6">Network Security Engineering</h4>
+            <p class="body-5 xp__plain"><b>In short:</b> I built a practice company network, locked it down, then checked it for gaps.</p>
+            <ul class="list xp__pts">
+              <li class="body-6">Built a 50+ node Packet Tracer network with VLANs, firewall rules and ACLs, then audited it and ranked 15+ weaknesses by risk.</li>
+            </ul>
+            <ul class="tags caption-4 mono"><li>Packet Tracer</li><li>VLANs</li><li>ACLs</li></ul>
+          </li>
+          <li data-chapter="3" class="xp__item glassline">
+            <img class="xp__logo" src="logos/nasscom.webp" alt="" width="120" height="22" loading="lazy" decoding="async"><p class="caption-4 mono xp__when">Jan 2024 to May 2024<span>NASSCOM, Noida</span></p>
+            <h4 class="heading-6">Cyber Security Research Analyst</h4>
+            <p class="body-5 xp__plain"><b>In short:</b> I researched how to tell real images and video from AI-made fakes, and helped write national guidance on it.</p>
+            <ul class="list xp__pts">
+              <li class="body-6">Co-authored a national deepfake governance policy document, mapped to the UK Online Safety Act and EU AI Act, after surveying 250+ tools and standards.</li>
+              <li class="body-6">Tested C2PA, SynthID and Stable Signature hands on.</li>
+              <li class="body-6">Discussed the findings with 100+ professionals from government, Adobe, Meta and Google. The work led to my published paper.</li>
+            </ul>
+            <ul class="tags caption-4 mono"><li>C2PA</li><li>SynthID</li><li>Stable Signature</li><li>EU AI Act</li></ul>
+          </li>
+          <li data-chapter="4" class="xp__item glassline">
+            <img class="xp__logo" src="logos/kyoka.webp" alt="" width="31" height="30" loading="lazy" decoding="async"><p class="caption-4 mono xp__when">Jun 2024 to Dec 2024<span>Kyoka Embedded Systems, Rajkot</span></p>
+            <h4 class="heading-6">Cyber Security Analyst</h4>
+            <p class="body-5 xp__plain"><b>In short:</b> I kept more than a thousand connected devices checked for known security holes, and made sure each fix really worked.</p>
+            <ul class="list xp__pts">
+              <li class="body-6">Ran vulnerability management with Nessus and Qualys across 1,000+ connected IoT devices: scanning, CVSS prioritisation, remediation tracking and checking each fix.</li>
+              <li class="body-6">Open vulnerabilities fell 45% between the baseline and final scans.</li>
+              <li class="body-6">Identified five bootloader level flaws. The embedded engineers wrote the fixes, and I verified each one on device.</li>
+              <li class="body-6">Maintained monitoring at 99.9% uptime over seven months, supported an mTLS rollout, and automated scan scheduling and reporting in Python.</li>
+            </ul>
+            <ul class="tags caption-4 mono"><li>Nessus</li><li>Qualys</li><li>CVSS</li><li>IoT</li><li>mTLS</li><li>Python</li></ul>
+          </li>
+          </ol>
+        </div>
+        <div class="xpg">
+          <h3 class="heading-5 xpg__h" id="xp-uk">United Kingdom <span class="caption-4">MSc Cyber Security Engineering, University of Warwick, 2026</span></h3>
+          <ol class="xp">
           <li data-chapter="8" class="xp__item xp__item--wide glassline">
             <img class="xp__logo xp__logo--dark" src="logos/reverie.webp" alt="" width="109" height="40" loading="lazy" decoding="async"><p class="caption-4 mono xp__when">Aug 2026 to present, part time<span>Perfume Reverie, Coventry</span></p>
-            <h3 class="heading-6">Web Security Analyst and Developer</h3>
+            <h4 class="heading-6">Web Security Analyst and Developer</h4>
             <p class="body-5 xp__plain"><b>In short:</b> I checked a new online shop for security problems before it opened. Five of the more serious ones were fixed within a day.</p>
             <ul class="list xp__pts">
               <li class="body-6">Led an AI assisted assessment and penetration test of the pre-launch shop and all 237 commits. Found 20 issues (8 medium, 12 low); five mediums were fixed within a day.</li>
@@ -142,32 +195,14 @@
             <p><a class="textlink" href="case/perfume-reverie/">Read the case study</a></p>
             <ul class="tags caption-4 mono"><li>Threat modelling</li><li>Penetration testing</li><li>XSS</li><li>SSRF</li><li>Secret scanning</li><li>UK GDPR</li><li>Node.js</li><li>Python</li></ul>
           </li>
-          <li data-chapter="4" class="xp__item xp__item--wide glassline">
-            <img class="xp__logo" src="logos/kyoka.webp" alt="" width="31" height="30" loading="lazy" decoding="async"><p class="caption-4 mono xp__when">Jun 2024 to Dec 2024<span>Kyoka Embedded Systems, Rajkot</span></p>
-            <h3 class="heading-6">Cyber Security Analyst</h3>
-            <p class="body-5 xp__plain"><b>In short:</b> I kept more than a thousand connected devices checked for known security holes, and made sure each fix really worked.</p>
-            <ul class="list xp__pts">
-              <li class="body-6">Ran vulnerability management with Nessus and Qualys across 1,000+ connected IoT devices: scanning, CVSS prioritisation, remediation tracking and checking each fix.</li>
-              <li class="body-6">Open vulnerabilities fell 45% between the baseline and final scans.</li>
-              <li class="body-6">Identified five bootloader level flaws. The embedded engineers wrote the fixes, and I verified each one on device.</li>
-              <li class="body-6">Maintained monitoring at 99.9% uptime over seven months, supported an mTLS rollout, and automated scan scheduling and reporting in Python.</li>
-            </ul>
-            <ul class="tags caption-4 mono"><li>Nessus</li><li>Qualys</li><li>CVSS</li><li>IoT</li><li>mTLS</li><li>Python</li></ul>
-          </li>
-          <li data-chapter="3" class="xp__item glassline">
-            <img class="xp__logo" src="logos/nasscom.webp" alt="" width="120" height="22" loading="lazy" decoding="async"><p class="caption-4 mono xp__when">Jan 2024 to May 2024<span>NASSCOM, Noida</span></p>
-            <h3 class="heading-6">Cyber Security Research Analyst</h3>
-            <p class="body-5 xp__plain"><b>In short:</b> I researched how to tell real images and video from AI-made fakes, and helped write national guidance on it.</p>
-            <ul class="list xp__pts">
-              <li class="body-6">Co-authored a national deepfake governance policy document, mapped to the UK Online Safety Act and EU AI Act, after surveying 250+ tools and standards.</li>
-              <li class="body-6">Tested C2PA, SynthID and Stable Signature hands on.</li>
-              <li class="body-6">Discussed the findings with 100+ professionals from government, Adobe, Meta and Google. The work led to my published paper.</li>
-            </ul>
-            <ul class="tags caption-4 mono"><li>C2PA</li><li>SynthID</li><li>Stable Signature</li><li>EU AI Act</li></ul>
-          </li>
+          </ol>
+        </div>
+        <div class="xpg">
+          <h3 class="heading-5 xpg__h">Alongside <span class="caption-4">Practice labs</span></h3>
+          <ol class="xp">
           <li data-chapter="5" class="xp__item glassline">
             <p class="caption-4 mono xp__when">Private labs<span>Walkthrough at interview</span></p>
-            <h3 class="heading-6">Microsoft, detection and Linux labs</h3>
+            <h4 class="heading-6">Microsoft, detection and Linux labs</h4>
             <p class="body-5 xp__plain"><b>In short:</b> Practice environments where I run real attack techniques and build the alerts that catch them.</p>
             <ul class="list xp__pts">
               <li class="body-6">Microsoft security lab (SC-200): Defender XDR triage, KQL hunting in Sentinel, Entra ID sign-in review, MFA, Conditional Access and Intune.</li>
@@ -177,25 +212,8 @@
             </ul>
             <ul class="tags caption-4 mono"><li>Sentinel</li><li>KQL</li><li>Defender XDR</li><li>Entra ID</li><li>Splunk</li><li>Elastic</li><li>Sysmon</li></ul>
           </li>
-          <li data-chapter="2" class="xp__item glassline">
-            <img class="xp__logo" src="logos/cisco.svg" alt="" width="57" height="30" loading="lazy" decoding="async"><p class="caption-4 mono xp__when">Apr 2023 to Jul 2023<span>Cisco Networking Academy (AICTE programme), Pune</span></p>
-            <h3 class="heading-6">Network Security Engineering</h3>
-            <p class="body-5 xp__plain"><b>In short:</b> I built a practice company network, locked it down, then checked it for gaps.</p>
-            <ul class="list xp__pts">
-              <li class="body-6">Built a 50+ node Packet Tracer network with VLANs, firewall rules and ACLs, then audited it and ranked 15+ weaknesses by risk.</li>
-            </ul>
-            <ul class="tags caption-4 mono"><li>Packet Tracer</li><li>VLANs</li><li>ACLs</li></ul>
-          </li>
-          <li data-chapter="1" class="xp__item glassline">
-            <img class="xp__logo" src="logos/verzeo.webp" alt="" width="22" height="30" loading="lazy" decoding="async"><p class="caption-4 mono xp__when">Jul 2022 to Aug 2022<span>Verzeo, online</span></p>
-            <h3 class="heading-6">Penetration Tester</h3>
-            <p class="body-5 xp__plain"><b>In short:</b> With permission, I broke into practice computers and wrote up how to fix each weakness.</p>
-            <ul class="list xp__pts">
-              <li class="body-6">Tested 10+ Windows lab targets with Nmap and Metasploit on Kali Linux, reported against the OWASP Top 10, and ran phishing simulations with SET.</li>
-            </ul>
-            <ul class="tags caption-4 mono"><li>Nmap</li><li>Metasploit</li><li>Kali Linux</li><li>OWASP</li></ul>
-          </li>
-        </ol>
+          </ol>
+        </div>
       </div>
     </section>
 

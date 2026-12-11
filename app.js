@@ -63,3 +63,22 @@
   });
 })();
 
+/* Hero: one phrase at a time from the list in data-words. The full sentence stays for screen readers,
+   and is all that shows without JavaScript or under reduced motion. */
+(function () {
+  'use strict';
+  var el = document.querySelector('.rot[data-words]');
+  if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var words = el.dataset.words.split('|'), i = 0;
+  var full = document.createElement('span'); full.className = 'sr'; full.textContent = el.textContent;
+  var box = document.createElement('span'); box.className = 'rot__box'; box.setAttribute('aria-hidden', 'true');
+  words.forEach(function (w, k) { var s = document.createElement('span'); s.className = 'rot__w' + (k ? '' : ' is-on'); s.textContent = w; box.appendChild(s); });
+  el.textContent = ''; el.append(full, box); el.classList.add('rot--on');
+  var all = box.children;
+  setInterval(function () {
+    if (document.hidden) return;
+    all[i].classList.remove('is-on'); all[i].classList.add('is-off');
+    var prev = all[i]; setTimeout(function () { prev.classList.remove('is-off'); }, 500);
+    i = (i + 1) % all.length; all[i].classList.add('is-on');
+  }, 2600);
+})();
