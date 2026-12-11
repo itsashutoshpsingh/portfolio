@@ -29,8 +29,8 @@ const tok = (name, fallback) => (css.getPropertyValue(name) || '').trim() || fal
 let TINT, ACC, C;
 // colours come from the theme tokens, and are read again when the theme changes
 const readColours = () => {
-  TINT = tok('--c-tint', '16, 36, 31'); ACC = tok('--c-accent-rgb', '26, 107, 67');
-  C = { accent: tok('--c-accent', '#1A6B43'), green: tok('--c-green', '#1A6B43'), burgundy: tok('--c-burgundy', '#8A2E4F') };
+  TINT = tok('--c-tint', '14, 26, 43'); ACC = tok('--c-accent-rgb', '0, 94, 184');
+  C = { accent: tok('--c-accent', '#005EB8'), green: tok('--c-glacier', '#1F3F8F'), burgundy: tok('--c-burgundy', '#3D4F6E') };
 };
 readColours();
 

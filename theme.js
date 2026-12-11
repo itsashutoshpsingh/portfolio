@@ -11,7 +11,7 @@
   };
   var apply = function (t) {
     root.dataset.theme = t;
-    if (meta) meta.content = t === 'dark' ? '#0B1F1A' : '#FAF6EC';
+    if (meta) meta.content = t === 'dark' ? '#0A0F1C' : '#F7F8FA';
     try { localStorage.setItem('theme', t); } catch (e) {}
     document.querySelectorAll('.theme').forEach(sync);
     dispatchEvent(new Event('themechange'));
