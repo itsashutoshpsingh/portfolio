@@ -137,5 +137,4 @@ html.lenis { scroll-behavior: auto; }
 [data-theme="dark"] .theme__body { transform: scale(1.45); }
 [data-theme="dark"] .theme__rays { transform: rotate(90deg) scale(.4); opacity: 0; }
 [data-theme="dark"] .theme__cut { transform: translate(0, 0); }
-::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 @media (prefers-reduced-motion: reduce) { .theme__body, .theme__rays, .theme__cut { transition: none; } }

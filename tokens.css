@@ -74,3 +74,8 @@
   --g-primary: linear-gradient(135deg, #9BE3B8 0%, #BFE6DD 55%, #F3E9D2 100%);   /* light green to cream */
   --g-deep: linear-gradient(135deg, #0B100F 0%, #131B1A 55%, #182326 100%);
 }
+
+/* Theme switch: a slow, even crossfade of the whole page. Browsers without view transitions fade the colours instead. */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 600ms; animation-timing-function: ease-in-out; }
+.theme-fade, .theme-fade * { transition: background-color 600ms ease-in-out, color 600ms ease-in-out, border-color 600ms ease-in-out, fill 600ms ease-in-out, stroke 600ms ease-in-out !important; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
