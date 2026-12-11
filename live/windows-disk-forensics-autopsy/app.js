@@ -54,7 +54,7 @@ function init(data) {
   [...C.people, ...C.nodes].forEach((p) => (nameOf[p.id] = p.name || p.label));
   C.events.forEach((e) => { e.t0 = new Date(e.start); e.t1 = e.end ? new Date(e.end) : null; });
   C.lines.forEach((l) => state.lines.add(l.id));
-  overview(); chronologyControls(); renderChronology(); board(); graph(); method(); opinion(); glossary(); update(); openPoints();
+  overview(); chronologyControls(); renderChronology(); board(); graph(); method(); opinion(); glossary(); openPoints();
   window.addEventListener("resize", debounce(renderStrip, 120));
 }
 
@@ -153,7 +153,7 @@ function renderStrip() {
   for (const { e, X, X2, lane } of marks) {
     const y = lane < 0 ? H - 36 : H - 52 - lane * gap, col = lineColour(e.lines[0]);
     const g = s("g", { class: "mark" }, s("title", {}, `${hm(e.t0)} ${e.title}`),
-      X2 ? s("rect", { x: X, y: y - 3, width: Math.max(6, X2 - X), height: 6, rx: 2, fill: col }) : s("rect", { x: X - 3, y: y - 6, width: 6, height: 14, rx: 1.5, fill: col }));
+      X2 ? s("rect", { x: X, y: y - 3, width: Math.max(6, X2 - X), height: 6, rx: 2, style: `fill:${col}` }) : s("rect", { x: X - 3, y: y - 6, width: 6, height: 14, rx: 1.5, style: `fill:${col}` }));
     g.addEventListener("click", () => openEvent(e));
     svg.append(g);
   }
@@ -224,12 +224,14 @@ function graph() {
     const [x1, y1] = POS[e.from], [x2, y2] = POS[e.to];
     g.append(s("line", { class: "edge", x1, y1, x2, y2, "data-a": e.from, "data-b": e.to }));
   }
-  const fill = { suspect: "#8A2E4F", additional: "#1A6B43", officer: "#4C6660", device: "#10241F", account: "#1A6B43", service: "#2D4842" };
+  // Theme colours from the shared palette, light values as fallback.
+  const fill = { suspect: "var(--c-burgundy, #8A2E4F)", additional: "var(--c-blue, #1D6A8A)", officer: "var(--c-ink-3, #5A6460)",
+    device: "var(--c-ink, #171C1A)", account: "var(--c-green, #1A6B43)", service: "var(--c-ink-2, #3C4642)" };
   for (const n of all) {
     const [x, y] = POS[n.id];
     const person = n.kind in { suspect: 1, additional: 1, officer: 1 };
-    const shape = person ? s("circle", { class: "shape", cx: x, cy: y, r: 11, fill: fill[n.kind] })
-      : s("rect", { class: "shape", x: x - 10, y: y - 10, width: 20, height: 20, rx: 3, fill: fill[n.kind] });
+    const shape = person ? s("circle", { class: "shape", cx: x, cy: y, r: 11, style: `fill:${fill[n.kind]}` })
+      : s("rect", { class: "shape", x: x - 10, y: y - 10, width: 20, height: 20, rx: 3, style: `fill:${fill[n.kind]}` });
     const ring = person ? s("circle", { class: "ring", cx: x, cy: y, r: 17, fill: "none" }) : s("rect", { class: "ring", x: x - 16, y: y - 16, width: 32, height: 32, rx: 5, fill: "none" });
     const node = s("g", { class: "node", tabindex: "0", role: "button", "data-id": n.id, "aria-label": `${n.label}: ${n.desc}` },
       ring, shape, s("text", { x, y: y + 31, "text-anchor": "middle" }, n.label));
@@ -237,8 +239,8 @@ function graph() {
     node.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); selectNode(n.id); } });
     g.append(node);
   }
-  const key = [["#8A2E4F", "The Suspect", "50%"], ["#1A6B43", "Further suspect", "50%"], ["#4C6660", "Officer", "50%"],
-    ["#10241F", "Exhibit", "3px"], ["#1A6B43", "Account", "3px"], ["#2D4842", "Service", "3px"]];
+  const key = [[fill.suspect, "The Suspect", "50%"], [fill.additional, "Further suspect", "50%"], [fill.officer, "Officer", "50%"],
+    [fill.device, "Exhibit", "3px"], [fill.account, "Account", "3px"], [fill.service, "Service", "3px"]];
   const leg = h("div", { class: "legend" }, key.map(([c, t, r]) => h("span", { class: "lg" }, h("span", { class: "lgs", "aria-hidden": "true", style: `background:${c};border-radius:${r}` }), t)));
   g.after(leg);
   selectNode("P-pd");
@@ -261,7 +263,7 @@ function selectNode(id, scroll) {
     h("h4", {}, nameOf[id]),
     h("p", { class: "count", style: "margin:0" }, p ? `${p.role} Identifier: ${p.identifier}. (${p.location})` : `${d.note}. (${d.location})`),
     h("ul", {}, links.map((e) => h("li", {}, h("b", {}, nameOf[e.from === id ? e.to : e.from]), `: ${e.label} `, h("span", { class: "ref" }, `[${e.location}]`)))));
-  if (scroll) $("#h-rel").scrollIntoView({ block: "start" });
+  if (scroll) { $("#evidence").open = true; $("#h-rel").scrollIntoView({ block: "start" }); }
 }
 
 /* D. Method */
@@ -297,19 +299,6 @@ function glossary() {
   };
   q.addEventListener("input", draw);
   draw();
-}
-
-/* G. 2026 update */
-function update() {
-  const u = C.update2026;
-  $("#up-note").textContent = `Not part of the 2025 report. ${u.note.replace("Not part of the original report. ", "")} Checked on ${u.checked}.`;
-  $("#up").append(...u.items.map((it) => h("article", { class: "up" },
-    h("h3", {}, it.title),
-    h("div", { class: "up-cols" },
-      h("div", {}, h("h4", {}, "What changed"), h("ul", {}, it.changed.map((c) => h("li", {}, c)))),
-      h("div", { class: "would" }, h("h4", {}, "What this report would do differently"), h("ul", {}, it.differently.map((c) => h("li", {}, c))))),
-    h("div", { class: "srcs" }, h("b", {}, "Sources: "), h("ul", {}, it.sources.map((x) => h("li", {}, h("a", { href: x.url, rel: "noopener" }, x.label), ` (accessed ${x.accessed})`)))))));
-  $("#up-not").append(...u.not_verified.map((t) => h("li", {}, t, " Left out because I could not verify a source in time.")));
 }
 
 /* H. Open points */

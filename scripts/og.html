@@ -21,7 +21,7 @@
   .sub { margin-top: 24px; font-size: 20px; line-height: 28px; color: #C9D4E2; }
   .stats { position: absolute; left: 64px; right: 64px; bottom: 56px; display: flex; gap: 16px; }
   .stat { flex: 1; padding: 16px 20px; border-radius: 16px; background: var(--c-surface-1); border: 1px solid var(--c-line); }
-  .stat b { display: block; font: 600 36px/40px Carlito, sans-serif; color: var(--c-green); text-shadow: 0 0 18px var(--glow-green); }
+  .stat b { display: block; font: 600 36px/40px Carlito, sans-serif; color: var(--c-accent); text-shadow: 0 0 18px var(--glow-green); }
   .stat span { display: block; margin-top: 4px; font-size: 14px; line-height: 20px; color: #C9D4E2; }
   .url { position: absolute; right: 64px; top: 64px; font: 400 14px/20px Carlito, sans-serif; color: #C9D4E2; }
 </style>
@@ -54,7 +54,7 @@
     P.forEach(function (p) { x.beginPath(); x.arc(p[0], p[1], 5, 0, 7); x.fill(); }); x.shadowBlur = 0;
   }
   cluster(A, c('--c-blue'), [[0, 1], [1, 2], [0, 3], [2, 4], [2, 5], [3, 5]]);
-  cluster(B, c('--c-green'), [[0, 1], [1, 2], [2, 3], [0, 3], [0, 4], [3, 4]]);
+  cluster(B, c('--c-glacier'), [[0, 1], [1, 2], [2, 3], [0, 3], [0, 4], [3, 4]]);
   x.setLineDash([6, 6]); x.strokeStyle = c('--c-red'); x.lineWidth = 2; x.shadowColor = c('--c-red'); x.shadowBlur = 12;
   x.beginPath(); x.moveTo(A[5][0], A[5][1]); x.lineTo(B[0][0], B[0][1]); x.stroke();
   x.setLineDash([]); x.shadowBlur = 0; x.fillStyle = c('--c-red'); x.font = '500 13px Carlito, sans-serif'; x.fillText('False merge', 1030, 268);

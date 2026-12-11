@@ -27,8 +27,9 @@
   ::selection { background: var(--c-accent); color: var(--c-bg); }
   @media (prefers-reduced-motion: reduce) { a { transition: none; } }
 </style>
+<!-- kit:head --><script>try{var t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="kit/kit.css"><!-- /kit:head -->
 </head>
-<body>
+<body><!-- kit:bar --><nav class="kitbar" aria-label="Portfolio"><a class="kitbar__back" href=""><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg><span><b>Ashutosh Pal Singh</b> · Portfolio</span></a><button class="theme" type="button" aria-pressed="false" aria-label="Switch to dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="kitMoon"><rect x="-4" y="-4" width="32" height="32" fill="#fff"/><circle class="theme__cut" cx="17" cy="8" r="6" fill="#000"/></mask></defs><circle class="theme__body" cx="12" cy="12" r="5" mask="url(#kitMoon)"/><g class="theme__rays"><path d="M12 1.5v2.5M12 20v2.5M1.5 12h2.5M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g></svg></button></nav><!-- /kit:bar -->
 <main>
   <p class="k">404</p>
   <h1>No signal here.</h1>
@@ -39,5 +40,6 @@
     <a href="mailto:itsashutoshpsingh@gmail.com">Email me</a>
   </nav>
 </main>
+<!-- kit:js --><script src="theme.js" defer></script><!-- /kit:js -->
 </body>
 </html>

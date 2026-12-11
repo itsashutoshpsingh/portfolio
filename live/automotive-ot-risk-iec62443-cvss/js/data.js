@@ -200,7 +200,7 @@
     },
     {
       id: 10, asset: "Teledyne FLIR AX8", role: "Thermal camera for machine overheating", zone: "qc",
-      vulnerability: "Unauthenticated OS command injection via res.php HTTP POST. Public Metasploit module and Nuclei template available.",
+      vulnerability: "Unauthenticated OS command injection via res.php HTTP POST. Public Metasploit exploit and Nuclei template available.",
       threat: "Root-level code execution without authentication. Attacker disables thermal monitoring, masking overheating that could cause equipment failure or fire.",
       L: 5, I: 4, R: 20, level: "Critical",
       mitigation: "Firewall-block the res.php endpoint immediately; firmware 1.49.16; manual thermal inspection until patched.",
@@ -210,7 +210,7 @@
         vector: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H", vectorSource: "NIST NVD (the CVE record has no CNA score)",
         v40: "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N", v40Source: "derived",
         v40Assumed: { AT: ASSUME.AT, SC: ASSUME.SUB_N, SI: ASSUME.SUB_N, SA: ASSUME.SUB_N },
-        E: "P", eNote: ASSUME.E_P + " The report cites a public Metasploit module. CISA has published no SSVC record for this CVE.",
+        E: "P", eNote: ASSUME.E_P + " The report cites a public Metasploit exploit. CISA has published no SSVC record for this CVE.",
         ssvc: null,
       }],
     },
@@ -271,7 +271,7 @@
 
   // Report Table 3. Days from the start of the programme.
   const recommendations = [
-    { ref: "R1", priority: "Critical", title: "Emergency patch cycle for ABB, KUKA and FLIR; escalation for Syrus4", start: 0, end: 30, owner: "CISO / OT Mgr", rows: [1, 6, 10, 5], why: "Four assets carry critical CVEs. FLIR AX8 has a public Metasploit module; KUKA needs immediate credential rotation; Syrus4 has no vendor patch, so escalate via CISA." },
+    { ref: "R1", priority: "Critical", title: "Emergency patch cycle for ABB, KUKA and FLIR; escalation for Syrus4", start: 0, end: 30, owner: "CISO / OT Mgr", rows: [1, 6, 10, 5], why: "Four assets carry critical CVEs. FLIR AX8 has a public Metasploit exploit; KUKA needs immediate credential rotation; Syrus4 has no vendor patch, so escalate via CISA." },
     { ref: "R2", priority: "Critical", title: "IEC 62443 network segmentation with defined zones and conduits", start: 0, end: 90, owner: "Network Arch.", rows: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], why: "The flat network allows unrestricted lateral movement. Zones contain breaches and protect safety-critical robots from IT-borne attacks." },
     { ref: "R3", priority: "High", title: "Industrial IDS and an OT monitoring capability", start: 30, end: 120, owner: "SOC Manager", rows: [1, 5, 6], why: "There is no visibility of OT traffic. Detective controls give real-time anomaly detection on controllers and gateways." },
     { ref: "R4", priority: "High", title: "Vulnerability management programme with severity-based SLAs", start: 30, end: 90, owner: "CISO", rows: [1, 3, 8, 9], why: "No structured patching. SLAs: critical CVEs 72 hours, high 30 days, medium 90 days, tracked through KRIs." },

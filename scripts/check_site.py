@@ -48,6 +48,10 @@ SCENARIO = {
     "adaptive-phishing-detection-research": r"no experiments run",
     "defi-fraud-detection-differential-privacy": r"public",
     "secure-clinical-data-crypto-python": r"Applied cryptography project",
+    "shipgate": r"Lab test set with known answers",
+    "qready": r"Hand-labelled open-source code",
+    "authzcheck": r"Local lab of deliberately vulnerable apps",
+    "mcpguard": r"Lab test with a scripted agent",
 }
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
