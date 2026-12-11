@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- Source of og.png (1200x630). Regenerate: serve the repo root, open /scripts/og.html at 1200x630 and screenshot it.
      Numbers come from research/data/projects.json; colours from tokens.css. -->
-<html lang="en-GB">
+<html lang="en-GB" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <title>Social image</title>
@@ -13,7 +13,7 @@
   html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: var(--c-bg); color: var(--c-ink); font-family: Carlito, Calibri, sans-serif; }
   .frame { position: relative; width: 1200px; height: 630px; box-sizing: border-box; padding: 64px; }
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .copy { position: relative; max-width: 680px; }
+  .copy { position: relative; max-width: 790px; }
   .k { font: 400 16px/24px Carlito, sans-serif; color: var(--c-blue); display: flex; align-items: center; gap: 12px; }
   .k::before { content: ""; width: 10px; height: 10px; border-radius: 99px; background: var(--c-blue); box-shadow: 0 0 14px var(--c-blue); }
   h1 { margin: 24px 0 0; font-family: Georgia, Gelasio, serif; font-weight: 700; font-size: 48px; line-height: 54px; letter-spacing: -0.5px;
@@ -32,15 +32,15 @@
   <p class="url">itsashutoshpsingh.github.io/portfolio</p>
   <div class="copy">
     <p class="k">Ashutosh Pal Singh, security analyst</p>
-    <h1>I find the errors in crypto traces, forensic timelines and alert queues.</h1>
-    <p class="sub">Blockchain analytics, DFIR, fincrime, SOC, vulnerability management and security research. MSc Warwick, SC-200.</p>
+    <h1>Security analyst for SOC and vulnerability management.</h1>
+    <p class="sub">Vulnerability management across 1,000+ IoT devices, a pre-launch shop security assessment and seven open benchmarks of security tools. MSc Warwick, Microsoft SC-200.</p>
   </div>
   <div class="stats" id="stats"></div>
 </div>
 <script>
   var css = getComputedStyle(document.documentElement), c = function (n) { return css.getPropertyValue(n).trim(); };
   fetch('../research/data/projects.json').then(function (r) { return r.json(); }).then(function (d) {
-    document.getElementById('stats').innerHTML = d.projects.map(function (p) {
+    document.getElementById('stats').innerHTML = d.projects.filter(function (p) { return p.hero !== false; }).slice(0, 5).map(function (p) {
       return '<div class="stat"><b>' + p.proof.value + '</b><span>' + p.title + ': ' + p.proof.label + '</span></div>';
     }).join('');
   });

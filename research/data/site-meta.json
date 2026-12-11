@@ -1,6 +1,6 @@
 {
   "profile": {
-    "bio": "Ashutosh Pal Singh. Cyber security analyst across security monitoring, vulnerability management, application security testing and incident investigation; MSc Cyber Security Engineering (University of Warwick, NCSC certified), Microsoft SC-200. These projects measure the error rates behind detection rules, vulnerability scanners, blockchain investigations and forensic timelines. Based in the UK, open to roles in blockchain analytics and crypto investigations, DFIR, fraud and financial crime, SOC, vulnerability management and security research.",
+    "bio": "Ashutosh Pal Singh. Cyber security analyst with an NCSC certified MSc from the University of Warwick and Microsoft SC-200: vulnerability management on a production IoT estate, a pre-launch security assessment of a UK retailer's online shop, and these open benchmarks. Based in the UK and open to SOC, vulnerability management, detection engineering and security research roles.",
     "links": [
       {
         "label": "Email me",
@@ -31,26 +31,97 @@
   },
   "projects": [
     {
-      "slug": "evm-cluster-check",
+      "slug": "rulefire",
       "tags": [
-        "Blockchain analytics",
-        "Fincrime"
+        "Detection engineering",
+        "SOC"
       ],
-      "oneLine": "How often published Ethereum clustering and taint rules link addresses that belong to two different exchanges, and what causes it.",
-      "cmd": "make result   # evm-cluster-check",
+      "oneLine": "Do Sigma rules fire on the attack they were written for? Every rule run against public attack recordings and benign Windows logs.",
+      "cmd": "make reproduce   # rulefire",
+      "metric_labels": [
+        "SigmaHQ rules that fire, all 1,280 pairs",
+        "One SigmaHQ rule per technique fires",
+        "Techniques with a usable SigmaHQ rule",
+        "Model rules that load as valid Sigma"
+      ],
+      "proof_label": "SigmaHQ rule and attack capture pairs that fired on their own technique",
       "misses": [
-        "Binance and Bitstamp publish their reserve lists only on their own sites, which I could not reach, so every false merge count is a lower bound.",
-        "Only one free provider served Ethereum logs, so the token transfer data has no second source. chain-evidence checked 40 blocks of it instead.",
-        "The taint stage ran the machine out of memory and lost a run. It now keeps one slim table and resumes from saved stages.",
-        "The 20 sampled false merges were classified by script, not opened one by one on a block explorer."
+        "Only two small open models ran (qwen2.5-coder 3B and llama3.2 3B), one sample per technique, on a CPU. Larger models, five samples per technique, the repair loop and any hosted model were not run.",
+        "The benign logs are the set SigmaHQ already tests against, so its near zero false alarm rate is not a fair comparison for untuned rules.",
+        "196 technique and capture pairs from EVTX-ATTACK-SAMPLES are my own mapping, because that collection has no technique IDs.",
+        "My first Security 4688 pipeline never matched anything. It was fixed before the published run, with six other harness bugs listed."
+      ],
+      "headline": "Run against public recordings of their own ATT&CK technique, 15.9% of 1,280 SigmaHQ rule and capture pairs fired, and 23.1% when one SigmaHQ rule is taken per technique. As a side test, 252 rules written by two small local models (3B, on CPU) gave 0 valid Sigma.",
+      "viz_order": [
+        2
+      ]
+    },
+    {
+      "slug": "fixproof",
+      "tags": [
+        "Vulnerability management",
+        "Linux"
+      ],
+      "oneLine": "Do vulnerability scanners say fixed while the old vulnerable code is still running? 22 public CVEs on 8 Linux images, each host state built 3 times.",
+      "cmd": "make reproduce   # fixproof",
+      "metric_labels": [
+        "False fixed, updated not restarted",
+        "Needrestart caught stale programs",
+        "Vuls caught stale programs",
+        "Verdicts scored"
+      ],
+      "proof_label": "Package-scanner verdicts that said fixed on hosts updated but not restarted (138 of 138)",
+      "misses": [
+        "Only Trivy and OSV-Scanner were scored. OpenVAS, Wazuh, Grype and OpenSCAP could not run in the lab.",
+        "The hosts are containers, so the new kernel installed but old kernel running state could not be built.",
+        "Only the Ubuntu hosts were upgraded with apt. Debian, Alpine, Rocky and Alma used an image overlay.",
+        "The Vuls restart check needs sudo and could not run on 21 of 38 host states."
+      ]
+    },
+    {
+      "slug": "logcanary",
+      "tags": [
+        "SOC",
+        "Log pipelines"
+      ],
+      "oneLine": "Numbered canary events written through rsyslog and journald, then counted again in Elasticsearch, to measure how many logs Filebeat, Fluent Bit and Vector lose under faults, and whether anything says so.",
+      "cmd": "make reproduce   # logcanary",
+      "misses": [
+        "Elasticsearch throttled indexing in 56 of the 88 runs because the build disk was nearly full. Those runs are flagged in every table; the run behind the 84.8% headline was not one of them.",
+        "The Ubuntu 22.04 host is defined in code but was not run, and neither were auditd, Windows or Splunk.",
+        "The raw ledgers and arrival files (76 MB) are kept out of git. Their hashes are published, but without them the latency, timeline and clock charts cannot be redrawn from the repository alone.",
+        "In the +2 h clock runs journald restarted about once a second, which may be caused by the fake-clock tool rather than by journald."
       ],
       "metric_labels": [
-        "Cross-exchange false merges, deposit-address reuse",
-        "Share of deposit-reuse false merges caused by infrastructure",
-        "Cross-exchange false merges, same sender in one tx",
-        "Share of same-sender false merges caused by poisoning"
+        "Worst default loss (Fluent Bit, Elasticsearch stopped for 10 min)",
+        "Lossy streams with no log line about the loss",
+        "Runs (each read by three shippers on two log paths)",
+        "Canaries written and reconciled"
       ],
-      "proof_label": "Cross-exchange false merges by deposit-address reuse"
+      "proof_label": "Logs lost by default Fluent Bit while Elasticsearch was down for 10 minutes"
+    },
+    {
+      "slug": "nhi-evidence",
+      "tags": [
+        "Cloud identity",
+        "IAM"
+      ],
+      "oneLine": "Read only evidence of risky apps, service principals and agents in Microsoft Entra ID, mapped to the OWASP Non-Human Identities Top 10.",
+      "cmd": "make reproduce   # nhi-evidence",
+      "metric_labels": [
+        "Seeded findings found",
+        "False findings on the seeded tenant",
+        "Code mutants caught by the tests",
+        "Run time at 100,000 identities"
+      ],
+      "proof_label": "Planted findings found on a synthetic Entra ID tenant, with 0 false findings",
+      "misses": [
+        "Every result comes from fixtures shaped like Microsoft Graph data, not a live tenant.",
+        "The same author wrote the synthetic tenants and the checks, so the scale runs show consistency, not real world accuracy.",
+        "Microsoft documents only a write permission for reading agent sponsors, so the read only collector skips them.",
+        "4 of my first 42 mutation expectations were wrong, and the tool was right in all 4."
+      ],
+      "hero": false
     },
     {
       "slug": "timetruth",
@@ -61,7 +132,6 @@
       "oneLine": "Scripted actions at known times, then a check of whether mainstream forensic tools report those times correctly.",
       "cmd": "make all      # timetruth",
       "misses": [
-        "libfaketime also shifted stat() results, so my first NTFS run applied the offset twice. Fixed with NO_FAKE_STAT=1.",
         "MFTECmd would not run under Mono, so analyzeMFT stands in on Linux and is labelled that way everywhere.",
         "Every image was written by a Linux driver. The Windows kit that would test real Windows writes has not been run yet.",
         "ext4 ignores libfaketime, so the ext4 “DST” runs did not actually cross a clock change."
@@ -91,7 +161,8 @@
           "label": "Pipeline",
           "alt": "Flow from scripted actions through a fake clock, disk image, the tools under test and a common schema to the classifier"
         }
-      }
+      },
+      "headline": "30 file actions at known times, on 4 file systems in 4 time-zone scenarios (two across a real DST change), checked against 6 tool configurations: 502 of 1,828 reported times (27%) were not the true instant, and every wrong value, wrong zone and missing time was on FAT32 or exFAT. Plaso placed every FAT and exFAT time about a month late, a day-count bug traced to libfsfat."
     },
     {
       "slug": "chain-evidence",
@@ -102,7 +173,6 @@
       "oneLine": "Ask several independent providers for the same on chain data, flag any disagreement, and prove completeness against the block header.",
       "cmd": "chain-evidence survey",
       "misses": [
-        "I deleted the bundle of the first silent empty answer while resetting results. It is recorded in my notes and not counted.",
         "1rpc ran out of free quota and relays publicnode, so most Ethereum comparisons are only two way.",
         "My first probe said publicnode serves deep receipts. It counted a null answer as success.",
         "mainnet.base.org refuses eth_getLogs, so Base has receipt proofs but no log comparison."
@@ -136,95 +206,32 @@
           "label": "Receipt depth",
           "alt": "publicnode receipts by block age: 63 returned up to about 6 days behind the finalised head, 7 null beyond that"
         }
-      }
-    },
-    {
-      "slug": "rulefire",
-      "tags": [
-        "Detection engineering",
-        "SOC"
-      ],
-      "oneLine": "Do Sigma rules fire on the attack they were written for? Every rule run against public attack recordings and benign Windows logs.",
-      "cmd": "make reproduce   # rulefire",
-      "metric_labels": [
-        "SigmaHQ rules that fire, all 1,280 pairs",
-        "Model rules that load as valid Sigma",
-        "Model rules that parse as YAML",
-        "Techniques with a usable SigmaHQ rule"
-      ],
-      "proof_label": "SigmaHQ rules that fired on recordings of their own technique",
-      "misses": [
-        "Only two small open models ran (qwen2.5-coder 3B and llama3.2 3B), one sample per technique, on a CPU. Larger models, five samples per technique, the repair loop and any hosted model were not run.",
-        "The benign logs are the set SigmaHQ already tests against, so its near zero false alarm rate is not a fair comparison for untuned rules.",
-        "196 technique and capture pairs from EVTX-ATTACK-SAMPLES are my own mapping, because that collection has no technique IDs.",
-        "My first Security 4688 pipeline never matched anything. It was fixed before the published run, with six other harness bugs listed."
+      },
+      "hero": false,
+      "viz_order": [
+        2
       ]
     },
     {
-      "slug": "nhi-evidence",
+      "slug": "evm-cluster-check",
       "tags": [
-        "Cloud identity",
-        "IAM"
+        "Blockchain analytics",
+        "Fincrime"
       ],
-      "oneLine": "Read only evidence of risky apps, service principals and agents in Microsoft Entra ID, mapped to the OWASP Non-Human Identities Top 10.",
-      "cmd": "make reproduce   # nhi-evidence",
-      "metric_labels": [
-        "Seeded findings found",
-        "False findings on the seeded tenant",
-        "Code mutants caught by the tests",
-        "Run time at 100,000 identities"
-      ],
-      "proof_label": "Seeded misconfigurations found, with 0 false findings",
+      "oneLine": "How often published Ethereum clustering and taint rules link addresses that belong to two different exchanges, and what causes it.",
+      "cmd": "make result   # evm-cluster-check",
       "misses": [
-        "Every result comes from fixtures shaped like Microsoft Graph data, not a live tenant.",
-        "The same author wrote the synthetic tenants and the checks, so the scale runs show consistency, not real world accuracy.",
-        "Microsoft documents only a write permission for reading agent sponsors, so the read only collector skips them.",
-        "4 of my first 42 mutation expectations were wrong, and the tool was right in all 4."
-      ]
-    },
-    {
-      "slug": "fixproof",
-      "tags": [
-        "Vulnerability management",
-        "Linux"
-      ],
-      "oneLine": "Do vulnerability scanners say fixed while the old vulnerable code is still running? 22 public CVEs on 8 Linux images, each host state built 3 times.",
-      "cmd": "make reproduce   # fixproof",
-      "metric_labels": [
-        "False fixed, updated not restarted",
-        "Needrestart caught stale programs",
-        "Backport false vulnerable, scanners",
-        "Verdicts scored"
-      ],
-      "proof_label": "Scanner verdicts that said fixed while the old code was still running",
-      "misses": [
-        "Only Trivy and OSV-Scanner were scored. OpenVAS, Wazuh, Grype and OpenSCAP could not run in the lab.",
-        "The hosts are containers, so the new kernel installed but old kernel running state could not be built.",
-        "Only the Ubuntu hosts were upgraded with apt. Debian, Alpine, Rocky and Alma used an image overlay.",
-        "The Vuls restart check needs sudo and could not run on 21 of 38 host states."
-      ]
-    },
-    {
-      "slug": "logcanary",
-      "tags": [
-        "SOC",
-        "Log pipelines"
-      ],
-      "oneLine": "Numbered canary events written through rsyslog and journald, then counted again in Elasticsearch, to measure how many logs Filebeat, Fluent Bit and Vector lose under faults, and whether anything says so.",
-      "cmd": "make reproduce   # logcanary",
-      "misses": [
-        "Elasticsearch throttled indexing in 56 of the 88 runs because the build disk was nearly full. Those runs are flagged in every table and the lab now sets the disk watermark; I did not rerun them.",
-        "The Ubuntu 22.04 host is defined in code but was not run, and neither were auditd, Windows or Splunk.",
-        "The raw ledgers and arrival files (76 MB) are kept out of git. Their hashes are published, but without them the latency, timeline and clock charts cannot be redrawn from the repository alone.",
-        "In the +2 h clock runs journald restarted about once a second, which may be caused by the fake-clock tool rather than by journald."
+        "Binance and Bitstamp reserve lists are not in the ground truth, so every false merge count is a lower bound.",
+        "Only one free provider served Ethereum logs, so the token transfer data has no second source. chain-evidence checked 40 blocks of it instead.",
+        "The 20 sampled false merges were classified by script, not opened one by one on a block explorer."
       ],
       "metric_labels": [
-        "Worst default loss (Fluent Bit, Elasticsearch stopped for 10 min)",
-        "Lossy streams with no log line about the loss",
-        "Worst loss with tuned shippers (Filebeat, Partition 150 s with aggressive rotation and an 8 MB journal cap)",
-        "Canaries written and reconciled"
+        "Cross-exchange false merges, deposit-address reuse",
+        "Share of deposit-reuse false merges caused by infrastructure",
+        "Cross-exchange false merges, same sender in one tx",
+        "Share of same-sender false merges caused by poisoning"
       ],
-      "proof_label": "Logs lost by default Fluent Bit while Elasticsearch was down for 10 minutes"
+      "proof_label": "Cross-exchange false merges by deposit-address reuse"
     }
   ]
 }
