@@ -32,7 +32,7 @@
         if (k >= 0) stops.forEach(function (a, i) { a.parentNode.classList.toggle('is-on', i <= k); });
       });
     }, { rootMargin: '-40% 0px -55% 0px' });
-    ['top', 'experience', 'projects', 'detections', 'research', 'credentials', 'cv', 'contact'].forEach(function (id) { var el = document.getElementById(id); if (el) spy.observe(el); });
+    ['top', 'experience', 'skills', 'projects', 'detections', 'research', 'credentials', 'cv', 'contact'].forEach(function (id) { var el = document.getElementById(id); if (el) spy.observe(el); });
   }
 
   /* Mobile menu */
