@@ -150,11 +150,11 @@
       ],
       "repo": "https://github.com/itsashutoshpsingh/rulefire",
       "report": "https://github.com/itsashutoshpsingh/rulefire#readme",
+      "why": "A rule that never fires on its own technique is a blind spot that a count of deployed rules does not show.",
       "misses": [
         "Only two small open models ran (qwen2.5-coder 3B and llama3.2 3B), one sample per technique, on a CPU. Larger models, five samples per technique, the repair loop and any hosted model were not run.",
         "The benign logs are the set SigmaHQ already tests against, so its near zero false alarm rate is not a fair comparison for untuned rules.",
-        "196 technique and capture pairs from EVTX-ATTACK-SAMPLES are my own mapping, because that collection has no technique IDs.",
-        "My first Security 4688 pipeline never matched anything. It was fixed before the published run, with six other harness bugs listed."
+        "196 technique and capture pairs from EVTX-ATTACK-SAMPLES are my own mapping, because that collection has no technique IDs."
       ],
       "viz": [
         {
@@ -332,10 +332,10 @@
       ],
       "repo": "https://github.com/itsashutoshpsingh/fixproof",
       "report": "https://github.com/itsashutoshpsingh/fixproof#readme",
+      "why": "Trivy and OSV-Scanner read package versions by design and cannot see whether the old code is still running after an update, so the gap is the finding, not a scanner fault.",
       "misses": [
         "Only Trivy and OSV-Scanner were scored. OpenVAS, Wazuh, Grype and OpenSCAP could not run in the lab.",
         "The hosts are containers, so the new kernel installed but old kernel running state could not be built.",
-        "Only the Ubuntu hosts were upgraded with apt. Debian, Alpine, Rocky and Alma used an image overlay.",
         "The Vuls restart check needs sudo and could not run on 21 of 38 host states."
       ],
       "viz": [
@@ -509,11 +509,11 @@
       ],
       "repo": "https://github.com/itsashutoshpsingh/logcanary",
       "report": "https://github.com/itsashutoshpsingh/logcanary#readme",
+      "why": "A SOC can only detect what reaches the SIEM, and a shipper that drops events without a log line hides the gap.",
       "misses": [
         "Elasticsearch throttled indexing in 56 of the 88 runs because the build disk was nearly full. Those runs are flagged in every table; the run behind the 84.8% headline was not one of them.",
         "The Ubuntu 22.04 host is defined in code but was not run, and neither were auditd, Windows or Splunk.",
-        "The raw ledgers and arrival files (76 MB) are kept out of git. Their hashes are published, but without them the latency, timeline and clock charts cannot be redrawn from the repository alone.",
-        "In the +2 h clock runs journald restarted about once a second, which may be caused by the fake-clock tool rather than by journald."
+        "The raw ledgers and arrival files (76 MB) are kept out of git. Their hashes are published, but without them the latency, timeline and clock charts cannot be redrawn from the repository alone."
       ],
       "viz": [
         {
@@ -702,11 +702,11 @@
       ],
       "repo": "https://github.com/itsashutoshpsingh/nhi-evidence",
       "report": "https://github.com/itsashutoshpsingh/nhi-evidence#readme",
+      "why": "App registrations, service principals and agents hold standing access that a review of user accounts does not cover.",
       "misses": [
         "Every result comes from fixtures shaped like Microsoft Graph data, not a live tenant.",
         "The same author wrote the synthetic tenants and the checks, so the scale runs show consistency, not real world accuracy.",
-        "Microsoft documents only a write permission for reading agent sponsors, so the read only collector skips them.",
-        "4 of my first 42 mutation expectations were wrong, and the tool was right in all 4."
+        "Microsoft documents only a write permission for reading agent sponsors, so the read only collector skips them."
       ],
       "viz": [
         {
@@ -782,7 +782,7 @@
         "Tool validation"
       ],
       "oneLine": "Scripted actions at known times, then a check of whether mainstream forensic tools report those times correctly.",
-      "headline": "30 file actions at known times, on 4 file systems in 4 time-zone scenarios (two across a real DST change), checked against 6 tool configurations: 502 of 1,828 reported times (27%) were not the true instant, and every wrong value, wrong zone and missing time was on FAT32 or exFAT. Plaso placed every FAT and exFAT time about a month late, a day-count bug traced to libfsfat.",
+      "headline": "30 file actions at known times, on 4 file systems in 4 time-zone scenarios (two across a real DST change), checked against 6 tool configurations: 502 of 1,828 reported times (27%) were not the true instant, and every wrong value, wrong zone and missing time was on FAT32 or exFAT. Plaso placed every FAT and exFAT time about a month late, a day-count bug traced to libfsfat (report drafted).",
       "hero": true,
       "metrics": [
         {
@@ -838,6 +838,7 @@
       ],
       "repo": "https://github.com/itsashutoshpsingh/timetruth",
       "report": "https://github.com/itsashutoshpsingh/timetruth#readme",
+      "why": "Timelines are used as evidence, so a tool that reports the wrong instant can put an event in the wrong place in the story.",
       "misses": [
         "MFTECmd would not run under Mono, so analyzeMFT stands in on Linux and is labelled that way everywhere.",
         "Every image was written by a Linux driver. The Windows kit that would test real Windows writes has not been run yet.",
@@ -1010,6 +1011,7 @@
       ],
       "repo": "https://github.com/itsashutoshpsingh/chain-evidence",
       "report": "https://github.com/itsashutoshpsingh/chain-evidence#readme",
+      "why": "An investigation that relies on one data provider cannot tell an empty answer from a true absence.",
       "misses": [
         "1rpc ran out of free quota and relays publicnode, so most Ethereum comparisons are only two way.",
         "My first probe said publicnode serves deep receipts. It counted a null answer as success.",
@@ -1145,6 +1147,7 @@
       ],
       "repo": "https://github.com/itsashutoshpsingh/evm-cluster-check",
       "report": "https://github.com/itsashutoshpsingh/evm-cluster-check#readme",
+      "why": "A false merge can link an innocent address to a crime, so clustering rules need a measured error rate.",
       "misses": [
         "Binance and Bitstamp reserve lists are not in the ground truth, so every false merge count is a lower bound.",
         "Only one free provider served Ethereum logs, so the token transfer data has no second source. chain-evidence checked 40 blocks of it instead.",
@@ -1245,7 +1248,7 @@
     {
       "cmd": "make all      # timetruth",
       "out": [
-        "30 file actions at known times, on 4 file systems in 4 time-zone scenarios (two across a real DST change), checked against 6 tool configurations: 502 of 1,828 reported times (27%) were not the true instant, and every wrong value, wrong zone and missing time was on FAT32 or exFAT. Plaso placed every FAT and exFAT time about a month late, a day-count bug traced to libfsfat."
+        "30 file actions at known times, on 4 file systems in 4 time-zone scenarios (two across a real DST change), checked against 6 tool configurations: 502 of 1,828 reported times (27%) were not the true instant, and every wrong value, wrong zone and missing time was on FAT32 or exFAT. Plaso placed every FAT and exFAT time about a month late, a day-count bug traced to libfsfat (report drafted)."
       ]
     },
     {

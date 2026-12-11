@@ -96,75 +96,32 @@
     }
   };
 
-  /* Render projects from data/projects.json. Values are written once, as published: no counting up. */
-  const render = (data) => {
-    const projects = data.projects || [];
-    $("#proof").innerHTML = projects.filter((p) => p.hero !== false).map((p) => `
-      <div class="proof__item"><span class="proof__value">${esc(p.proof.value)}</span><span class="caption-5 muted">${esc(p.proof.label)}</span></div>`).join("");
-    $("#projects").innerHTML = projects.map((p, i) => {
-      const c0 = p.charts[0], name = esc(p.title);
-      return `
-      <article class="project rise" id="${esc(p.slug)}">
-        <div class="project__info">
-          <div class="tags">${p.tags.map((t) => `<span class="tag caption-3">${esc(t)}</span>`).join("")}</div>
-          <h3 class="heading-3 mono">${name}</h3>
-          <p class="title-2 muted">${esc(p.oneLine)}</p>
-          <p class="body-3 project__headline">${esc(p.headline)}</p>
-          <div class="metrics">${p.metrics.map((m) => `
-            <div class="metric"><span class="metric__value">${esc(m.value)}</span><span class="caption-5 muted">${esc(m.label)}</span></div>`).join("")}</div>
-          <div class="project__links">
-            <a class="btn btn--primary button-sm" href="${esc(p.repo)}" aria-label="Repository: ${name}"><i class="ph ph-github-logo" aria-hidden="true"></i>Repository</a>
-            ${p.report ? `<a class="btn btn--ghost button-sm" href="${esc(p.report)}" aria-label="Full write up: ${name}"><i class="ph ph-file-text" aria-hidden="true"></i>Full write up</a>` : ""}
-          </div>
-        </div>
-        <figure class="figure">
-          <a class="figure__frame" href="${esc(c0.src)}" target="_blank" rel="noopener" title="Open the chart at full size"><img src="${esc(c0.src)}" alt="${esc(c0.alt)}" width="${c0.w}" height="${c0.h}" loading="lazy"></a>
-          ${p.charts.length > 1 ? `<div class="figure__tabs" role="group" aria-label="${name} charts">${p.charts.map((c, j) => `
-            <button class="caption-5" type="button" aria-pressed="${j === 0}" data-project="${i}" data-chart="${j}">${esc(c.label)}</button>`).join("")}</div>` : ""}
-          <figcaption class="caption-5 muted">${esc(c0.alt)}</figcaption>
-        </figure>
-        ${(p.viz || []).length && window.fx ? `<div class="project__viz">${p.viz.map(window.fx.chart).join("")}</div>` : ""}
-      </article>`;
-    }).join("");
-    $("#miss-list").innerHTML = projects.map((p) => `
-      <div class="miss rise"><h3 class="title-2"><i class="ph ph-warning" aria-hidden="true"></i> ${esc(p.title)}</h3>
-      <ul class="body-6">${p.misses.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>
-      <a class="caption-3 mono" href="${esc(p.repo)}/blob/main/docs/what-went-wrong.md" aria-label="Read the full list: ${esc(p.title)}">Read the full list</a></div>`).join("");
-
-    $("#projects").addEventListener("click", (e) => {
-      const b = e.target.closest(".figure__tabs button");
-      if (!b) return;
-      const fig = b.closest("figure"), c = projects[b.dataset.project].charts[b.dataset.chart];
-      Object.assign(fig.querySelector("img"), { src: c.src, alt: c.alt, width: c.w, height: c.h });
-      fig.querySelector("a").href = c.src;
-      fig.querySelector("figcaption").textContent = c.alt;
-      fig.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
-    });
-    watchRise();
-
-    if (data.profile) {
-      if (data.profile.bio) $("#bio").textContent = data.profile.bio;
-      if (data.profile.links) $("#contact-links").innerHTML = data.profile.links.map((l, i) => `
-        <a class="btn ${i === 0 ? "btn--primary" : "btn--ghost"} button-md" href="${esc(l.url)}"><i class="ph ${esc(l.icon)}" aria-hidden="true"></i>${esc(l.label)}</a>`).join("");
-    }
-    if (data.terminal) typeTerminal(data.terminal);
-
-    // The targets of deep links (a project id, or a section below the projects) only reach their
-    // real position now, so go there again.
-    const target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    if (target) {
-      target.classList.remove("rise");  // a card still sliding in would be measured 32px low
-      target.scrollIntoView({ behavior: "instant" });
-    }
-  };
+  /* Cards, proof strip and limits are written into the page by scripts/sync_research.py.
+     Here: chart tabs, the result bars from window.fx, and the terminal replay. */
+  $("#projects").addEventListener("click", (e) => {
+    const b = e.target.closest(".figure__tabs button");
+    if (!b) return;
+    const fig = b.closest("figure"), d = b.dataset;
+    Object.assign(fig.querySelector("img"), { src: d.src, alt: d.alt, width: +d.w, height: +d.h });
+    fig.querySelector("a").href = d.src;
+    fig.querySelector("figcaption").textContent = d.alt;
+    fig.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  });
 
   fetch("data/projects.json", { cache: "no-cache" })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(render)
-    .catch(() => {
-      $("#projects").innerHTML = '<div class="error-box body-3">Results did not load. Refresh the page, or open the repositories directly on <a href="https://github.com/itsashutoshpsingh">GitHub</a>.</div>';
-      $("#proof").innerHTML = "";
-    });
+    .then((data) => {
+      if (window.fx) (data.projects || []).forEach((p) => {
+        const card = document.getElementById(p.slug);
+        if (card && (p.viz || []).length) card.insertAdjacentHTML("beforeend", `<div class="project__viz">${p.viz.map(window.fx.chart).join("")}</div>`);
+      });
+      watchRise();
+      if (!reduced && data.terminal) typeTerminal(data.terminal);
+      // the bars above a deep-linked card push it down, so go there again
+      const target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (target) { target.classList.remove("rise"); target.scrollIntoView({ behavior: "instant" }); }
+    })
+    .catch(() => {});  // the page already holds every result; the bars are extra
   watchRise();
 
 })();

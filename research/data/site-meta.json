@@ -48,13 +48,13 @@
       "misses": [
         "Only two small open models ran (qwen2.5-coder 3B and llama3.2 3B), one sample per technique, on a CPU. Larger models, five samples per technique, the repair loop and any hosted model were not run.",
         "The benign logs are the set SigmaHQ already tests against, so its near zero false alarm rate is not a fair comparison for untuned rules.",
-        "196 technique and capture pairs from EVTX-ATTACK-SAMPLES are my own mapping, because that collection has no technique IDs.",
-        "My first Security 4688 pipeline never matched anything. It was fixed before the published run, with six other harness bugs listed."
+        "196 technique and capture pairs from EVTX-ATTACK-SAMPLES are my own mapping, because that collection has no technique IDs."
       ],
       "headline": "Run against public recordings of their own ATT&CK technique, 15.9% of 1,280 SigmaHQ rule and capture pairs fired, and 23.1% when one SigmaHQ rule is taken per technique. As a side test, 252 rules written by two small local models (3B, on CPU) gave 0 valid Sigma.",
       "viz_order": [
         2
-      ]
+      ],
+      "why": "A rule that never fires on its own technique is a blind spot that a count of deployed rules does not show."
     },
     {
       "slug": "fixproof",
@@ -74,9 +74,9 @@
       "misses": [
         "Only Trivy and OSV-Scanner were scored. OpenVAS, Wazuh, Grype and OpenSCAP could not run in the lab.",
         "The hosts are containers, so the new kernel installed but old kernel running state could not be built.",
-        "Only the Ubuntu hosts were upgraded with apt. Debian, Alpine, Rocky and Alma used an image overlay.",
         "The Vuls restart check needs sudo and could not run on 21 of 38 host states."
-      ]
+      ],
+      "why": "Trivy and OSV-Scanner read package versions by design and cannot see whether the old code is still running after an update, so the gap is the finding, not a scanner fault."
     },
     {
       "slug": "logcanary",
@@ -89,8 +89,7 @@
       "misses": [
         "Elasticsearch throttled indexing in 56 of the 88 runs because the build disk was nearly full. Those runs are flagged in every table; the run behind the 84.8% headline was not one of them.",
         "The Ubuntu 22.04 host is defined in code but was not run, and neither were auditd, Windows or Splunk.",
-        "The raw ledgers and arrival files (76 MB) are kept out of git. Their hashes are published, but without them the latency, timeline and clock charts cannot be redrawn from the repository alone.",
-        "In the +2 h clock runs journald restarted about once a second, which may be caused by the fake-clock tool rather than by journald."
+        "The raw ledgers and arrival files (76 MB) are kept out of git. Their hashes are published, but without them the latency, timeline and clock charts cannot be redrawn from the repository alone."
       ],
       "metric_labels": [
         "Worst default loss (Fluent Bit, Elasticsearch stopped for 10 min)",
@@ -98,7 +97,8 @@
         "Runs (each read by three shippers on two log paths)",
         "Canaries written and reconciled"
       ],
-      "proof_label": "Logs lost by default Fluent Bit while Elasticsearch was down for 10 minutes"
+      "proof_label": "Logs lost by default Fluent Bit while Elasticsearch was down for 10 minutes",
+      "why": "A SOC can only detect what reaches the SIEM, and a shipper that drops events without a log line hides the gap."
     },
     {
       "slug": "nhi-evidence",
@@ -118,10 +118,10 @@
       "misses": [
         "Every result comes from fixtures shaped like Microsoft Graph data, not a live tenant.",
         "The same author wrote the synthetic tenants and the checks, so the scale runs show consistency, not real world accuracy.",
-        "Microsoft documents only a write permission for reading agent sponsors, so the read only collector skips them.",
-        "4 of my first 42 mutation expectations were wrong, and the tool was right in all 4."
+        "Microsoft documents only a write permission for reading agent sponsors, so the read only collector skips them."
       ],
-      "hero": false
+      "hero": false,
+      "why": "App registrations, service principals and agents hold standing access that a review of user accounts does not cover."
     },
     {
       "slug": "timetruth",
@@ -162,7 +162,8 @@
           "alt": "Flow from scripted actions through a fake clock, disk image, the tools under test and a common schema to the classifier"
         }
       },
-      "headline": "30 file actions at known times, on 4 file systems in 4 time-zone scenarios (two across a real DST change), checked against 6 tool configurations: 502 of 1,828 reported times (27%) were not the true instant, and every wrong value, wrong zone and missing time was on FAT32 or exFAT. Plaso placed every FAT and exFAT time about a month late, a day-count bug traced to libfsfat."
+      "headline": "30 file actions at known times, on 4 file systems in 4 time-zone scenarios (two across a real DST change), checked against 6 tool configurations: 502 of 1,828 reported times (27%) were not the true instant, and every wrong value, wrong zone and missing time was on FAT32 or exFAT. Plaso placed every FAT and exFAT time about a month late, a day-count bug traced to libfsfat (report drafted).",
+      "why": "Timelines are used as evidence, so a tool that reports the wrong instant can put an event in the wrong place in the story."
     },
     {
       "slug": "chain-evidence",
@@ -210,7 +211,8 @@
       "hero": false,
       "viz_order": [
         2
-      ]
+      ],
+      "why": "An investigation that relies on one data provider cannot tell an empty answer from a true absence."
     },
     {
       "slug": "evm-cluster-check",
@@ -231,7 +233,8 @@
         "Cross-exchange false merges, same sender in one tx",
         "Share of same-sender false merges caused by poisoning"
       ],
-      "proof_label": "Cross-exchange false merges by deposit-address reuse"
+      "proof_label": "Cross-exchange false merges by deposit-address reuse",
+      "why": "A false merge can link an innocent address to a crime, so clustering rules need a measured error rate."
     }
   ]
 }

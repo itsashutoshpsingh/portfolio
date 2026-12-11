@@ -4,9 +4,13 @@ Usage: python3 scripts/sync_research.py [path-to-folder-holding-the-project-repo
 
 Numbers are never typed into the site: they come from the summary files,
 and charts are copied from the project repos into assets/img/<slug>/.
+The cards, proof strip, limits and contact links are then written into
+research/index.html, and three summary cards into the home page, between
+<!-- build:NAME --> markers, so both pages read fully without JavaScript.
 """
 import json
 import re
+from html import escape
 import shutil
 import struct
 import sys
@@ -86,6 +90,91 @@ def ordered(items, order):
     return [items[i] for i in order] + [x for i, x in enumerate(items) if i not in order]
 
 
+HOME_CARDS = ["rulefire", "fixproof", "logcanary"]
+
+
+def e(s):
+    return escape(str(s), quote=True)
+
+
+def block(html, name, content, sep="\n"):
+    """Replace what sits between <!-- build:name --> and <!-- /build:name -->."""
+    a, b = f"<!-- build:{name} -->", f"<!-- /build:{name} -->"
+    i, j = html.find(a), html.find(b)
+    if i < 0 or j < i:
+        raise SystemExit(f"marker pair {a} {b} missing")
+    return html[: i + len(a)] + sep + content + sep + html[j:]
+
+
+def project_html(p):
+    name, c0 = e(p["title"]), p["charts"][0]
+    tabs = ""
+    if len(p["charts"]) > 1:
+        tabs = f'<div class="figure__tabs" role="group" aria-label="{name} charts">' + "".join(
+            f'<button class="caption-5" type="button" aria-pressed="{str(j == 0).lower()}" data-src="{e(c["src"])}" '
+            f'data-alt="{e(c["alt"])}" data-w="{c["w"]}" data-h="{c["h"]}">{e(c["label"])}</button>'
+            for j, c in enumerate(p["charts"])) + "</div>"
+    metrics = "".join(f'<div class="metric"><span class="metric__value">{e(m["value"])}</span>'
+                      f'<span class="caption-5 muted">{e(m["label"])}</span></div>' for m in p["metrics"])
+    return f"""<article class="project rise" id="{e(p['slug'])}">
+  <div class="project__info">
+    <div class="tags">{"".join(f'<span class="tag caption-3">{e(t)}</span>' for t in p["tags"])}</div>
+    <h3 class="heading-3 mono">{name}</h3>
+    <p class="title-2 muted">{e(p["oneLine"])}</p>
+    <p class="body-3 project__headline">{e(p["headline"])}</p>
+    <p class="body-5 project__why"><strong>Why it matters.</strong> {e(p["why"])}</p>
+    <div class="metrics">{metrics}</div>
+    <div class="project__links">
+      <a class="btn btn--primary button-sm" href="{e(p['repo'])}" aria-label="Repository: {name}"><i class="ph ph-github-logo" aria-hidden="true"></i>Repository</a>
+      <a class="btn btn--ghost button-sm" href="{e(p['report'])}" aria-label="Full write up: {name}"><i class="ph ph-file-text" aria-hidden="true"></i>Full write up</a>
+    </div>
+  </div>
+  <figure class="figure">
+    <a class="figure__frame" href="{e(c0['src'])}" target="_blank" rel="noopener" title="Open the chart at full size"><img src="{e(c0['src'])}" alt="{e(c0['alt'])}" width="{c0['w']}" height="{c0['h']}" loading="lazy" decoding="async"></a>
+    {tabs}
+    <figcaption class="caption-5 muted">{e(c0["alt"])}</figcaption>
+  </figure>
+</article>"""
+
+
+def render_pages(data):
+    ps = data["projects"]
+    page = SITE / "index.html"
+    html = page.read_text()
+    html = block(html, "proof", "".join(
+        f'<div class="proof__item"><span class="proof__value">{e(p["proof"]["value"])}</span>'
+        f'<span class="caption-5 muted">{e(p["proof"]["label"])}</span></div>' for p in ps if p["hero"]))
+    html = block(html, "projects", "\n".join(project_html(p) for p in ps))
+    html = block(html, "misses", "\n".join(
+        f'<div class="miss rise"><h3 class="title-2"><i class="ph ph-warning" aria-hidden="true"></i> {e(p["title"])}</h3>'
+        f'<ul class="body-6">{"".join(f"<li>{e(m)}</li>" for m in p["misses"])}</ul>'
+        f'<a class="caption-3 mono" href="{e(p["repo"])}/blob/main/docs/what-went-wrong.md" aria-label="Read the full list: {e(p["title"])}">Read the full list</a></div>'
+        for p in ps))
+    html = block(html, "terminal", "\n\n".join(
+        f'<span class="p">$ </span>{e(t["cmd"])}' + "".join(f'\n<span class="o">{e(o)}</span>' for o in t["out"])
+        for t in data["terminal"]), sep="")
+    prof = data.get("profile") or {}
+    html = block(html, "contact", f'<p class="title-2 muted" id="bio">{e(prof["bio"])}</p>\n<div class="contact__links" id="contact-links">' + "".join(
+        f'<a class="btn {"btn--primary" if i == 0 else "btn--ghost"} button-md" href="{e(l["url"])}"><i class="ph {e(l["icon"])}" aria-hidden="true"></i>{e(l["label"])}</a>'
+        for i, l in enumerate(prof["links"])) + "</div>")
+    ld = {"@context": "https://schema.org", "@graph": [{
+        "@type": "SoftwareSourceCode", "name": p["slug"], "description": p["oneLine"], "abstract": p["headline"],
+        "codeRepository": p["repo"], "url": f"https://itsashutoshpsingh.github.io/portfolio/research/#{p['slug']}",
+        "keywords": p["tags"], "author": {"@type": "Person", "name": "Ashutosh Pal Singh"}} for p in ps]}
+    html = block(html, "jsonld", '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>")
+    page.write_text(html)
+
+    home = SITE.parent / "index.html"
+    by = {p["slug"]: p for p in ps}
+    cards = "\n".join(f"""<a class="rcard" href="research/#{e(s)}">
+  <span class="rcard__name mono">{e(s)}</span>
+  <span class="rcard__value">{e(by[s]["proof"]["value"])}</span>
+  <span class="rcard__label">{e(by[s]["proof"]["label"])}</span>
+  <span class="rcard__why">{e(by[s]["why"])}</span>
+</a>""" for s in HOME_CARDS)
+    home.write_text(block(home.read_text(), "research", cards))
+
+
 def main():
     meta = json.loads((SITE / "data/site-meta.json").read_text())
     projects = []
@@ -111,18 +200,22 @@ def main():
             "charts": chart_list(summary, repo_dir, m["slug"], m.get("chart_meta", {})),
             "repo": f"{GH}/{m['slug']}",
             "report": f"{GH}/{m['slug']}#readme",
-            "misses": m["misses"],
+            "why": m["why"],
+            "misses": m["misses"][:3],
             "viz": [dict(v, title=tidy(typo(cap(v["title"]))), bars=[dict(b, label=cap(b["label"])) for b in v["bars"]])
                     for v in ordered(summary.get("viz", []), m.get("viz_order"))],
         })
     terminal = [{"cmd": m["cmd"], "out": m.get("terminal_out") or [p["headline"]]} for m, p in zip(meta["projects"], projects)]
     data = {"profile": meta.get("profile"), "projects": projects, "terminal": terminal}
     (SITE / "data/projects.json").write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
-    print(f"wrote data/projects.json with {len(projects)} projects")
+    render_pages(data)
+    print(f"wrote data/projects.json and the research and home pages with {len(projects)} projects")
 
 
 if __name__ == "__main__":
     assert cap("ext4") == "ext4" and cap("seeded findings") == "Seeded findings" and cap("15%") == "15%"
     assert tidy("0.1–1.8%") == "0.1 to 1.8%" and tidy("100.0%") == "100%" and tidy("99.0%") == "99%" and tidy("1828 times in 2026") == "1,828 times in 2026"
+    assert block("a<!-- build:x -->old<!-- /build:x -->b", "x", "new") == "a<!-- build:x -->\nnew\n<!-- /build:x -->b"
+    assert e('<a href="x">') == "&lt;a href=&quot;x&quot;&gt;"
     assert typo("each scanner's verdict") == "each scanner’s verdict" and typo("'quoted'") == "'quoted'"
     main()
