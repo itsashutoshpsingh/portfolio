@@ -146,7 +146,7 @@ def hero():
     text = (
         f'<g class="rise"{d(0)}><rect x="40.5" y="34.5" width="252" height="32" rx="16" fill="var(--navy)" fill-opacity=".6" stroke="var(--pearl)" stroke-opacity=".3"/>'
         f'<circle cx="58" cy="50.5" r="4" fill="var(--tang)"/><circle class="ping" cx="58" cy="50.5" r="4" fill="none" stroke="var(--tang)" stroke-width="1.5"/>'
-        f'<text x="70" y="55.5" font-size="14" {p}>Open to UK roles, available now</text></g>'
+        f'<text x="70" y="55.5" font-size="14" {p}>Open to UK roles</text></g>'
         f'<text class="rise pearl"{d(1)} x="38" y="134" font-size="50" letter-spacing="-1.6">Security analyst for SOC</text>'
         f'<text class="rise pearl"{d(2)} x="38" y="194" font-size="50" letter-spacing="-1.6">and vulnerability management<tspan class="blink" style="fill:var(--tang)">.</tspan></text>'
         f'<text class="rise pearl2"{d(3)} x="40" y="240" font-size="15.5">Ashutosh Pal Singh. MSc Cyber Security Engineering, Warwick (NCSC certified).</text>'
@@ -305,7 +305,7 @@ def main():
         "terminal.svg": terminal(projects, term),
         "toolkit.svg": toolkit(),
         "published.svg": published(),
-        "experience.svg": tile("Experience", "5 roles", ["Perfume Reverie, Kyoka, NASSCOM, Cisco and Verzeo,", "plus open research and two home labs."], 0),
+        "experience.svg": tile("Experience", "5 roles", ["Perfume Reverie, Kyoka, NASSCOM, Cisco and Verzeo,", "plus open research and private labs."], 0),
         "work.svg": tile("Production work", "1,000+", ["IoT devices under vulnerability management at", "Kyoka, and a pre-launch shop security assessment."], 1),
     }
     for i, p in enumerate(projects):
