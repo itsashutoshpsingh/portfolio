@@ -1,0 +1,50 @@
+/* Shared look for every page outside the home page: the same background, a slim top bar and the
+   project summary block. Added by scripts/apply_kit.py after each project page is copied in. */
+html { background-color: var(--c-bg) !important; background-image: var(--g-page) !important; background-attachment: fixed !important; color: var(--c-ink); }
+body { background: transparent !important; }
+
+.kitbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1180px; margin: 0 auto; padding: 14px 24px; font: 400 15px/1.4 var(--font-ui); }
+.kitbar__back { display: inline-flex; align-items: center; gap: 8px; color: var(--c-ink-2); text-decoration: none; border-radius: 999px; padding: 8px 4px; }
+.kitbar__back:hover { color: var(--c-ink); }
+.kitbar__back:focus-visible { outline: 2px solid var(--c-glacier); outline-offset: 3px; }
+.kitbar__back svg { width: 16px; height: 16px; transition: transform 160ms ease-out; }
+.kitbar__back:hover svg { transform: translateX(-3px); }
+.kitbar__back b { color: var(--c-ink); font-weight: 700; }
+
+.kitbar .theme { display: inline-grid; place-items: center; width: 40px; height: 40px; flex: none; border: 1px solid var(--c-line); border-radius: 999px; background: var(--c-surface-1); color: var(--c-ink); cursor: pointer; transition: border-color 200ms ease, transform 160ms cubic-bezier(.23,1,.32,1); }
+.kitbar .theme:hover { border-color: var(--c-accent); }
+.kitbar .theme:active { transform: scale(.94); }
+.kitbar .theme:focus-visible { outline: 2px solid var(--c-glacier); outline-offset: 3px; }
+.kitbar .theme svg { width: 20px; height: 20px; overflow: visible; }
+.kitbar .theme__body { fill: currentColor; transform-origin: 12px 12px; transition: transform 500ms cubic-bezier(.23,1,.32,1); }
+.kitbar .theme__rays { stroke: currentColor; stroke-width: 2; stroke-linecap: round; transform-origin: 12px 12px; transition: transform 500ms cubic-bezier(.23,1,.32,1), opacity 300ms ease; }
+.kitbar .theme__cut { transform: translate(8px, -8px); transition: transform 500ms cubic-bezier(.23,1,.32,1); }
+[data-theme="dark"] .kitbar .theme__body { transform: scale(1.45); }
+[data-theme="dark"] .kitbar .theme__rays { transform: rotate(90deg) scale(.4); opacity: 0; }
+[data-theme="dark"] .kitbar .theme__cut { transform: translate(0, 0); }
+
+/* The summary every project page opens with: what it is, three numbers, three plain rows. */
+.brief { max-width: 1180px; margin: 0 auto; padding: 40px 24px 48px; font-family: var(--font-ui); color: var(--c-ink); }
+.brief__kicker { margin: 0 0 14px; font: 700 14px/1.4 var(--font-ui); color: var(--c-glacier); }
+.brief__title { margin: 0 0 18px; max-width: 24ch; font: 700 clamp(34px, 4.6vw, 54px)/1.08 var(--font-serif); letter-spacing: -0.015em; color: var(--c-ink); text-wrap: balance; }
+.brief__lede { margin: 0 0 32px; max-width: 60ch; font: 400 clamp(18px, 1.7vw, 21px)/1.55 var(--font-serif); color: var(--c-ink-2); text-wrap: pretty; }
+.brief__nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 0 0 32px; padding: 0; list-style: none; }
+.brief__nums li { padding: 18px 20px; border: 1px solid var(--c-line); border-radius: 14px; background: var(--c-surface-1); font: 400 15px/1.45 var(--font-ui); color: var(--c-ink-2); }
+.brief__nums strong { display: block; margin-bottom: 6px; font: 700 32px/1.05 var(--font-ui); color: var(--c-ink); font-variant-numeric: tabular-nums; }
+.brief__rows { margin: 0 0 24px; border-top: 1px solid var(--c-line); }
+.brief__rows > div { display: grid; grid-template-columns: 170px 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--c-line); }
+.brief__rows dt { font: 700 16px/1.55 var(--font-ui); color: var(--c-ink); }
+.brief__rows dd { margin: 0; max-width: 68ch; font: 400 17px/1.6 var(--font-ui); color: var(--c-ink-2); }
+.brief__tools { margin: 0; font: 400 15px/1.6 var(--font-ui); color: var(--c-ink-3); }
+.brief__tools b { margin-right: 8px; color: var(--c-ink-2); }
+@media (max-width: 640px) {
+  .kitbar { padding: 10px 16px; }
+  .brief { padding: 24px 16px 36px; }
+  .brief__rows > div { grid-template-columns: 1fr; gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .kitbar .theme__body, .kitbar .theme__rays, .kitbar .theme__cut, .kitbar__back svg { transition: none; } }
+/* Pages that bring their own theme button hide it under the shared bar. */
+.kitbar ~ #theme, .kitbar ~ .theme { display: none !important; }
+/* Some pages style their own .theme button (fixed, filled, shadowed); the shared one ignores that. */
+.kitbar .theme { position: static !important; inset: auto !important; box-shadow: none !important; z-index: auto !important; }
+.kitbar .theme svg { fill: none; stroke: none; }

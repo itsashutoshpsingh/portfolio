@@ -6,3 +6,4 @@ for r in cisco-zone-firewall-segmentation windows-disk-forensics-autopsy splunk-
   test -f "$1/$r/docs/index.html"
   rm -rf "live/$r" && mkdir -p "live/$r" && cp -r "$1/$r/docs/." "live/$r/"
 done
+python3 "$(dirname "$0")/apply_kit.py"
